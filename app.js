@@ -1240,6 +1240,40 @@ function toursHtml(place) {
     <ul class="tour-list">${list.map((t, i) => tourItemHtml({ ...t, place, i })).join('')}</ul>`;
 }
 
+// Explicación del mapa: qué significa cada icono. Solo lista lo que esa ciudad tiene.
+// Se puede cerrar; la app recuerda si quedó abierta o cerrada.
+function mapKeyHtml(place) {
+  const m = maps[place];
+  const has = (fn) => m.places.some(fn);
+  const row = (ico, name, desc) => `<li><span class="map-key-ico">${ico}</span><div><b>${name}</b>${desc ? `<span>${desc}</span>` : ''}</div></li>`;
+  const stopNames = { M: 'Estación de metro', T: 'Parada de tranvía', R: 'Estación de tren', B: 'Parada de bus' };
+  const kinds = stations[place] ? stationKindList(place) : [];
+  const rows = [
+    row('<span class="map-pin">1</span>', 'Lugar para visitar', 'Círculo morado con número. Tócalo para ver el nombre y cómo llegar.'),
+    (tours[place] || []).some((t) => t.ref) ? row('<span class="map-pin tour">2</span>', 'Lugar con tour o entrada', 'Número naranja. Al tocarlo sale el precio y dónde se toma.') : '',
+    ...m.hotels.map((h, i) => row(`<span class="map-pin hotel">${hotelLabel(m, i)}</span>`, m.hotels.length > 1 ? `Hotel ${i + 1}` : 'Nuestro hotel', h.name)),
+    has((p) => p.xmas) ? row('<span class="map-pin xmas">🎄</span>', 'Villa o lugar navideño', 'Dice qué hay y hasta cuándo abre.') : '',
+    has((p) => p.food === 'r') ? row('<span class="map-pin food">🍴</span>', 'Restaurante recomendado', 'Dice qué pedir y cuánto cuesta más o menos.') : '',
+    has((p) => p.food === 'd') ? row('<span class="map-pin food food-d">🍰</span>', 'Postre famoso', 'Dice qué probar y cuánto cuesta.') : '',
+    has((p) => p.shop) ? row('<span class="map-pin food shop">🛍️</span>', 'Tienda de ropa u outlet', `Marcas conocidas a buen precio.${has((p) => p.far) ? ' Los outlets quedan fuera del centro: se ven al alejar el mapa.' : ''}`) : '',
+    ...kinds.map((k, i) => row(`<span class="map-pin station">${k}</span>`, stopNames[k], i === 0 ? 'Cuadrito oscuro. Tócalo para ver qué líneas pasan.' : '')),
+    row('<span class="map-pin visited">✓</span>', 'Ya fuimos', 'Se pone verde al marcar ✓ en la lista de lugares.'),
+    row('<span class="map-pin fav">3</span>', 'Favorito', 'Borde dorado al marcar ★ en la lista de lugares.'),
+    row('<span class="map-key-dot"></span>', 'Tú', 'Punto azul: dónde estás ahora, si activas el botón 📍.')
+  ];
+  const buttons = [
+    row('<span class="map-key-btn">📍</span>', 'Mi ubicación', 'Muestra dónde estás. El celular pide permiso la primera vez.'),
+    kinds.length ? row('<span class="map-key-btn">🚇</span>', 'Estaciones', 'Oculta o vuelve a mostrar los cuadritos de estaciones.') : '',
+    row('<span class="map-key-btn">+</span>', 'Acercar y alejar', 'Con los botones + y −, o separando dos dedos sobre el mapa.')
+  ];
+  return `<details class="map-key"${store.get('nv-key', 1) ? ' open' : ''}>
+    <summary>🗺️ Explicación del mapa · qué significa cada icono</summary>
+    <ul class="map-key-list">${rows.join('')}</ul>
+    <p class="map-key-title">Botones del mapa</p>
+    <ul class="map-key-list">${buttons.join('')}</ul>
+  </details>`;
+}
+
 // Tiendas de ropa: marcas conocidas a buen precio y outlets (bolsa de compras en el mapa).
 const shopNotes = {
   'Londres': 'El 25 todo cierra. Las grandes rebajas empiezan el 26 (Boxing Day), el día que viajan a París.',
@@ -1749,12 +1783,7 @@ function renderTrip() {
         </summary>
         <div class="rec-body">
         ${maps[r.place] ? `<p class="rec-sub">Mapa · toca un número para ver cómo llegar, o 📍 para ver dónde estás</p>
-        ${stations[r.place] ? `<p class="map-legend"><span class="map-pin station">${stationKindList(r.place)[0]}</span> Los cuadritos son estaciones (${stationKindList(r.place).map((k) => `${k} ${stationKinds[k].toLowerCase()}`).join(', ')}): toca una para ver sus líneas. El botón 🚇 las oculta.</p>` : ''}
-        ${(tours[r.place] || []).some((t) => t.ref) ? `<p class="map-legend"><span class="map-pin tour">🎟</span> Los números naranja son lugares con tour o entrada: toca uno para ver el precio y dónde se toma.</p>` : ''}
-        ${maps[r.place].hotels.length > 1 ? `<p class="map-legend map-legend-hotels">${maps[r.place].hotels.map((h, i) => `<span><span class="map-pin hotel">H${i + 1}</span> ${h.name}</span>`).join('')}</p>` : ''}
-        ${maps[r.place].places.some((p) => p.food) ? `<p class="map-legend"><span class="map-pin food">🍴</span> restaurantes y <span class="map-pin food">🍰</span> postres recomendados: toca uno para ver qué pedir y cuánto cuesta.</p>` : ''}
-        ${maps[r.place].places.some((p) => p.shop) ? `<p class="map-legend"><span class="map-pin food shop">🛍️</span> tiendas de ropa a buen precio y outlets.${maps[r.place].places.some((p) => p.far) ? ' Los outlets quedan fuera del centro: aparecen al alejar el mapa o con «Ver en el mapa».' : ''}</p>` : ''}
-        ${maps[r.place].places.some((p) => p.xmas) ? `<p class="map-legend"><span class="map-pin xmas">🎄</span> Los arbolitos son villas y lugares navideños: toca uno para ver hasta cuándo abre y cómo llegar.</p>` : ''}
+        ${mapKeyHtml(r.place)}
         <div class="rec-map" data-place="${r.place}"></div>
         <p class="map-gps-note" data-place="${r.place}" hidden></p>
         ${maps[r.place].note ? `<p class="map-note">${maps[r.place].note}</p>` : ''}
@@ -1821,6 +1850,14 @@ document.addEventListener('click', (ev) => {
   if (mark) { toggleMark(mark); return; }
   if (ev.target.closest('[data-close-dialog]')) ev.target.closest('dialog').close();
 });
+
+// Abrir o cerrar la explicación del mapa en una ciudad la deja igual en todas.
+document.addEventListener('toggle', (ev) => {
+  const key = ev.target;
+  if (!key.classList || !key.classList.contains('map-key')) return;
+  store.set('nv-key', key.open ? 1 : 0);
+  document.querySelectorAll('details.map-key').forEach((d) => { if (d.open !== key.open) d.open = key.open; });
+}, true);
 
 document.addEventListener('change', (ev) => {
   const box = ev.target.closest('[data-check]');
