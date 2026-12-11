@@ -203,7 +203,10 @@ section[id], .rec-card { scroll-margin-top: calc(58px + env(safe-area-inset-top)
 .map-pin { display: grid; place-items: center; border-radius: 999px; background: var(--primary); color: white; font-size: 0.74rem; font-weight: 900; border: 2px solid white; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); }
 .map-pin.hotel { background: var(--accent); font-size: 0.8rem; }
 .map-pin.tour { background: var(--tour); }
+.map-pin.xmas { background: #fff; border-color: #c62828; font-size: 1rem; line-height: 1; }
+.map-pin.xmas.tour { background: #fff; border-color: var(--tour); border-width: 3px; }
 .map-pin.visited { background: var(--green); }
+.map-pin.xmas.visited, .map-pin.xmas.tour.visited { background: var(--green); border-color: #fff; border-width: 2px; font-size: 0.8rem; }
 .map-pin.fav { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold), 0 2px 6px rgba(0, 0, 0, 0.35); }
 .map-note { margin: 0 0 6px; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
 .map-details { margin: 0 0 4px; }
@@ -350,6 +353,13 @@ section[id], .rec-card { scroll-margin-top: calc(58px + env(safe-area-inset-top)
 .tour-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
 .tour-actions a, .tour-map-btn { display: inline-flex; align-items: center; min-height: 34px; padding: 0 13px; border: 1px solid var(--tour); border-radius: 999px; background: #fff; color: var(--tour-ink); font: inherit; font-size: 0.82rem; font-weight: 800; text-decoration: none; cursor: pointer; }
 .tour-actions a { background: var(--tour); color: #fff; }
-.tour-pop { display: block; margin: 4px 0 6px; padding: 6px 8px; border-radius: 8px; background: var(--tour-soft); color: var(--ink); font-size: 0.82rem; line-height: 1.4; }
+.tour-pop { display: block; margin: 6px 0 0; padding: 6px 8px; border-radius: 8px; background: var(--tour-soft); color: var(--ink); font-size: 0.82rem; line-height: 1.4; }
 .tour-pop b { color: var(--tour-ink); }
 .leaflet-popup-content a.tour-buy { color: var(--tour-ink); }
+
+/* Villas navideñas: arbolito en el mapa */
+.map-legend .map-pin.xmas { width: 20px; height: 20px; font-size: 0.68rem; border-width: 1.5px; }
+.xmas-ico { flex: none; width: 20px; text-align: center; }
+.xmas-pop { display: block; margin: 6px 0 0; padding: 6px 8px; border-radius: 8px; background: #eaf6ee; color: var(--ink); font-size: 0.82rem; line-height: 1.4; }
+.xmas-list .st-info a { color: var(--primary); font-weight: 800; white-space: nowrap; }
+.leaflet-popup-scrolled { border: 0; padding-right: 4px; }

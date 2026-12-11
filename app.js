@@ -81,7 +81,7 @@ const recs = [
       '<b>Westminster:</b> Big Ben, el Parlamento y la Abadía de Westminster; cruzar el puente para ver el London Eye y, si quieren, subirse.',
       '<b>Buckingham:</b> cambio de guardia (ver el horario en la web de la Guardia Real) y caminar por St James’s Park hasta Trafalgar Square.',
       '<b>Torre de Londres:</b> las Joyas de la Corona y los Beefeaters; después cruzar el Tower Bridge y bajar a su mirador de piso de vidrio.',
-      '<b>Museos gratis:</b> British Museum (la Piedra Rosetta), National Gallery en Trafalgar y el Museo de Historia Natural con la pista de hielo navideña.',
+      '<b>Museos gratis:</b> British Museum (la Piedra Rosetta), National Gallery en Trafalgar y el Museo de Historia Natural (su pista de hielo navideña ya no se pone).',
       '<b>Luces de Navidad:</b> Regent Street, Oxford Street, Carnaby Street y Covent Garden con su árbol gigante y mercado.',
       '<b>Camden Market:</b> puestos de comida de todo el mundo y tiendas alternativas; ideal para almorzar.',
       '<b>Notting Hill y Portobello Road:</b> casas de colores y el mercado (los sábados está completo).',
@@ -95,7 +95,7 @@ const recs = [
     nearby: [
       '<b>Metro:</b> las estaciones Gloucester Road (líneas Piccadilly, District y Circle) y Earl’s Court están a 5 minutos caminando.',
       '<b>Desde Heathrow el 22:</b> la línea Piccadilly va directo de la T5 a Gloucester Road en unos 45 minutos, sin cambios. Mucho más barato que un taxi.',
-      '<b>Caminando (10–12 min):</b> los tres museos gratis de South Kensington: Historia Natural (con la pista de hielo navideña), Ciencia y el V&A, todos sobre Cromwell Road.',
+      '<b>Caminando (10–12 min):</b> los tres museos gratis de South Kensington: Historia Natural, Ciencia y el V&A, todos sobre Cromwell Road.',
       '<b>Caminando (15–20 min):</b> Hyde Park y Kensington Gardens, el Palacio de Kensington y el Royal Albert Hall. Harrods está a 20 minutos o a una parada de metro (Knightsbridge).',
       '<b>Al centro:</b> la Piccadilly llega directo a Piccadilly Circus, Leicester Square y Covent Garden en 15 minutos; la District va a Westminster (Big Ben) en 10.',
       '<b>Día de Navidad sin metro:</b> todo lo de arriba (museos cerrados, pero parques y palacio sí) se hace caminando desde el hotel.',
@@ -143,6 +143,7 @@ const recs = [
     xmas: [
       '<b>Mercado de Navidad de las Tullerías (La Magie de Noël):</b> la villa navideña más grande de París, entre el Louvre y la Concordia. Abre hasta el 3 de enero, más o menos de 11:00 a 23:30. Entrada gratis; los juegos (rueda de la fortuna, carruseles) se pagan aparte. Queda a 10 minutos del apartamento del Louvre.',
       '<b>Luces de los Campos Elíseos:</b> los árboles de toda la avenida iluminados hasta principios de enero; el mejor paseo es al anochecer del 31, antes de los fuegos.',
+      '<b>Otros mercados:</b> el de La Défense (línea 1 del metro, hasta el 31 de diciembre según las guías) y el de la plaza Saint-Michel, junto a Notre-Dame (hasta el 4 de enero según una guía). El de Notre-Dame cierra el 27 de diciembre, antes de que lleguemos al centro.',
       '<b>Vitrinas animadas:</b> las de las Galerías Lafayette y las de Printemps, una al lado de la otra en el Boulevard Haussmann. A los niños les encantan.',
       '<b>Jardin d’Acclimatation:</b> parque de juegos para niños en el Bois de Boulogne; la línea 1 del metro llega a Les Sablons. Buena opción para la mañana del 31 desde los Campos Elíseos (revisar horario).',
       '<b>Año Nuevo (31):</b> luces proyectadas en el Arco del Triunfo y fuegos a medianoche. Reserven la cena con tiempo: esa noche muchos restaurantes solo tienen menú especial.',
@@ -187,7 +188,9 @@ const recs = [
       '<b>Mercado de la Plaza de la Ciudad Vieja:</b> el más bonito de Europa para muchos, con el árbol gigante, el belén y las casitas de madera. Sigue abierto hasta el 6 de enero, así que nos toca.',
       '<b>Mercado de la Plaza de Wenceslao:</b> también hasta el 6 de enero, de 10:00 a 22:00. Más comida y menos gente que en la Ciudad Vieja.',
       '<b>Mariánské náměstí:</b> otro mercadito pequeño, al lado de la Ciudad Vieja, abierto hasta el 6 de enero.',
-      '<b>Ojo:</b> los mercados más pequeños, como el de Náměstí Míru cerca del hotel, cierran antes de Navidad. Vayan directo a los del centro.',
+      '<b>Mercado de Havel (Havelské tržiště):</b> mercado tradicional a medio camino entre la Ciudad Vieja y Wenceslao, también con puestos hasta el 6 de enero.',
+      '<b>Castillo de Praga:</b> no tiene mercado con puestos, pero hasta el 3 de enero hay un recorrido navideño gratis.',
+      '<b>Ojo:</b> los mercados de Náměstí Míru (cerca del hotel) y de Náměstí Republiky cierran el 24 de diciembre. Vayan directo a los del centro.',
       '<b>Qué probar en los mercados:</b> trdelník (el rollo de canela), salchichas, chocolate caliente o ponche sin alcohol para los niños y vino caliente (svařák) para los grandes.',
       '<b>Concierto navideño:</b> en la iglesia de San Nicolás de Malá Strana hay conciertos de música clásica casi todos los días; buena opción para la tarde del 2 después del castillo.'
     ],
@@ -219,9 +222,10 @@ const recs = [
     place: 'Madrid', who: 'Todos menos Christofer · 3 al 7 ene',
     xmas: [
       '<b>Ojo:</b> el mercado de Navidad de la Plaza Mayor cierra el 31 de diciembre; cuando lleguemos ya no estará.',
-      '<b>Belenes:</b> en Madrid lo típico son los nacimientos. El de la Real Casa de Correos en la Puerta del Sol, el de CentroCentro en Cibeles y el napolitano del Palacio Real. Son gratis; a veces hay fila.',
+      '<b>Belenes:</b> en Madrid lo típico son los nacimientos. El de la Real Casa de Correos en la Puerta del Sol (hasta el 6 de enero, de 10:00 a 22:00), el de CentroCentro en Cibeles (hasta el 5; cierra los lunes, así que el 4 no abre, y el 5 solo de 10:30 a 13:00) y el napolitano del Palacio Real. Son gratis; a veces hay fila.',
+      '<b>La Navideña en la Plaza de España:</b> villa navideña con mercadillo, pista de hielo y un árbol de 14 metros, a 10 min a pie de la Gran Vía. Según la Guía del Ocio abre hasta el 7 de enero (confirmar).',
       '<b>Cortylandia:</b> la fachada animada de El Corte Inglés de la calle Preciados, junto a Sol, con muñecos que se mueven y canciones varias veces al día. Les va a encantar a los niños (revisar horario).',
-      '<b>Naviluz:</b> un bus descubierto que recorre las luces de Navidad en la noche y sale de la Plaza de Colón. Cuesta unos 12–16 € por persona; revisen si sigue funcionando en enero.',
+      '<b>Naviluz:</b> un bus descubierto que recorre las luces de Navidad en la noche y sale de la Plaza de Colón. Este año se llama City Tour Navidad: 20 € adultos y 17 € niños de 7 a 11 años, solo en línea. No funciona el 5 de enero.',
       '<b>Luces de Navidad:</b> siguen hasta el 6 de enero en la Gran Vía, Sol, la calle Alcalá y Cibeles, con el árbol gigante de la Puerta del Sol.',
       '<b>Carta a los Reyes:</b> antes del 5 de enero, los niños le pueden entregar su carta al Cartero Real de los Reyes Magos (revisar dónde está este año).',
       '<b>Reyes (5 y 6):</b> la Cabalgata en la tarde del 5 y el roscón el 6, el día que los niños españoles abren sus regalos.'
@@ -378,14 +382,14 @@ const maps = {
       { name: 'Big Ben y Parlamento', lat: 51.5007, lng: -0.1246, q: 'Big Ben, London' },
       { name: 'Abadía de Westminster', lat: 51.4993, lng: -0.1273, q: 'Westminster Abbey, London' },
       { name: 'London Eye', lat: 51.5033, lng: -0.1196 },
-      { name: 'Southbank Centre Winter Market', lat: 51.5058, lng: -0.1166, q: 'Southbank Centre, London' },
+      { name: 'Southbank Centre Winter Market', xmas: 'Casitas de madera junto al Támesis, con comida y vino caliente. Abre hasta principios de enero; cierra el 25.', lat: 51.5058, lng: -0.1166, q: 'Southbank Centre, London' },
       { name: 'Palacio de Buckingham', lat: 51.5014, lng: -0.1419, q: 'Buckingham Palace, London' },
-      { name: 'Trafalgar Square y National Gallery', lat: 51.5080, lng: -0.1281, q: 'Trafalgar Square, London' },
-      { name: 'Leicester Square', lat: 51.5103, lng: -0.1301 },
-      { name: 'Covent Garden', lat: 51.5117, lng: -0.1240 },
-      { name: 'Regent Street (luces de Navidad)', lat: 51.5115, lng: -0.1405, q: 'Regent Street, London' },
-      { name: 'Winter Wonderland en Hyde Park', lat: 51.5070, lng: -0.1580, q: 'Hyde Park Winter Wonderland, London' },
-      { name: 'Museo de Historia Natural (pista de hielo)', lat: 51.4967, lng: -0.1764, q: 'Natural History Museum, London' },
+      { name: 'Trafalgar Square y National Gallery', xmas: 'Árbol que regala Noruega, villancicos en las tardes y mercadito de Navidad hasta el 2 de enero.', lat: 51.5080, lng: -0.1281, q: 'Trafalgar Square, London' },
+      { name: 'Leicester Square', xmas: 'Mercado de Navidad en la plaza, de 10:00 a 22:00, hasta el 3 de enero. Cierra el 25.', lat: 51.5103, lng: -0.1301 },
+      { name: 'Covent Garden', xmas: 'Árbol gigante y decoración navideña; lo más bonito es de noche.', lat: 51.5117, lng: -0.1240 },
+      { name: 'Regent Street (luces de Navidad)', xmas: 'Ángeles de luces sobre toda la calle; se ven mejor al anochecer.', lat: 51.5115, lng: -0.1405, q: 'Regent Street, London' },
+      { name: 'Winter Wonderland en Hyde Park', xmas: 'La villa navideña más grande de Londres: juegos, pista de hielo, circo y mercado. Hasta el 3 de enero; cierra el 25.', lat: 51.5070, lng: -0.1580, q: 'Hyde Park Winter Wonderland, London' },
+      { name: 'Museo de Historia Natural', lat: 51.4967, lng: -0.1764, q: 'Natural History Museum, London' },
       { name: 'Palacio de Kensington', lat: 51.5058, lng: -0.1877, q: 'Kensington Palace, London' },
       { name: 'Harrods', lat: 51.4994, lng: -0.1632 },
       { name: 'British Museum', lat: 51.5194, lng: -0.1270 },
@@ -406,9 +410,9 @@ const maps = {
       { name: 'Les Villages Nature Paris', lat: 48.8290, lng: 2.8180, q: 'Villages Nature Paris' }
     ],
     places: [
-      { name: 'Disneyland Park (entrada y castillo)', lat: 48.8708, lng: 2.7799, q: 'Disneyland Park, Chessy' },
-      { name: 'Disney Adventure World (antes Walt Disney Studios)', lat: 48.8682, lng: 2.7805, q: 'Disney Adventure World, Chessy' },
-      { name: 'Disney Village', lat: 48.8696, lng: 2.7845, q: 'Disney Village, Chessy' },
+      { name: 'Disneyland Park (entrada y castillo)', xmas: 'Árbol gigante en Town Square, Main Street decorada y desfile de Navidad. La temporada dura hasta el 6 de enero.', lat: 48.8708, lng: 2.7799, q: 'Disneyland Park, Chessy' },
+      { name: 'Disney Adventure World (antes Walt Disney Studios)', xmas: 'World of Frozen celebra su primera Navidad, con decoración y fiesta propia.', lat: 48.8682, lng: 2.7805, q: 'Disney Adventure World, Chessy' },
+      { name: 'Disney Village', xmas: 'Luces, música y tiendas navideñas junto al lago; entrada libre.', lat: 48.8696, lng: 2.7845, q: 'Disney Village, Chessy' },
       { name: 'Estación Marne-la-Vallée Chessy (TGV y RER A)', lat: 48.8698, lng: 2.7826, q: 'Gare de Marne-la-Vallée Chessy' },
       { name: 'Val d’Europe (centro comercial)', lat: 48.8540, lng: 2.7760, q: 'Val d\'Europe, Serris' },
       { name: 'La Vallée Village (outlet)', lat: 48.8542, lng: 2.7830, q: 'La Vallée Village, Serris' }
@@ -425,11 +429,11 @@ const maps = {
       { name: 'Torre Eiffel', lat: 48.8584, lng: 2.2945, q: 'Tour Eiffel, Paris' },
       { name: 'Trocadero (vista de la torre)', lat: 48.8616, lng: 2.2893, q: 'Place du Trocadéro, Paris' },
       { name: 'Arco del Triunfo', lat: 48.8738, lng: 2.2950, q: 'Arc de Triomphe, Paris' },
-      { name: 'Campos Elíseos', lat: 48.8698, lng: 2.3078, q: 'Champs-Élysées, Paris' },
+      { name: 'Campos Elíseos', xmas: 'Los árboles de toda la avenida iluminados, hasta principios de enero.', lat: 48.8698, lng: 2.3078, q: 'Champs-Élysées, Paris' },
       { name: 'Parque Monceau', lat: 48.8797, lng: 2.3091, q: 'Parc Monceau, Paris' },
       { name: 'Jardin d’Acclimatation', lat: 48.8786, lng: 2.2633, q: 'Jardin d\'Acclimatation, Paris' },
-      { name: 'Galerías Lafayette y Printemps', lat: 48.8735, lng: 2.3300, q: 'Galeries Lafayette Haussmann, Paris' },
-      { name: 'Mercado de Navidad de las Tullerías', lat: 48.8649, lng: 2.3245, q: 'Jardin des Tuileries, Paris' },
+      { name: 'Galerías Lafayette y Printemps', xmas: 'Árbol gigante bajo la cúpula de las Galerías Lafayette y vitrinas animadas en las dos tiendas.', lat: 48.8735, lng: 2.3300, q: 'Galeries Lafayette Haussmann, Paris' },
+      { name: 'Mercado de Navidad de las Tullerías', xmas: 'La villa navideña más grande de París. Del 14 de noviembre al 3 de enero, de 11:00 a 23:30. Entrada gratis; los juegos se pagan.', lat: 48.8649, lng: 2.3245, q: 'Jardin des Tuileries, Paris' },
       { name: 'Angelina (chocolate caliente)', lat: 48.8650, lng: 2.3285, q: 'Angelina, 226 Rue de Rivoli, Paris' },
       { name: 'Museo del Louvre', lat: 48.8610, lng: 2.3358, q: 'Musée du Louvre, Paris' },
       { name: 'Rue Montorgueil', lat: 48.8650, lng: 2.3470, q: 'Rue Montorgueil, Paris' },
@@ -438,7 +442,9 @@ const maps = {
       { name: 'Sainte-Chapelle', lat: 48.8554, lng: 2.3450, q: 'Sainte-Chapelle, Paris' },
       { name: 'Notre-Dame', lat: 48.8530, lng: 2.3499, q: 'Cathédrale Notre-Dame de Paris' },
       { name: 'Jardín de Luxemburgo', lat: 48.8462, lng: 2.3372, q: 'Jardin du Luxembourg, Paris' },
-      { name: 'Sacré-Cœur y Montmartre', lat: 48.8867, lng: 2.3431, q: 'Basilique du Sacré-Cœur, Paris' }
+      { name: 'Sacré-Cœur y Montmartre', lat: 48.8867, lng: 2.3431, q: 'Basilique du Sacré-Cœur, Paris' },
+      { name: 'Mercado de Navidad de La Défense', xmas: 'El mercado con más casitas de la región, al pie del Gran Arco. Según las guías abre hasta el 31 de diciembre (confirmar). La línea 1 del metro llega directo.', lat: 48.8920, lng: 2.2380, q: 'Marché de Noël de La Défense, Parvis de La Défense' },
+      { name: 'Mercado de Navidad de Saint-Michel', xmas: 'Mercadito a 5 min de Notre-Dame y la Sainte-Chapelle. Una guía lo da abierto hasta el 4 de enero (confirmar). El de Notre-Dame cierra el 27 de diciembre.', lat: 48.8533, lng: 2.3437, q: 'Place Saint-Michel, Paris' }
     ]
   },
   'Praga': {
@@ -448,9 +454,9 @@ const maps = {
       { name: 'Mamaison Residence Downtown Prague', lat: 50.0765, lng: 14.4262, q: 'Mamaison Residence Downtown Prague, Na Rybníčku 5, Praha' }
     ],
     places: [
-      { name: 'Plaza de la Ciudad Vieja, Reloj Astronómico y mercado', lat: 50.0873, lng: 14.4211, q: 'Staroměstské náměstí, Praha' },
-      { name: 'Mercado de Mariánské náměstí', lat: 50.0873, lng: 14.4166, q: 'Mariánské náměstí, Praha' },
-      { name: 'Plaza de Wenceslao y su mercado', lat: 50.0846, lng: 14.4233, q: 'Václavské náměstí, Praha' },
+      { name: 'Plaza de la Ciudad Vieja, Reloj Astronómico y mercado', xmas: 'El mercado más grande de Praga, con el árbol gigante y el belén. Hasta el 6 de enero, de 10:00 a 22:00.', lat: 50.0873, lng: 14.4211, q: 'Staroměstské náměstí, Praha' },
+      { name: 'Mercado de Mariánské náměstí', xmas: 'Mercadito pequeño al lado de la Ciudad Vieja; según lo que encontramos, hasta el 6 de enero (revisar).', lat: 50.0873, lng: 14.4166, q: 'Mariánské náměstí, Praha' },
+      { name: 'Plaza de Wenceslao y su mercado', xmas: 'Mercado en la parte baja de la plaza, hasta el 6 de enero, de 10:00 a 22:00. La parte alta está en obras.', lat: 50.0846, lng: 14.4233, q: 'Václavské náměstí, Praha' },
       { name: 'Barrio Judío (Josefov)', lat: 50.0902, lng: 14.4174, q: 'Starý židovský hřbitov, Praha' },
       { name: 'Puente de Carlos', lat: 50.0865, lng: 14.4114, q: 'Karlův most, Praha' },
       { name: 'Muro de John Lennon', lat: 50.0862, lng: 14.4067, q: 'Lennonova zeď, Praha' },
@@ -460,7 +466,8 @@ const maps = {
       { name: 'Funicular de Petřín (abajo)', lat: 50.0812, lng: 14.4053, q: 'Lanová dráha na Petřín, Újezd, Praha' },
       { name: 'Torre mirador de Petřín y laberinto', lat: 50.0835, lng: 14.3951, q: 'Petřínská rozhledna, Praha' },
       { name: 'Fortaleza de Vyšehrad', lat: 50.0645, lng: 14.4180, q: 'Vyšehrad, Praha' },
-      { name: 'Zoológico de Praga', lat: 50.1170, lng: 14.4060, q: 'Zoo Praha' }
+      { name: 'Zoológico de Praga', lat: 50.1170, lng: 14.4060, q: 'Zoo Praha' },
+      { name: 'Mercado de Havel (Havelské tržiště)', xmas: 'Mercado tradicional entre la Ciudad Vieja y la Plaza de Wenceslao, con puestos navideños hasta el 6 de enero.', lat: 50.0848, lng: 14.4203, q: 'Havelské tržiště, Praha' }
     ]
   },
   'Madrid': {
@@ -469,8 +476,8 @@ const maps = {
     hotels: [],
     note: 'El hotel de Madrid todavía no está reservado: cuando lo tengan, lo agrego al mapa.',
     places: [
-      { name: 'Puerta del Sol y belén de la Real Casa de Correos', lat: 40.4167, lng: -3.7036, q: 'Puerta del Sol, Madrid' },
-      { name: 'Cortylandia (El Corte Inglés de Preciados)', lat: 40.4185, lng: -3.7055, q: 'El Corte Inglés Preciados, Madrid' },
+      { name: 'Puerta del Sol y belén de la Real Casa de Correos', xmas: 'Árbol gigante de luces en la plaza y belén gratis en la Real Casa de Correos, de 10:00 a 22:00, hasta el 6 de enero.', lat: 40.4167, lng: -3.7036, q: 'Puerta del Sol, Madrid' },
+      { name: 'Cortylandia (El Corte Inglés de Preciados)', xmas: 'Fachada animada con muñecos y canciones varias veces al día (revisar horario).', lat: 40.4185, lng: -3.7055, q: 'El Corte Inglés Preciados, Madrid' },
       { name: 'Chocolatería San Ginés', lat: 40.4170, lng: -3.7068, q: 'Chocolatería San Ginés, Madrid' },
       { name: 'Plaza Mayor', lat: 40.4155, lng: -3.7074 },
       { name: 'Mercado de San Miguel', lat: 40.4154, lng: -3.7090 },
@@ -478,12 +485,13 @@ const maps = {
       { name: 'Catedral de la Almudena', lat: 40.4157, lng: -3.7146 },
       { name: 'Templo de Debod', lat: 40.4240, lng: -3.7178 },
       { name: 'Gran Vía (Callao)', lat: 40.4200, lng: -3.7058, q: 'Plaza del Callao, Madrid' },
-      { name: 'Cibeles y belén de CentroCentro', lat: 40.4193, lng: -3.6920, q: 'CentroCentro, Plaza de Cibeles, Madrid' },
+      { name: 'Cibeles y belén de CentroCentro', xmas: 'Belén gratis dentro del Palacio de Cibeles, hasta el 5 de enero. Cierra los lunes (el 4 no abre) y el 5 solo abre de 10:30 a 13:00.', lat: 40.4193, lng: -3.6920, q: 'CentroCentro, Plaza de Cibeles, Madrid' },
       { name: 'Puerta de Alcalá', lat: 40.4200, lng: -3.6887 },
       { name: 'Museo del Prado', lat: 40.4138, lng: -3.6921 },
       { name: 'Parque del Retiro y Palacio de Cristal', lat: 40.4150, lng: -3.6835, q: 'Palacio de Cristal, Parque del Retiro, Madrid' },
-      { name: 'Plaza de Colón (sale el Naviluz)', lat: 40.4250, lng: -3.6905, q: 'Plaza de Colón, Madrid' },
-      { name: 'Estadio Santiago Bernabéu', lat: 40.4531, lng: -3.6883 }
+      { name: 'Plaza de Colón (sale el Naviluz)', xmas: 'De aquí sale el bus de las luces de Navidad. No funciona el 5 de enero.', lat: 40.4250, lng: -3.6905, q: 'Plaza de Colón, Madrid' },
+      { name: 'Estadio Santiago Bernabéu', lat: 40.4531, lng: -3.6883 },
+      { name: 'La Navideña (Plaza de España)', xmas: 'Villa navideña con más de 35 casetas, pista de hielo y un árbol de 14 metros. Según la Guía del Ocio abre hasta el 7 de enero (confirmar).', lat: 40.4233, lng: -3.7122, q: 'Plaza de España, Madrid' }
     ]
   }
 };
@@ -532,7 +540,7 @@ const transit = {
         { to: 'Covent Garden', ref: 'Covent Garden', lines: ['picc'], how: '7 paradas hasta <b>Covent Garden</b>. La estación solo tiene ascensores y se llena: también pueden bajarse en Leicester Square y caminar 5 min.', time: '16 min' },
         { to: 'Winter Wonderland en Hyde Park', ref: 'Winter Wonderland en Hyde Park', lines: ['picc'], how: '3 paradas hasta <b>Hyde Park Corner</b> y 5 min a pie.', time: '12 min' },
         { to: 'Harrods', ref: 'Harrods', lines: ['picc'], how: '2 paradas hasta <b>Knightsbridge</b>.', time: '5 min' },
-        { to: 'Museos de Historia Natural, Ciencia y V&A', ref: 'Museo de Historia Natural (pista de hielo)', lines: ['walk'], how: '10 min por Cromwell Road; o una parada hasta South Kensington.', time: '10 min' },
+        { to: 'Museos de Historia Natural, Ciencia y V&A', ref: 'Museo de Historia Natural', lines: ['walk'], how: '10 min por Cromwell Road; o una parada hasta South Kensington.', time: '10 min' },
         { to: 'Palacio de Kensington', ref: 'Palacio de Kensington', lines: ['circ'], how: 'tren hacia Edgware Road, 1 parada hasta <b>High Street Kensington</b> y 10 min a pie; o 20 min caminando desde el hotel.', time: '15 min' },
         { to: 'Notting Hill y Portobello Road', ref: 'Notting Hill y Portobello Road', lines: ['circ'], how: 'tren hacia Edgware Road, 2 paradas hasta <b>Notting Hill Gate</b> y 8 min a pie.', time: '15 min' },
         { to: 'British Museum', ref: 'British Museum', lines: ['picc'], how: '8 paradas hasta <b>Holborn</b> y 8 min a pie.', time: '25 min' },
@@ -850,7 +858,7 @@ function mapListHtml(place) {
     ...m.places.map((p, i) => {
       const k = markKey(place, p);
       const st = marks[k] || {};
-      return `<li data-key="${k}" data-place="${place}" data-index="${i}" class="${st.v ? 'visited' : ''}"><span class="map-num${tourOfPlace(place, p) ? ' tour' : ''}">${i + 1}</span><span class="map-name">${p.name}${tourOfPlace(place, p) ? ` ${tourTag(tourOfPlace(place, p))}` : ''}</span><span class="map-actions">
+      return `<li data-key="${k}" data-place="${place}" data-index="${i}" class="${st.v ? 'visited' : ''}"><span class="map-num${tourOfPlace(place, p) ? ' tour' : ''}">${i + 1}</span><span class="map-name">${p.xmas ? '🎄 ' : ''}${p.name}${tourOfPlace(place, p) ? ` ${tourTag(tourOfPlace(place, p))}` : ''}</span><span class="map-actions">
         <button type="button" class="mark-btn fav${st.f ? ' on' : ''}" data-mark="f" aria-pressed="${!!st.f}" aria-label="Favorito: ${p.name}">★</button>
         <button type="button" class="mark-btn${st.v ? ' on' : ''}" data-mark="v" aria-pressed="${!!st.v}" aria-label="Ya fuimos: ${p.name}">✓</button>
         ${go(p)}</span></li>`;
@@ -858,9 +866,18 @@ function mapListHtml(place) {
   ].join('');
 }
 
+// Los lugares con villa o adorno navideño (xmas) se pintan con un arbolito en vez del número.
 function placeIcon(place, i) {
-  const st = marks[markKey(place, maps[place].places[i])] || {};
-  return L.divIcon({ className: `map-pin${tourOfPlace(place, maps[place].places[i]) ? ' tour' : ''}${st.v ? ' visited' : ''}${st.f ? ' fav' : ''}`, html: st.v ? '✓' : `${i + 1}`, iconSize: [26, 26], iconAnchor: [13, 13] });
+  const p = maps[place].places[i];
+  const st = marks[markKey(place, p)] || {};
+  const size = p.xmas ? 32 : 26;
+  return L.divIcon({ className: `map-pin${p.xmas ? ' xmas' : ''}${tourOfPlace(place, p) ? ' tour' : ''}${st.v ? ' visited' : ''}${st.f ? ' fav' : ''}`, html: st.v ? '✓' : (p.xmas ? '🎄' : `${i + 1}`), iconSize: [size, size], iconAnchor: [size / 2, size / 2] });
+}
+
+function xmasListHtml(place) {
+  const m = maps[place];
+  return m.places.map((p, i) => (p.xmas ? `<li><button type="button" class="st-btn" data-tour-map="${place}" data-i="${i}"><span class="xmas-ico">🎄</span>${i + 1}. ${p.name}</button>
+    <div class="st-info">${p.xmas} <a href="${directionsUrl(p, m.city)}" target="_blank" rel="noopener">Cómo llegar ↗</a></div></li>` : '')).join('');
 }
 
 function toggleMark(btn) {
@@ -881,7 +898,7 @@ function toggleMark(btn) {
 
 // El mapa se crea la primera vez que se abre la tarjeta de la ciudad.
 // Los globos se abren angostos y lejos de los botones del mapa para que no queden tapados.
-const popupOpts = { maxWidth: 200, autoPanPaddingTopLeft: [54, 8], autoPanPaddingBottomRight: [58, 8] };
+const popupOpts = { maxWidth: 200, maxHeight: 205, autoPanPaddingTopLeft: [54, 8], autoPanPaddingBottomRight: [58, 8] };
 
 function initMap(el) {
   if (!el) return;
@@ -903,7 +920,9 @@ function initMap(el) {
   }).addTo(map);
   const popup = (p, label) => {
     const t = tourOfPlace(place, p);
-    return `<b>${label}. ${p.name}</b><br />${t ? `<span class="tour-pop"><b>🎟 ${t.name}: ${t.short}</b>${t.sum && t.sum !== t.short ? `<br /><b>Total: ${t.sum}</b>` : ''}<br />${t.where}</span>` : ''}<a href="${directionsUrl(p, m.city)}" target="_blank" rel="noopener">Cómo llegar ↗</a>${t && t.href ? ` · <a class="tour-buy" href="${t.href}" target="_blank" rel="noopener">${t.link} ↗</a>` : ''}`;
+    const links = `<a href="${directionsUrl(p, m.city)}" target="_blank" rel="noopener">Cómo llegar ↗</a>${t && t.href ? ` · <a class="tour-buy" href="${t.href}" target="_blank" rel="noopener">${t.link} ↗</a>` : ''}`;
+    // Los enlaces van arriba: si el globo es largo y hay que deslizar, "Cómo llegar" siempre queda a la vista.
+    return `<b>${p.xmas ? '🎄 ' : ''}${label}. ${p.name}</b><br />${links}${p.xmas ? `<span class="xmas-pop">${p.xmas}</span>` : ''}${t ? `<span class="tour-pop"><b>🎟 ${t.name}: ${t.short}</b>${t.sum && t.sum !== t.short ? `<br /><b>Total: ${t.sum}</b>` : ''}<br />${t.where}</span>` : ''}`;
   };
   const points = [];
   m.hotels.forEach((h) => {
@@ -912,7 +931,7 @@ function initMap(el) {
   });
   const markers = m.places.map((p, i) => {
     points.push([p.lat, p.lng]);
-    return L.marker([p.lat, p.lng], { icon: placeIcon(place, i) }).bindPopup(popup(p, i + 1), popupOpts).addTo(map);
+    return L.marker([p.lat, p.lng], { icon: placeIcon(place, i), zIndexOffset: p.xmas ? 500 : 0 }).bindPopup(popup(p, i + 1), popupOpts).addTo(map);
   });
   map.fitBounds(points, { padding: [18, 18] });
   mapEntries[place] = { map, markers };
@@ -1627,12 +1646,16 @@ function renderTrip() {
         ${maps[r.place] ? `<p class="rec-sub">Mapa · toca un número para ver cómo llegar, o 📍 para ver dónde estás</p>
         ${stations[r.place] ? `<p class="map-legend"><span class="map-pin station">${stationKindList(r.place)[0]}</span> Los cuadritos son estaciones (${stationKindList(r.place).map((k) => `${k} ${stationKinds[k].toLowerCase()}`).join(', ')}): toca una para ver sus líneas. El botón 🚇 las oculta.</p>` : ''}
         ${(tours[r.place] || []).some((t) => t.ref) ? `<p class="map-legend"><span class="map-pin tour">🎟</span> Los números naranja son lugares con tour o entrada: toca uno para ver el precio y dónde se toma.</p>` : ''}
+        ${maps[r.place].places.some((p) => p.xmas) ? `<p class="map-legend"><span class="map-pin xmas">🎄</span> Los arbolitos son villas y lugares navideños: toca uno para ver hasta cuándo abre y cómo llegar.</p>` : ''}
         <div class="rec-map" data-place="${r.place}"></div>
         <p class="map-gps-note" data-place="${r.place}" hidden></p>
         ${maps[r.place].note ? `<p class="map-note">${maps[r.place].note}</p>` : ''}
         <details class="map-details"><summary>Lista de lugares del mapa · <span class="map-count">${visitedText(r.place)}</span></summary>
         <p class="map-help">★ favorito · ✓ ya fuimos. Se guarda solo en este celular.</p>
         <ul class="map-list">${mapListHtml(r.place)}</ul></details>
+        ${maps[r.place].places.some((p) => p.xmas) ? `<details class="map-details"><summary>🎄 Villas navideñas del mapa · ${maps[r.place].places.filter((p) => p.xmas).length}</summary>
+        <p class="map-help">Toca el nombre para verla de cerca en el mapa. Fechas de este año; las que dicen «confirmar» vienen de una sola fuente.</p>
+        <ul class="st-list xmas-list">${xmasListHtml(r.place)}</ul></details>` : ''}
         ${stations[r.place] ? `<details class="map-details"><summary>Estaciones del mapa · ${stations[r.place].list.length}</summary>
         <p class="map-help">Toca el nombre de una estación para verla de cerca en el mapa.</p>
         <ul class="st-list">${stationListHtml(r.place)}</ul></details>` : ''}` : ''}
