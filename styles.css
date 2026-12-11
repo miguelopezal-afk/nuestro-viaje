@@ -345,6 +345,7 @@ section[id], .rec-card { scroll-margin-top: calc(58px + env(safe-area-inset-top)
 .tour-when { display: inline-block; margin-top: 2px; color: var(--muted); font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
 .tour-item p { margin: 6px 0 0; font-size: 0.88rem; line-height: 1.5; font-weight: 500; }
 .tour-item p b { color: var(--tour-ink); }
+.tour-item .tour-total { padding: 7px 9px; border-radius: 8px; background: var(--tour-soft); }
 .tour-item .tour-note { color: var(--muted); }
 .tour-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
 .tour-actions a, .tour-map-btn { display: inline-flex; align-items: center; min-height: 34px; padding: 0 13px; border: 1px solid var(--tour); border-radius: 999px; background: #fff; color: var(--tour-ink); font: inherit; font-size: 0.82rem; font-weight: 800; text-decoration: none; cursor: pointer; }

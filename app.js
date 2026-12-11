@@ -903,7 +903,7 @@ function initMap(el) {
   }).addTo(map);
   const popup = (p, label) => {
     const t = tourOfPlace(place, p);
-    return `<b>${label}. ${p.name}</b><br />${t ? `<span class="tour-pop"><b>🎟 ${t.name}: ${t.short}</b><br />${t.where}</span>` : ''}<a href="${directionsUrl(p, m.city)}" target="_blank" rel="noopener">Cómo llegar ↗</a>${t && t.href ? ` · <a class="tour-buy" href="${t.href}" target="_blank" rel="noopener">${t.link} ↗</a>` : ''}`;
+    return `<b>${label}. ${p.name}</b><br />${t ? `<span class="tour-pop"><b>🎟 ${t.name}: ${t.short}</b>${t.sum && t.sum !== t.short ? `<br /><b>Total: ${t.sum}</b>` : ''}<br />${t.where}</span>` : ''}<a href="${directionsUrl(p, m.city)}" target="_blank" rel="noopener">Cómo llegar ↗</a>${t && t.href ? ` · <a class="tour-buy" href="${t.href}" target="_blank" rel="noopener">${t.link} ↗</a>` : ''}`;
   };
   const points = [];
   m.hotels.forEach((h) => {
@@ -980,25 +980,33 @@ function stationListHtml(place) {
 // ---------- Tours y entradas: dónde se toman y cuánto cuestan (en naranja en toda la app) ----------
 // ref = nombre del lugar en el mapa (su pin se pinta naranja). date = día del plan. entrada = id en la lista de entradas.
 // short = precio corto para las etiquetas. Precios de 2026 revisados en diciembre.
+// sum y total = cuenta para nuestro grupo: Santiago tiene 10 años y Joaquín 4.
+const tourGroup = {
+  'Londres': 'Aquí solo van Christofer y Fabián: los totales son para ellos dos.',
+  'Disneyland Paris': 'Los totales son para los seis: 4 adultos, Santiago (10 años) y Joaquín (4).',
+  'París': 'Los totales son para los seis: 4 adultos, Santiago (10 años) y Joaquín (4).',
+  'Praga': 'Los totales son para los cinco: 3 adultos, Santiago (10 años) y Joaquín (4). Christofer ya regresó.',
+  'Madrid': 'Los totales son para los cinco: 3 adultos, Santiago (10 años) y Joaquín (4).'
+};
 const tours = {
   'Londres': [
-    { name: 'Torre de Londres', ref: 'Torre de Londres', date: '2026-12-23', when: 'Mié 23 dic', short: 'unas £38', entrada: 'e-tower',
+    { name: 'Torre de Londres', sum: 'unas £76 los dos', total: 'Christofer y Fabián: unas £76.', ref: 'Torre de Londres', date: '2026-12-23', when: 'Mié 23 dic', short: 'unas £38', entrada: 'e-tower',
       price: 'Unas £38 por adulto comprando en línea (aprox.).',
       where: 'Entrada y taquilla del lado oeste de la torre, a 3 min de la estación Tower Hill.',
       note: 'Cierra del 24 al 26 de diciembre: por eso va el 23.', href: 'https://www.hrp.org.uk/tower-of-london/', link: 'Comprar' },
-    { name: 'Tower Bridge (mirador de vidrio)', ref: 'Tower Bridge', date: '2026-12-23', when: 'Mié 23 dic', short: 'unas £16',
+    { name: 'Tower Bridge (mirador de vidrio)', sum: 'unas £32 los dos', total: 'Christofer y Fabián: unas £32.', ref: 'Tower Bridge', date: '2026-12-23', when: 'Mié 23 dic', short: 'unas £16',
       price: 'Entre £13 y £18 por adulto según la fuente (revisar).',
       where: 'Se entra por la torre norte del puente, la del lado de la Torre de Londres.',
       note: 'Cruzar el puente a pie es gratis.', href: 'https://www.towerbridge.org.uk', link: 'Comprar' },
-    { name: 'London Eye', ref: 'London Eye', date: '2026-12-24', when: 'Jue 24 dic', short: 'desde £29',
+    { name: 'London Eye', sum: 'desde £58 los dos', total: 'Christofer y Fabián: desde £58 comprando en línea.', ref: 'London Eye', date: '2026-12-24', when: 'Jue 24 dic', short: 'desde £29',
       price: 'Desde £29 por adulto en línea y £39 en taquilla. Sube en las fechas más llenas.',
       where: 'La taquilla y la fila están en el edificio County Hall, al pie de la rueda, cruzando el puente de Westminster.',
       href: 'https://www.londoneye.com', link: 'Comprar' },
-    { name: 'Abadía de Westminster', ref: 'Abadía de Westminster', date: '2026-12-24', when: 'Jue 24 dic', short: 'unas £30',
+    { name: 'Abadía de Westminster', sum: 'unas £60 los dos', total: 'Christofer y Fabián: unas £60.', ref: 'Abadía de Westminster', date: '2026-12-24', when: 'Jue 24 dic', short: 'unas £30',
       price: 'Unas £30 por adulto (entre £29 y £32 según la fuente).',
       where: 'La entrada de visitantes es la puerta norte, frente a la plaza del Parlamento.',
       note: 'El 24 puede cerrar temprano a visitantes por los servicios de Navidad: revisar el horario. Entrar a un servicio religioso es gratis.', href: 'https://www.westminster-abbey.org', link: 'Comprar' },
-    { name: 'Winter Wonderland', ref: 'Winter Wonderland en Hyde Park', short: '£1 a £8.25', entrada: 'e-wonderland',
+    { name: 'Winter Wonderland', sum: '£2 a £16.50 los dos', total: 'Christofer y Fabián: de £2 a £16.50 la entrada, sin contar los juegos.', ref: 'Winter Wonderland en Hyde Park', short: '£1 a £8.25', entrada: 'e-wonderland',
       price: 'La entrada cuesta de £1 a £8.25 según la hora, y es gratis si en la misma compra reservan £25 en juegos o comida. Los juegos se pagan aparte.',
       where: 'Dentro de Hyde Park. La puerta más cercana al metro es la de Hyde Park Corner; se entra con boleto con hora.',
       note: 'Cierra el 25 de diciembre.', href: 'https://hydeparkwinterwonderland.com', link: 'Comprar' },
@@ -1006,11 +1014,11 @@ const tours = {
       price: 'Gratis, pero solo con reserva en línea.',
       where: 'Entrada al pie del edificio «Walkie Talkie» (20 Fenchurch Street), por Philpot Lane.',
       href: 'https://skygarden.london', link: 'Reservar' },
-    { name: 'Tour de Stamford Bridge (Chelsea)', ref: 'Stamford Bridge (Chelsea)', short: '£32',
+    { name: 'Tour de Stamford Bridge (Chelsea)', sum: '£64 los dos', total: 'Christofer y Fabián: £64 reservando en línea.', ref: 'Stamford Bridge (Chelsea)', short: '£32',
       price: '£32 por adulto reservando en línea y £35 en taquilla.',
       where: 'El tour sale del museo del Chelsea, dentro del estadio, entrando por Fulham Road.',
       href: 'https://tours.chelseafc.com', link: 'Reservar' },
-    { name: 'Estudios de Harry Potter (Warner Bros)', short: 'desde £56',
+    { name: 'Estudios de Harry Potter (Warner Bros)', sum: 'desde £112 los dos', total: 'Christofer y Fabián: desde £112, solo las entradas.', short: 'desde £56',
       price: 'Desde £56 por adulto, solo la entrada. Con bus desde Londres, unas £125.',
       where: 'Queda fuera de Londres: tren de Euston a Watford Junction (20 min) y ahí el bus del estudio. No aparece en el mapa.',
       note: 'Se agota con semanas de anticipación.', href: 'https://www.wbstudiotour.co.uk', link: 'Comprar' }
@@ -1019,10 +1027,10 @@ const tours = {
     { name: 'Entradas a los dos parques', ref: 'Disneyland Park (entrada y castillo)', date: ['2026-12-27', '2026-12-28'], when: '27 al 29 dic', short: 'ya pagadas',
       price: 'Ya están pagadas: el paquete incluye 3 días en los 2 parques para los seis.',
       where: 'Las entradas de los dos parques están una frente a la otra, a 3 min de la estación Marne-la-Vallée Chessy. Lleven los boletos en la app de Disneyland Paris.' },
-    { name: 'Premier Access (saltarse la fila)', short: '8 a 25 € por juego',
+    { name: 'Premier Access (saltarse la fila)', sum: '48 a 150 € los seis por juego', total: 'Los seis: de 48 a 150 € por cada juego. Revisar la estatura mínima de cada juego para Joaquín.', short: '8 a 25 € por juego',
       price: 'De 8 a 25 € por persona y por juego; el precio cambia según el día.',
       where: 'Se compra en la app de Disneyland Paris, estando ya dentro del parque.' },
-    { name: 'Comida con personajes', short: '80 a 120 € adulto', entrada: 'e-disney-food',
+    { name: 'Comida con personajes', sum: '400 a 600 € los seis', total: 'Los seis: de 400 a 600 € (4 adultos; Santiago y Joaquín pagan precio de niño, de 3 a 11 años).', short: '80 a 120 € adulto', entrada: 'e-disney-food',
       price: 'De 80 a 120 € por adulto y de 40 a 60 € por niño (aprox.). Auberge de Cendrillon ronda los 99 €.',
       where: 'Auberge de Cendrillon está en Fantasyland, dentro de Disneyland Park. Se reserva en la app.' },
     { name: 'Aqualagon', short: 'incluido',
@@ -1030,71 +1038,71 @@ const tours = {
       where: 'Dentro de Les Villages Nature, el hotel. Lleven trajes de baño.' }
   ],
   'París': [
-    { name: 'Torre Eiffel', ref: 'Torre Eiffel', date: '2026-12-29', when: 'Mar 29 dic', short: '36,70 € adulto', entrada: 'e-eiffel',
+    { name: 'Torre Eiffel', sum: '165,20 € los seis', total: 'Los seis hasta la cima: 165,20 € (4 adultos 146,80 €; Santiago y Joaquín 9,20 € cada uno). Solo hasta el segundo piso: 106 €. Si Christofer o Fabián tienen menos de 25 años, pagan 18,40 € en vez de 36,70 €.', ref: 'Torre Eiffel', date: '2026-12-29', when: 'Mar 29 dic', short: '36,70 € adulto', entrada: 'e-eiffel',
       price: 'Hasta la cima en ascensor: 36,70 € adultos, 18,40 € de 12 a 24 años y 9,20 € de 4 a 11 años; menores de 4 gratis. Solo hasta el segundo piso: 23,50 €, 11,80 € y 6 €.',
       where: 'Con el boleto comprado se pasa el control de seguridad de la explanada, debajo de la torre, y se sube por el pilar que indica el boleto.',
       note: 'Se agotan con semanas de anticipación.', href: 'https://www.toureiffel.paris', link: 'Comprar' },
-    { name: 'Museo del Louvre', ref: 'Museo del Louvre', date: '2026-12-30', when: 'Mié 30 dic', short: '32 € adulto', entrada: 'e-louvre',
+    { name: 'Museo del Louvre', sum: '128 € los seis', total: 'Los seis: 128 € (4 adultos). Santiago y Joaquín entran gratis, pero también necesitan su boleto con hora.', ref: 'Museo del Louvre', date: '2026-12-30', when: 'Mié 30 dic', short: '32 € adulto', entrada: 'e-louvre',
       price: '32 € por adulto (es el precio para visitantes de fuera de Europa desde 2026). Menores de 18 años gratis.',
       where: 'Con boleto con hora se entra por la Pirámide. La entrada del Carrousel, subterránea, por el 99 de la Rue de Rivoli, suele tener menos fila.',
       note: 'Cierra los martes.', href: 'https://www.louvre.fr', link: 'Comprar' },
-    { name: 'Sainte-Chapelle', ref: 'Sainte-Chapelle', date: '2026-12-30', when: 'Mié 30 dic', short: '22 € adulto', entrada: 'e-chapelle',
+    { name: 'Sainte-Chapelle', sum: '88 € los seis', total: 'Los seis: 88 € (4 adultos). Santiago y Joaquín entran gratis.', ref: 'Sainte-Chapelle', date: '2026-12-30', when: 'Mié 30 dic', short: '22 € adulto', entrada: 'e-chapelle',
       price: '22 € por adulto (precio para visitantes de fuera de Europa). Menores de 18 gratis. Se reserva con hora.',
       where: 'Entrada en el 10 del Boulevard du Palais, dentro del Palacio de Justicia; hay control de seguridad.',
       href: 'https://www.sainte-chapelle.fr', link: 'Comprar' },
-    { name: 'Notre-Dame', ref: 'Notre-Dame', date: '2026-12-30', when: 'Mié 30 dic', short: 'gratis', entrada: 'e-notredame',
+    { name: 'Notre-Dame', sum: 'gratis', total: 'Entrar a la catedral: gratis para los seis. Las torres: 64 € los 4 adultos; los niños no deberían pagar (revisar). Son más de 400 gradas: difícil con Joaquín.', ref: 'Notre-Dame', date: '2026-12-30', when: 'Mié 30 dic', short: 'gratis', entrada: 'e-notredame',
       price: 'La catedral es gratis. Subir a las torres cuesta 16 € por adulto, con hora reservada.',
       where: 'Se entra por la fachada principal, en la plaza. Sin reserva la fila puede ser larga.',
       href: 'https://www.notredamedeparis.fr', link: 'Reservar' },
-    { name: 'Barco por el Sena', ref: 'Barcos Vedettes du Pont Neuf', date: '2026-12-30', when: 'Mié 30 dic, en la noche', short: '15 € adulto', entrada: 'e-sena',
+    { name: 'Barco por el Sena', sum: '74 € los seis', total: 'Los seis: 74 € en línea (4 adultos 60 €; Santiago y Joaquín 7 € cada uno). En el muelle serían 86 €.', ref: 'Barcos Vedettes du Pont Neuf', date: '2026-12-30', when: 'Mié 30 dic, en la noche', short: '15 € adulto', entrada: 'e-sena',
       price: '15 € por adulto y 7 € por niño de 4 a 12 años comprando en línea (17 € y 9 € en el muelle). Menores de 4 gratis. Dura 1 hora.',
       where: 'El muelle está en la punta de la Isla de la Cité (Square du Vert-Galant): se baja por las gradas que hay a media altura del Pont Neuf.',
       href: 'https://www.vedettesdupontneuf.com', link: 'Comprar' },
-    { name: 'Subir al Arco del Triunfo', ref: 'Arco del Triunfo', date: '2026-12-31', when: 'Jue 31 dic', short: '16 € adulto',
+    { name: 'Subir al Arco del Triunfo', sum: '64 € los seis', total: 'Los seis: 64 € (4 adultos). Santiago y Joaquín entran gratis.', ref: 'Arco del Triunfo', date: '2026-12-31', when: 'Jue 31 dic', short: '16 € adulto',
       price: '16 € por adulto en temporada baja (octubre a marzo); menores de 18 gratis. Una fuente dice que el ascensor no funciona: son 284 gradas.',
       where: 'No crucen la rotonda: se llega por el túnel peatonal que sale de la acera de los Campos Elíseos. La taquilla está abajo, en el túnel.',
       note: 'El 31 puede cerrar temprano por la fiesta de Año Nuevo: revisar.', href: 'https://www.paris-arc-de-triomphe.fr', link: 'Comprar' },
-    { name: 'Jardin d’Acclimatation', ref: 'Jardin d’Acclimatation', short: '7 € la entrada',
+    { name: 'Jardin d’Acclimatation', sum: 'unos 42 € los seis', total: 'Los seis: unos 42 € de entrada si los niños pagan igual (revisar), más los juegos.', ref: 'Jardin d’Acclimatation', short: '7 € la entrada',
       price: '7 € la entrada; cada juego cuesta un boleto de 4,50 €, o hay pase ilimitado desde 15 €.',
       where: 'Entrada principal a 8 min a pie de la estación Les Sablons.',
       href: 'https://www.jardindacclimatation.fr', link: 'Comprar' }
   ],
   'Praga': [
-    { name: 'Reloj Astronómico y torre del Ayuntamiento', ref: 'Plaza de la Ciudad Vieja, Reloj Astronómico y mercado', date: '2027-01-01', when: 'Vie 1 ene', short: 'gratis verlo',
+    { name: 'Reloj Astronómico y torre del Ayuntamiento', sum: 'gratis verlo', total: 'Subir a la torre: unos 1 140 Kč los 3 adultos (aprox.); los niños pagan menos (revisar).', ref: 'Plaza de la Ciudad Vieja, Reloj Astronómico y mercado', date: '2027-01-01', when: 'Vie 1 ene', short: 'gratis verlo',
       price: 'Ver el show del reloj desde la plaza es gratis. Subir a la torre cuesta unos 380 Kč por adulto (aprox., revisar).',
       where: 'La entrada a la torre está en el mismo edificio del reloj, a la vuelta, por la oficina de turismo.' },
-    { name: 'Castillo de Praga', ref: 'Castillo de Praga y Catedral de San Vito', date: '2027-01-02', when: 'Sáb 2 ene', short: '450 Kč adulto', entrada: 'e-castillo',
-      price: 'Circuito principal: 450 Kč por adulto, 300 Kč de 6 a 16 años y 950 Kč el boleto familiar. Vale 2 días. Para los cinco, un familiar más un adulto son unos 1 400 Kč (revisar las condiciones del familiar).',
+    { name: 'Castillo de Praga', sum: '1 400 Kč los cinco', total: 'Los cinco: 1 400 Kč, unos 57 € (boleto familiar de 950 Kč para 2 adultos con Santiago y Joaquín, más 1 adulto de 450 Kč). Sin el familiar serían 1 650 Kč; los menores de 6 años, como Joaquín, no pagan.', ref: 'Castillo de Praga y Catedral de San Vito', date: '2027-01-02', when: 'Sáb 2 ene', short: '450 Kč adulto', entrada: 'e-castillo',
+      price: 'Circuito principal: 450 Kč por adulto, 300 Kč de 6 a 16 años y 950 Kč el boleto familiar. Vale 2 días.',
       where: 'Hay taquillas en el segundo y el tercer patio. Llegando en el tranvía 22 (parada Pražský hrad) se entra por el norte, directo al segundo patio.',
       note: 'Entrar a los patios y ver el cambio de guardia es gratis.', href: 'https://www.hrad.cz', link: 'Comprar' },
-    { name: 'Torre mirador de Petřín y laberinto', ref: 'Torre mirador de Petřín y laberinto', date: '2027-01-02', when: 'Sáb 2 ene', short: '250 Kč adulto',
+    { name: 'Torre mirador de Petřín y laberinto', sum: '750 Kč los cinco', total: 'Los cinco: 750 Kč la torre (familiar de 500 Kč más 1 adulto de 250 Kč). Con el laberinto de espejos: 900 Kč. Joaquín no paga.', ref: 'Torre mirador de Petřín y laberinto', date: '2027-01-02', when: 'Sáb 2 ene', short: '250 Kč adulto',
       price: 'Torre: 250 Kč adultos, 170 Kč de 6 a 15 años y 500 Kč familiar. Torre más laberinto de espejos: 300, 200 y 600 Kč. El ascensor de la torre cuesta 150 Kč más.',
       where: 'Arriba de la colina, a 5 min de la estación alta del funicular. Se paga ahí mismo.' },
-    { name: 'Funicular de Petřín', ref: 'Funicular de Petřín (abajo)', date: '2027-01-02', when: 'Sáb 2 ene', short: 'unos 90–100 Kč',
+    { name: 'Funicular de Petřín', sum: 'unos 300 Kč los adultos', total: 'Los 3 adultos: unos 300 Kč por viaje (aprox.); el precio de los niños hay que revisarlo.', ref: 'Funicular de Petřín (abajo)', date: '2027-01-02', when: 'Sáb 2 ene', short: 'unos 90–100 Kč',
       price: 'Unos 90 a 100 Kč por viaje (revisar). El boleto normal de transporte no sirve.',
       where: 'La estación de abajo está junto a la parada de tranvía Újezd.' },
-    { name: 'Zoológico de Praga', ref: 'Zoológico de Praga', short: 'unos 350 Kč',
+    { name: 'Zoológico de Praga', sum: 'unos 1 050 Kč los adultos', total: 'Los 3 adultos: unos 1 050 Kč (aprox.); los niños pagan menos (revisar).', ref: 'Zoológico de Praga', short: 'unos 350 Kč',
       price: 'Unos 350 Kč por adulto (aprox., revisar).',
       where: 'La entrada principal está junto a la parada final del bus 112, Zoo Praha-Troja.',
       href: 'https://www.zoopraha.cz', link: 'Ver' }
   ],
   'Madrid': [
-    { name: 'Botes del Retiro', ref: 'Parque del Retiro y Palacio de Cristal', date: '2027-01-04', when: 'Lun 4 ene', short: '6 € por bote',
-      price: '6 € por bote entre semana y 8 € en fin de semana y feriados. Son 45 minutos y caben 4 personas: para los cinco, 2 botes.',
+    { name: 'Botes del Retiro', sum: '12 € los cinco', total: 'Los cinco: 12 € (2 botes; el lunes 4 es precio de día de semana).', ref: 'Parque del Retiro y Palacio de Cristal', date: '2027-01-04', when: 'Lun 4 ene', short: '6 € por bote',
+      price: '6 € por bote entre semana y 8 € en fin de semana y feriados. Son 45 minutos y caben 4 personas por bote.',
       where: 'El embarcadero está en el lado norte del Estanque Grande, entrando al parque por la Puerta de Alcalá.' },
-    { name: 'Palacio Real', ref: 'Palacio Real', date: '2027-01-05', when: 'Mar 5 ene', short: '18 € adulto', entrada: 'e-palacio',
+    { name: 'Palacio Real', sum: '63 € los cinco', total: 'Los cinco: 63 € (3 adultos 54 € y Santiago 9 €; Joaquín, con 4 años, entra gratis).', ref: 'Palacio Real', date: '2027-01-05', when: 'Mar 5 ene', short: '18 € adulto', entrada: 'e-palacio',
       price: '18 € por adulto y 9 € de 5 a 16 años; menores de 5 gratis.',
       where: 'La entrada de visitantes está en la Plaza de la Armería, frente a la Catedral de la Almudena.',
       note: 'Las entradas oficiales se agotan con semanas de anticipación. Revisar si el 5 cierra temprano por la Cabalgata.', href: 'https://www.patrimonionacional.es', link: 'Comprar' },
-    { name: 'Tour del Bernabéu', ref: 'Estadio Santiago Bernabéu', date: '2027-01-06', when: 'Mié 6 ene', short: 'desde 35 € adulto', entrada: 'e-bernabeu',
+    { name: 'Tour del Bernabéu', sum: '135 a 150 € los cinco', total: 'Los cinco: entre 135 y 150 € (3 adultos y Santiago con precio de niño). Joaquín, con 4 años, normalmente no paga (revisar).', ref: 'Estadio Santiago Bernabéu', date: '2027-01-06', when: 'Mié 6 ene', short: 'desde 35 € adulto', entrada: 'e-bernabeu',
       price: 'Tour clásico desde 35 a 39 € por adulto y unos 30 a 33 € hasta los 14 años, comprando en línea.',
       where: 'El boleto indica la puerta de entrada al estadio; la estación de metro Santiago Bernabéu sale enfrente.',
       href: 'https://www.realmadrid.com/tour-bernabeu', link: 'Comprar' },
-    { name: 'Museo del Prado', ref: 'Museo del Prado', date: '2027-01-06', when: 'Mié 6 ene', short: '15 € adulto', entrada: 'e-prado',
+    { name: 'Museo del Prado', sum: '45 € los cinco', total: 'Los cinco: 45 € (3 adultos). Santiago y Joaquín entran gratis.', ref: 'Museo del Prado', date: '2027-01-06', when: 'Mié 6 ene', short: '15 € adulto', entrada: 'e-prado',
       price: '15 € por adulto; menores de 18 gratis. Gratis para todos de lunes a sábado de 18:00 a 20:00 y domingos y feriados de 17:00 a 19:00, con fila larga.',
       where: 'Las taquillas están en la Puerta de Goya, del lado norte; se entra por la Puerta de los Jerónimos.',
       note: 'El 6 de enero tiene horario reducido: revisar.', href: 'https://www.museodelprado.es', link: 'Comprar' },
-    { name: 'Naviluz (bus de las luces de Navidad)', ref: 'Plaza de Colón (sale el Naviluz)', short: '18–20 € adulto',
+    { name: 'Naviluz (bus de las luces de Navidad)', sum: '77 € los cinco', total: 'Los cinco: 77 € el 3 o el 4 de enero (3 adultos 60 € y Santiago 17 €; Joaquín, menor de 7, gratis). El 6 de enero: 69 €.', ref: 'Plaza de Colón (sale el Naviluz)', short: '18–20 € adulto',
       price: 'Del 21 de diciembre al 4 de enero: 20 € adultos y 17 € niños de 7 a 11 años. El 6 de enero: 18 € y 15 €. Menores de 7 gratis. Solo se compra en línea.',
       where: 'Sale de la Plaza de Colón. Este año se llama City Tour Navidad.',
       note: 'No funciona el 5 de enero. Les sirve el 3 o el 4 en la noche, o el 6.' }
@@ -1106,7 +1114,7 @@ const tourByEntrada = (id) => tourList.find((t) => t.entrada === id);
 const toursOn = (iso) => tourList.filter((t) => [].concat(t.date || []).includes(iso));
 const tourTag = (t) => `<span class="tour-tag">🎟 ${t.short}</span>`;
 // Etiqueta naranja para el plan del día: al tocarla lleva al tour en la tarjeta de su ciudad.
-const tourChip = (t, withDay) => `<button type="button" class="tour-chip" data-tour-go="${t.place}" data-i="${t.i}">🎟 ${withDay && t.when ? `${t.when.replace(/^\S+ /, '')} · ` : ''}${t.name} · <b>${t.short}</b></button>`;
+const tourChip = (t, withDay) => `<button type="button" class="tour-chip" data-tour-go="${t.place}" data-i="${t.i}">🎟 ${withDay && t.when ? `${t.when.replace(/^\S+ /, '')} · ` : ''}${t.name} · <b>${t.sum || t.short}</b></button>`;
 const tourChipsHtml = (list, withDay) => (list.length ? `<div class="tour-chips">${list.map((t) => tourChip(t, withDay)).join('')}</div>` : '');
 
 function tourItemHtml(t) {
@@ -1115,6 +1123,7 @@ function tourItemHtml(t) {
     <div class="tour-top"><span class="tour-name">${t.name}</span><span class="tour-price">${t.short}</span></div>
     ${t.when ? `<span class="tour-when">${t.when}</span>` : ''}
     <p><b>Precio:</b> ${t.price}</p>
+    ${t.total ? `<p class="tour-total"><b>Para nosotros:</b> ${t.total}</p>` : ''}
     <p><b>Dónde se toma:</b> ${t.where}</p>
     ${t.note ? `<p class="tour-note">${t.note}</p>` : ''}
     <div class="tour-actions">
@@ -1128,7 +1137,7 @@ function toursHtml(place) {
   const list = tours[place];
   if (!list) return '';
   return `<p class="rec-sub rec-sub-tour">🎟 Tours y entradas · dónde se toman y cuánto cuestan</p>
-    <p class="map-help">Precios de 2026, revisados en diciembre. Pueden cambiar: confirmar al comprar.</p>
+    <p class="map-help">${tourGroup[place] || ''} Precios de 2026, revisados en diciembre. Pueden cambiar: confirmar al comprar.</p>
     <ul class="tour-list">${list.map((t, i) => tourItemHtml({ ...t, place, i })).join('')}</ul>`;
 }
 
