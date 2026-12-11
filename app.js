@@ -639,13 +639,13 @@ const transit = {
       from: 'Desde el hotel · Mamaison Residence',
       routes: [
         { to: 'Castillo de Praga, Catedral de San Vito y Callejón del Oro', ref: 'Castillo de Praga y Catedral de San Vito', lines: ['t22'], how: 'dirección Bílá Hora hasta <b>Pražský hrad</b> y 5 min a pie. Se llega por arriba, sin cuesta, y se baja caminando.', time: '20 min' },
-        { to: 'Malá Strana: San Nicolás y Muro de John Lennon', ref: 'Iglesia de San Nicolás (Malá Strana)', lines: ['t22'], how: 'dirección Bílá Hora hasta <b>Malostranské náměstí</b> (San Nicolás) o <b>Hellichova</b> (Muro de Lennon, 5 min a pie).', time: '15 min' },
+        { to: 'Malá Strana: San Nicolás y Muro de John Lennon', ref: 'Iglesia de San Nicolás (Malá Strana)', lines: ['t22'], how: 'dirección Bílá Hora hasta <b>Malostranské náměstí</b> (San Nicolás) o <b>Tyršův dům</b> (Muro de Lennon, 5 min a pie; de regreso esa parada se llama Pražské Jezulátko).', time: '15 min' },
         { to: 'Petřín: funicular, torre mirador y laberinto', ref: 'Funicular de Petřín (abajo)', lines: ['t22'], how: 'dirección Bílá Hora hasta <b>Újezd</b>; de ahí sale el funicular.', time: '12 min' },
         { to: 'Plaza de la Ciudad Vieja, Reloj Astronómico y mercados', ref: 'Plaza de la Ciudad Vieja, Reloj Astronómico y mercado', lines: ['pC', 'pA'], how: 'línea C desde I. P. Pavlova, 1 parada hasta Muzeum; ahí línea A (dirección Nemocnice Motol), 2 paradas hasta <b>Staroměstská</b> y 5 min a pie. O 20 min caminando.', time: '15 min' },
         { to: 'Barrio Judío y Puente de Carlos', ref: 'Puente de Carlos', lines: ['pC', 'pA'], how: 'igual, hasta <b>Staroměstská</b>: el Barrio Judío está a 3 min y el puente a 6 min a pie.', time: '15 min' },
         { to: 'Plaza de Wenceslao y su mercado', ref: 'Plaza de Wenceslao y su mercado', lines: ['walk'], how: '10 min; o línea C, 1 parada hasta Muzeum.', time: '10 min' },
         { to: 'Fortaleza de Vyšehrad', ref: 'Fortaleza de Vyšehrad', lines: ['pC'], how: 'desde I. P. Pavlova (dirección Háje), 1 parada hasta <b>Vyšehrad</b> y 10 min a pie.', time: '15 min' },
-        { to: 'Zoológico de Praga', ref: 'Zoológico de Praga', lines: ['pC', 'b112'], how: 'línea C (dirección Letňany), 5 paradas hasta Nádraží Holešovice; ahí bus 112 hasta <b>Zoologická zahrada</b>.', time: '40 min' }
+        { to: 'Zoológico de Praga', ref: 'Zoológico de Praga', lines: ['pC', 'b112'], how: 'línea C (dirección Letňany), 5 paradas hasta Nádraží Holešovice; ahí bus 112 hasta el final, <b>Zoo Praha-Troja</b>.', time: '40 min' }
       ]
     }],
     trips: [
@@ -695,6 +695,90 @@ const transit = {
     ]
   }
 };
+
+// Estaciones cercanas a los lugares. Coordenadas de los datos oficiales de cada red (TfL, IDFM, PID, CRTM).
+// kind: M metro (por defecto), T tranvía, R tren, B bus. q = sufijo para buscar la estación en Google Maps.
+const stations = {
+  'Londres': { q: ' Underground Station, London', list: [
+      { name: 'Gloucester Road', lat: 51.49432, lng: -0.18266, lines: ['picc', 'dist', 'circ'], note: 'La estación del hotel, a 5 min a pie.' },
+      { name: 'Earl’s Court', lat: 51.49206, lng: -0.19338, lines: ['picc', 'dist'], note: 'También a 5 min del hotel.' },
+      { name: 'South Kensington', lat: 51.49409, lng: -0.17414, lines: ['picc', 'dist', 'circ'], note: 'Museos de Historia Natural, Ciencia y V&A.' },
+      { name: 'Westminster', lat: 51.50132, lng: -0.12486, lines: ['dist', 'circ'], note: 'Big Ben, Abadía de Westminster y London Eye.' },
+      { name: 'Green Park', lat: 51.50695, lng: -0.14279, lines: ['picc'], note: 'Palacio de Buckingham.' },
+      { name: 'Embankment', lat: 51.50706, lng: -0.12267, lines: ['dist', 'circ'], note: 'Trafalgar Square y National Gallery.' },
+      { name: 'Piccadilly Circus', lat: 51.51005, lng: -0.1338, lines: ['picc'], note: 'Regent Street, Oxford Street y Carnaby.' },
+      { name: 'Leicester Square', lat: 51.51139, lng: -0.12843, lines: ['picc', 'north'], note: 'Soho y Chinatown. Aquí se cambia a la Northern para Camden.' },
+      { name: 'Covent Garden', lat: 51.51309, lng: -0.12444, lines: ['picc'], note: 'Covent Garden. Solo tiene ascensores y se llena.' },
+      { name: 'Hyde Park Corner', lat: 51.50303, lng: -0.15244, lines: ['picc'], note: 'Winter Wonderland y Hyde Park.' },
+      { name: 'Knightsbridge', lat: 51.50167, lng: -0.16051, lines: ['picc'], note: 'Harrods.' },
+      { name: 'High Street Kensington', lat: 51.50106, lng: -0.19279, lines: ['circ', 'dist'], note: 'Palacio de Kensington.' },
+      { name: 'Notting Hill Gate', lat: 51.50913, lng: -0.1961, lines: ['circ', 'dist'], note: 'Notting Hill y Portobello Road.' },
+      { name: 'Holborn', lat: 51.51758, lng: -0.12047, lines: ['picc'], note: 'British Museum.' },
+      { name: 'Mansion House', lat: 51.51212, lng: -0.09401, lines: ['dist', 'circ'], note: 'Catedral de St Paul’s.' },
+      { name: 'Monument', lat: 51.5107, lng: -0.08597, lines: ['dist', 'circ'], note: 'Sky Garden.' },
+      { name: 'Tower Hill', lat: 51.50997, lng: -0.07655, lines: ['dist', 'circ'], note: 'Torre de Londres y Tower Bridge.' },
+      { name: 'King’s Cross St Pancras', lat: 51.53066, lng: -0.12319, lines: ['picc'], note: 'Eurostar a París y andén 9¾.' },
+      { name: 'Camden Town', lat: 51.53929, lng: -0.14274, lines: ['north'], note: 'Camden Market.' },
+      { name: 'Fulham Broadway', lat: 51.48008, lng: -0.19542, lines: ['dist'], note: 'Stamford Bridge (Chelsea).' }
+  ] },
+  'Disneyland Paris': { q: ' RER, France', list: [
+      { name: 'Val d’Europe', lat: 48.85494, lng: 2.7728, lines: ['rerA'], note: 'Centro comercial Val d’Europe y outlet La Vallée Village.', kind: 'R' }
+  ] },
+  'París': { q: ' métro, Paris', list: [
+      { name: 'Étienne Marcel', lat: 48.86369, lng: 2.3493, lines: ['m4'], note: 'La del apartamento del Louvre, a 2 min.' },
+      { name: 'Réaumur–Sébastopol', lat: 48.86619, lng: 2.35212, lines: ['m3', 'm4'], note: 'A 5 min del apartamento. Línea 3 a Galerías Lafayette y Parque Monceau.' },
+      { name: 'Châtelet', lat: 48.85815, lng: 2.34784, lines: ['m1', 'm4'], note: 'A 7 min del apartamento. Línea 1 a los Campos Elíseos y el Arco del Triunfo.' },
+      { name: 'Châtelet–Les Halles', lat: 48.86175, lng: 2.34698, lines: ['rerA', 'rerB'], note: 'RER A a Disney y RER B al aeropuerto.', kind: 'R' },
+      { name: 'Strasbourg–Saint-Denis', lat: 48.86934, lng: 2.35385, lines: ['m4', 'm9'], note: 'Cambio de la línea 4 a la 9 para ir al Trocadero.' },
+      { name: 'Trocadéro', lat: 48.86347, lng: 2.28763, lines: ['m9'], note: 'La mejor vista de la Torre Eiffel; la torre queda a 10 min a pie.' },
+      { name: 'Charles de Gaulle–Étoile', lat: 48.87451, lng: 2.2959, lines: ['m1'], note: 'Arco del Triunfo.' },
+      { name: 'George V', lat: 48.87193, lng: 2.30081, lines: ['m1'], note: 'Campos Elíseos, parte alta.' },
+      { name: 'Franklin D. Roosevelt', lat: 48.86894, lng: 2.30971, lines: ['m1', 'm9'], note: 'Campos Elíseos. Cambio entre las líneas 1 y 9.' },
+      { name: 'Saint-Philippe-du-Roule', lat: 48.87277, lng: 2.31056, lines: ['m9'], note: 'La del apartamento de Año Nuevo, a 3 min.' },
+      { name: 'Les Sablons', lat: 48.87995, lng: 2.27138, lines: ['m1'], note: 'Jardin d’Acclimatation, a 8 min a pie.' },
+      { name: 'Havre–Caumartin', lat: 48.87362, lng: 2.32758, lines: ['m3', 'm9'], note: 'Galerías Lafayette y Printemps.' },
+      { name: 'Chaussée d’Antin–La Fayette', lat: 48.87313, lng: 2.33373, lines: ['m9'], note: 'Galerías Lafayette, viniendo en la línea 9.' },
+      { name: 'Villiers', lat: 48.88138, lng: 2.31586, lines: ['m3', 'm2'], note: 'Parque Monceau, a 5 min a pie.' },
+      { name: 'Barbès–Rochechouart', lat: 48.88369, lng: 2.34982, lines: ['m4', 'm2'], note: 'Cambio de la línea 4 a la 2 para Montmartre.' },
+      { name: 'Anvers', lat: 48.88287, lng: 2.34415, lines: ['m2'], note: 'Sacré-Cœur y el funicular de Montmartre.' },
+      { name: 'Cité', lat: 48.85506, lng: 2.34718, lines: ['m4'], note: 'Notre-Dame y Sainte-Chapelle.' },
+      { name: 'Odéon', lat: 48.85208, lng: 2.33999, lines: ['m4'], note: 'Jardín de Luxemburgo, a 6 min a pie.' },
+      { name: 'Tuileries', lat: 48.86458, lng: 2.32966, lines: ['m1'], note: 'Mercado de Navidad de las Tullerías y Angelina.' },
+      { name: 'Palais Royal–Musée du Louvre', lat: 48.86258, lng: 2.33647, lines: ['m1'], note: 'Museo del Louvre.' },
+      { name: 'Gare du Nord', lat: 48.88075, lng: 2.35719, lines: ['rerB', 'm4'], note: 'Llegada del Eurostar. RER B al aeropuerto.', kind: 'R' }
+  ] },
+  'Praga': { q: ', Praha', list: [
+      { name: 'I. P. Pavlova', lat: 50.07488, lng: 14.43064, lines: ['pC', 't22'], note: 'El metro del hotel, a 5 min. También para el tranvía 22.' },
+      { name: 'Štěpánská', lat: 50.0756, lng: 14.4234, lines: ['t22'], note: 'La parada de tranvía más cercana al hotel, a 3 min.', kind: 'T' },
+      { name: 'Muzeum', lat: 50.07965, lng: 14.43205, lines: ['pC', 'pA'], note: 'Cambio entre las líneas C y A. Plaza de Wenceslao.' },
+      { name: 'Staroměstská', lat: 50.08862, lng: 14.41645, lines: ['pA'], note: 'Plaza de la Ciudad Vieja, Barrio Judío y Puente de Carlos.' },
+      { name: 'Malostranské náměstí', lat: 50.08799, lng: 14.40442, lines: ['t22'], note: 'Iglesia de San Nicolás y Malá Strana.', kind: 'T' },
+      { name: 'Újezd', lat: 50.08115, lng: 14.40476, lines: ['t22'], note: 'Funicular de Petřín.', kind: 'T' },
+      { name: 'Vyšehrad', lat: 50.06146, lng: 14.43031, lines: ['pC'], note: 'Fortaleza de Vyšehrad, a 10 min a pie.' },
+      { name: 'Nádraží Holešovice', lat: 50.10905, lng: 14.43939, lines: ['pC', 'b112'], note: 'Aquí se cambia al bus 112 para el zoológico.' },
+      { name: 'Pražský hrad', lat: 50.0934, lng: 14.3988, lines: ['t22'], note: 'Castillo de Praga, a 5 min a pie. Se llega por arriba, sin cuesta.', kind: 'T' },
+      { name: 'Tyršův dům', lat: 50.08419, lng: 14.40447, lines: ['t22'], note: 'Muro de John Lennon, a 5 min a pie. Antes se llamaba Hellichova; de regreso la parada se llama Pražské Jezulátko.', kind: 'T' },
+      { name: 'Zoo Praha-Troja', lat: 50.11675, lng: 14.41174, lines: ['b112'], note: 'Zoológico de Praga. Final del bus 112.', kind: 'B' }
+  ] },
+  'Madrid': { q: ' Metro, Madrid', list: [
+      { name: 'Sol', lat: 40.41685, lng: -3.70326, lines: ['ml1', 'ml2', 'ml3'], note: 'Puerta del Sol, Cortylandia, San Ginés, Plaza Mayor y Mercado de San Miguel.' },
+      { name: 'Ópera', lat: 40.41809, lng: -3.70937, lines: ['ml2', 'ml5', 'mlR'], note: 'Palacio Real y Catedral de la Almudena.' },
+      { name: 'Plaza de España', lat: 40.42377, lng: -3.71101, lines: ['ml3', 'ml10'], note: 'Templo de Debod, a 8 min a pie.' },
+      { name: 'Callao', lat: 40.42012, lng: -3.70566, lines: ['ml3', 'ml5'], note: 'Gran Vía.' },
+      { name: 'Gran Vía', lat: 40.42001, lng: -3.70249, lines: ['ml1', 'ml5'], note: 'Gran Vía.' },
+      { name: 'Banco de España', lat: 40.41913, lng: -3.69482, lines: ['ml2'], note: 'Cibeles y Museo del Prado.' },
+      { name: 'Retiro', lat: 40.42031, lng: -3.68624, lines: ['ml2'], note: 'Parque del Retiro y Puerta de Alcalá.' },
+      { name: 'Estación del Arte', lat: 40.40885, lng: -3.69249, lines: ['ml1'], note: 'Museo del Prado, a 10 min a pie.' },
+      { name: 'Colón', lat: 40.42542, lng: -3.69101, lines: ['ml4'], note: 'Plaza de Colón (Naviluz) y Cabalgata de Reyes.' },
+      { name: 'Rubén Darío', lat: 40.43316, lng: -3.68954, lines: ['ml5'], note: 'Buen lugar para ver la Cabalgata de Reyes.' },
+      { name: 'Gregorio Marañón', lat: 40.43801, lng: -3.69141, lines: ['ml7', 'ml10'], note: 'Buen lugar para ver la Cabalgata de Reyes.' },
+      { name: 'Santiago Bernabéu', lat: 40.45159, lng: -3.69038, lines: ['ml10'], note: 'Estadio Santiago Bernabéu.' },
+      { name: 'Nuevos Ministerios', lat: 40.4466, lng: -3.69242, lines: ['ml8', 'ml10', 'cerc'], note: 'Línea 8 y Cercanías al aeropuerto.' },
+      { name: 'Recoletos', lat: 40.42341, lng: -3.69086, lines: ['cerc'], note: 'Tren Cercanías directo a la T4 del aeropuerto.', kind: 'R' },
+      { name: 'Atocha', lat: 40.40659, lng: -3.6893, lines: ['cerc', 'ml1'], note: 'Tren Cercanías y bus Exprés al aeropuerto.', kind: 'R' }
+  ] }
+};
+const stationKinds = { M: 'Metro', T: 'Tranvía', R: 'Tren', B: 'Bus' };
 
 const linePill = (k) => { const [name, bg, fg] = LN[k]; return `<span class="line-pill${k === 'mlR' ? ' line-pill-outline' : ''}" style="background:${bg};color:${fg}">${name}</span>`; };
 
@@ -771,6 +855,9 @@ function toggleMark(btn) {
 }
 
 // El mapa se crea la primera vez que se abre la tarjeta de la ciudad.
+// Los globos se abren angostos y lejos de los botones del mapa para que no queden tapados.
+const popupOpts = { maxWidth: 200, autoPanPaddingTopLeft: [54, 8], autoPanPaddingBottomRight: [58, 8] };
+
 function initMap(el) {
   if (!el) return;
   const place = el.dataset.place;
@@ -792,16 +879,74 @@ function initMap(el) {
   const popup = (p, label) => `<b>${label}. ${p.name}</b><br /><a href="${directionsUrl(p, m.city)}" target="_blank" rel="noopener">Cómo llegar ↗</a>`;
   const points = [];
   m.hotels.forEach((h) => {
-    L.marker([h.lat, h.lng], { icon: L.divIcon({ className: 'map-pin hotel', html: 'H', iconSize: [26, 26], iconAnchor: [13, 13] }), zIndexOffset: 1000 }).bindPopup(popup(h, 'H')).addTo(map);
+    L.marker([h.lat, h.lng], { icon: L.divIcon({ className: 'map-pin hotel', html: 'H', iconSize: [26, 26], iconAnchor: [13, 13] }), zIndexOffset: 1000 }).bindPopup(popup(h, 'H'), popupOpts).addTo(map);
     points.push([h.lat, h.lng]);
   });
   const markers = m.places.map((p, i) => {
     points.push([p.lat, p.lng]);
-    return L.marker([p.lat, p.lng], { icon: placeIcon(place, i) }).bindPopup(popup(p, i + 1)).addTo(map);
+    return L.marker([p.lat, p.lng], { icon: placeIcon(place, i) }).bindPopup(popup(p, i + 1), popupOpts).addTo(map);
   });
   map.fitBounds(points, { padding: [18, 18] });
   mapEntries[place] = { map, markers };
   addGpsButton(map, el, m, L.latLngBounds(points));
+  addStations(map, place, m);
+}
+
+// Estaciones de metro, tren y tranvía: pines cuadrados que se pueden ocultar con el botón 🚇.
+function addStations(map, place, m) {
+  const st = stations[place];
+  if (!st) return;
+  const layer = L.layerGroup();
+  const entry = mapEntries[place];
+  entry.stationLayer = layer;
+  entry.stationMarkers = st.list.map((s) => {
+    const kind = s.kind || 'M';
+    const html = `<b>${stationKinds[kind]} · ${s.name}</b><br />${s.lines.map(linePill).join('')}<br />${s.note}<br /><a href="${directionsUrl({ q: s.name + st.q }, m.city)}" target="_blank" rel="noopener">Cómo llegar ↗</a>`;
+    return L.marker([s.lat, s.lng], { icon: L.divIcon({ className: 'map-pin station', html: kind, iconSize: [20, 20], iconAnchor: [10, 10] }), zIndexOffset: -500, title: s.name }).bindPopup(html, popupOpts).addTo(layer);
+  });
+  layer.addTo(map);
+  entry.stationBtn = null;
+  const control = L.control({ position: 'topright' });
+  control.onAdd = () => {
+    const btn = L.DomUtil.create('button', 'map-gps-btn map-st-btn');
+    btn.type = 'button';
+    btn.title = 'Mostrar u ocultar estaciones';
+    btn.setAttribute('aria-label', 'Mostrar u ocultar estaciones');
+    btn.setAttribute('aria-pressed', 'true');
+    btn.textContent = '🚇';
+    entry.stationBtn = btn;
+    L.DomEvent.disableClickPropagation(btn);
+    L.DomEvent.on(btn, 'click', () => {
+      const on = map.hasLayer(layer);
+      if (on) map.removeLayer(layer); else layer.addTo(map);
+      btn.setAttribute('aria-pressed', String(!on));
+    });
+    return btn;
+  };
+  control.addTo(map);
+}
+
+// Desde la lista de estaciones: acerca el mapa a la estación y abre su globo.
+function showStation(place, i) {
+  const card = document.getElementById(`lugar-${slug(place)}`);
+  const el = card && card.querySelector('.rec-map');
+  if (!el) return;
+  initMap(el);
+  const entry = mapEntries[place];
+  if (!entry || !entry.stationMarkers) return;
+  if (!entry.map.hasLayer(entry.stationLayer)) {
+    entry.stationLayer.addTo(entry.map);
+    if (entry.stationBtn) entry.stationBtn.setAttribute('aria-pressed', 'true');
+  }
+  const marker = entry.stationMarkers[i];
+  entry.map.setView(marker.getLatLng(), 16, { animate: false });
+  marker.openPopup();
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function stationListHtml(place) {
+  return stations[place].list.map((s, i) => `<li><button type="button" class="st-btn" data-station="${place}" data-i="${i}"><span class="map-pin station">${s.kind || 'M'}</span>${s.name}</button>
+    <div class="st-info">${s.lines.map(linePill).join('')} ${s.note}</div></li>`).join('');
 }
 
 function openPlace(place, scroll) {
@@ -1260,12 +1405,16 @@ function renderTrip() {
         </summary>
         <div class="rec-body">
         ${maps[r.place] ? `<p class="rec-sub">Mapa · toca un número para ver cómo llegar, o 📍 para ver dónde estás</p>
+        ${stations[r.place] ? `<p class="map-legend"><span class="map-pin station">M</span> Los cuadritos son estaciones (M metro, T tranvía, R tren, B bus): toca una para ver sus líneas. El botón 🚇 las oculta.</p>` : ''}
         <div class="rec-map" data-place="${r.place}"></div>
         <p class="map-gps-note" data-place="${r.place}" hidden></p>
         ${maps[r.place].note ? `<p class="map-note">${maps[r.place].note}</p>` : ''}
         <details class="map-details"><summary>Lista de lugares del mapa · <span class="map-count">${visitedText(r.place)}</span></summary>
         <p class="map-help">★ favorito · ✓ ya fuimos. Se guarda solo en este celular.</p>
-        <ul class="map-list">${mapListHtml(r.place)}</ul></details>` : ''}
+        <ul class="map-list">${mapListHtml(r.place)}</ul></details>
+        ${stations[r.place] ? `<details class="map-details"><summary>Estaciones del mapa · ${stations[r.place].list.length}</summary>
+        <p class="map-help">Toca el nombre de una estación para verla de cerca en el mapa.</p>
+        <ul class="st-list">${stationListHtml(r.place)}</ul></details>` : ''}` : ''}
         ${transitHtml(r.place)}
         ${r.nearby ? `<p class="rec-sub">Desde nuestro hotel · ${r.hotel}</p><ul class="rec-nearby">${r.nearby.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''}
         ${r.nearby2 ? `<p class="rec-sub">Desde nuestro hotel · ${r.hotel2}</p><ul class="rec-nearby">${r.nearby2.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''}
@@ -1307,6 +1456,8 @@ document.addEventListener('click', (ev) => {
   if (place) { openPlace(place.dataset.openPlace, true); return; }
   const taxi = ev.target.closest('[data-taxi]');
   if (taxi) { showTaxi(stays[Number(taxi.dataset.taxi)]); return; }
+  const stBtn = ev.target.closest('[data-station]');
+  if (stBtn) { showStation(stBtn.dataset.station, Number(stBtn.dataset.i)); return; }
   const mark = ev.target.closest('.mark-btn');
   if (mark) { toggleMark(mark); return; }
   if (ev.target.closest('[data-close-dialog]')) ev.target.closest('dialog').close();
