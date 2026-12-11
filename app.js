@@ -40,14 +40,14 @@ const itinerary = [
   { day: 4, date: 'Lun 28 dic · Disneyland Paris', title: 'Día de Disney', text: 'Segundo día en los parques.', plan: ['Mañana en el segundo parque (Disney Adventure World, antes Walt Disney Studios): World of Frozen, Ratatouille, Avengers y Toy Story.', 'Tarde de regreso en Disneyland Park: Discoveryland (Buzz Lightyear, Star Wars Hyperspace Mountain) y repetir las favoritas.', 'Fotos con personajes y compras de recuerdos.'] },
   { day: 5, date: 'Mar 29 dic · Disney → París', title: 'Nos mudamos al centro', text: 'Última mañana en Disney y traslado al hotel en el centro de París.', plan: ['Última mañana en Disney o una comida con personajes.', 'Traslado al centro de París (el tren RER A llega directo en unos 40 min).', 'Al atardecer, subir a la Torre Eiffel (boletos comprados antes).', 'En la noche, ver el centelleo de la torre desde Trocadero y las luces de los Campos Elíseos.', 'Ojo: el Louvre cierra los martes.'] },
   { day: 6, date: 'Mié 30 dic · París', title: 'París en el centro', text: 'Día completo para recorrer la ciudad.', plan: ['Mañana: Louvre con entradas compradas y paseo por el Jardín de las Tullerías.', 'Mediodía: Notre-Dame, la Sainte-Chapelle y un crepe en la Île de la Cité.', 'Tarde: árbol de Navidad de las Galerías Lafayette y su terraza con vista.', 'Noche: paseo en barco por el Sena con la ciudad iluminada.', 'Dejar las maletas listas: mañana nos cambiamos al apartamento de los Campos Elíseos.'] },
-  { day: 7, date: 'Jue 31 dic · París', title: 'Fin de año en París', text: 'Nos cambiamos al apartamento de los Campos Elíseos y recibimos el 2027 en París, junto al Arco del Triunfo.', plan: ['Salir del apartamento del Louvre antes de las 10:00; pedir que nos guarden las maletas hasta la tarde.', 'Entrada al apartamento de los Campos Elíseos entre las 15:00 y las 22:00.', 'Tarde: Arco del Triunfo y paseo por los Campos Elíseos con las luces de Navidad.', 'Cena temprano cerca del apartamento (reservar: esa noche muchos restaurantes tienen menú especial).', 'Medianoche: espectáculo de luces y fuegos en el Arco del Triunfo. Con los niños, mejor verlo desde una calle lateral, no en plena avenida.'] },
-  { day: 8, date: 'Vie 1 ene · París → Praga', title: '¡Feliz Año Nuevo!', text: 'Primer día del 2027. Salida del apartamento antes de las 11:00 y vuelo de París a Praga. El regreso de Christofer (1 ene) está pendiente de cambio.', plan: ['Mañana tranquila y maletas listas antes de las 11:00.', 'Al aeropuerto CDG para el vuelo a Praga (por comprar).', 'Llegando, entrar al Mamaison y caminar a la Plaza de la Ciudad Vieja: Reloj Astronómico y mercado de Navidad.', 'Probar el trdelník y un chocolate caliente en el mercado.', 'Revisar el cambio del vuelo de Christofer.'] },
+  { day: 7, date: 'Jue 31 dic · París', title: 'Fin de año en París', text: 'Nos cambiamos al apartamento de los Campos Elíseos y recibimos el 2027 en París, junto al Arco del Triunfo.', plan: ['Salir del apartamento del Louvre antes de las 10:00; pedir que nos guarden las maletas hasta la tarde.', 'Entrada al apartamento de los Campos Elíseos entre las 15:00 y las 22:00.', 'Tarde: Arco del Triunfo y paseo por los Campos Elíseos con las luces de Navidad.', 'Cena temprano cerca del apartamento (reservar: esa noche muchos restaurantes tienen menú especial).', 'Medianoche: espectáculo de luces y fuegos en el Arco del Triunfo. Con los niños, mejor verlo desde una calle lateral, no en plena avenida.', 'Christofer: dejar la maleta lista y el taxi reservado; sale hacia las 4:00 de la madrugada al aeropuerto.'] },
+  { day: 8, date: 'Vie 1 ene · París → Praga', title: '¡Feliz Año Nuevo!', text: 'Primer día del 2027. Christofer se despide de madrugada: vuela de París a Madrid (IB592, 06:50) y de ahí regresa a Guatemala (IB221, 11:50). Los demás salimos del apartamento antes de las 11:00 y volamos de París a Praga.', plan: ['Christofer: taxi a CDG hacia las 4:00 para el vuelo de las 06:50. Llega a Madrid T4 a las 09:05 y pasa a la T4S para el IB221 de las 11:50; llega a Guatemala a las 16:45.', 'Los demás: mañana tranquila y maletas listas antes de las 11:00.', 'Al aeropuerto CDG para el vuelo a Praga (por comprar).', 'Llegando, entrar al Mamaison y caminar a la Plaza de la Ciudad Vieja: Reloj Astronómico y mercado de Navidad.', 'Probar el trdelník y un chocolate caliente en el mercado.'] },
   { day: 9, date: 'Sáb 2 ene · Praga', title: 'Praga', text: 'Día en Praga.', plan: ['Castillo de Praga: Catedral de San Vito y el Callejón del Oro.', 'Cambio de guardia en la entrada del castillo al mediodía.', 'Bajar caminando por Malá Strana, cruzar el Puente de Carlos y subir en funicular al mirador de Petřín.', 'Cena checa: goulash o svíčková.'] },
   { day: 10, date: 'Dom 3 ene · Praga → Madrid', title: 'Último día en Praga', text: 'Mañana en Praga y vuelo en la tarde a Madrid.', plan: ['Puente de Carlos muy temprano, casi vacío, para las fotos.', 'Último paseo por el mercado de Navidad y compras de recuerdos.', 'En la tarde, al aeropuerto para el vuelo a Madrid.'] },
   { day: 11, date: 'Lun 4 ene · Madrid', title: 'Madrid', text: 'Primer día completo en Madrid.', plan: ['Parque del Retiro: botes en el lago y el Palacio de Cristal.', 'Puerta de Alcalá y la Plaza de Cibeles.', 'Tarde: Puerta del Sol, el oso y el madroño, y la Plaza Mayor.', 'Chocolate con churros en San Ginés.'] },
   { day: 12, date: 'Mar 5 ene · Madrid', title: 'Cabalgata de Reyes', text: 'Día en Madrid y, por la tarde, la Cabalgata de Reyes.', plan: ['Mañana: Palacio Real y la Catedral de la Almudena.', 'Mediodía: Mercado de San Miguel para comer de todo un poco.', 'Tarde: Cabalgata de Reyes; llegar temprano para encontrar buen lugar para los niños.'] },
   { day: 13, date: 'Mié 6 ene · Madrid', title: 'Día de Reyes', text: 'Día de Reyes en Madrid, con roscón. Es feriado y muchas tiendas cierran.', plan: ['Desayuno con roscón de Reyes.', 'Tour del estadio Santiago Bernabéu.', 'Tarde: Museo del Prado (revisar horario del feriado) o Templo de Debod al atardecer.', 'Muchas tiendas cierran: dejar las compras para el 4 o el 5.', 'En la noche, hacer las maletas.'] },
-  { day: 14, date: 'Jue 7 ene · Madrid → Guatemala', title: 'De vuelta a casa', text: 'Regresamos todos desde Madrid: vuelo IB221 desde la T4S a las 11:50, directo a Guatemala. Llegada a las 16:45.', plan: ['Salir del hotel hacia las 8:00 rumbo a la T4S (metro o taxi).', 'Estar en el aeropuerto unas 3 horas antes del vuelo de las 11:50.', '¡Llegada a Guatemala a las 16:45!'] }
+  { day: 14, date: 'Jue 7 ene · Madrid → Guatemala', title: 'De vuelta a casa', text: 'Regresamos desde Madrid (Christofer ya volvió el 1 de enero): vuelo IB221 desde la T4S a las 11:50, directo a Guatemala. Llegada a las 16:45.', plan: ['Salir del hotel hacia las 8:00 rumbo a la T4S (metro o taxi).', 'Estar en el aeropuerto unas 3 horas antes del vuelo de las 11:50.', '¡Llegada a Guatemala a las 16:45!'] }
 ];
 
 const stays = [
@@ -176,13 +176,13 @@ const recs = [
       '<b>Caminando:</b> los Campos Elíseos (unos 10 min), el Arco del Triunfo (unos 20 min) y el Parque Monceau, con juegos para los niños (unos 10 min, subiendo por la misma Rue de Courcelles).',
       '<b>Metro:</b> Saint-Philippe-du-Roule (línea 9) y Miromesnil (líneas 9 y 13) quedan a pocos minutos. La noche del 31 cierran algunas estaciones cerca de los Campos Elíseos.',
       '<b>Galerías Lafayette:</b> unos 20 minutos caminando por el Boulevard Haussmann, por si quieren ir el 31 en la mañana.',
-      '<b>A CDG el 1 de enero:</b> con 6 personas y maletas, un taxi o van (unos 55–65 € tarifa fija, 45 minutos). Salida del apartamento antes de las 11:00.'
+      '<b>A CDG el 1 de enero:</b> con 5 personas y maletas, un taxi o van (unos 55–65 € tarifa fija, 45 minutos). Salida del apartamento antes de las 11:00. Christofer sale aparte, hacia las 4:00: reserven su taxi con anticipación, porque en la madrugada de Año Nuevo casi no hay.'
     ],
     tip: 'El metro es la forma más rápida de moverse; compren boletos en las máquinas o usen la app de RATP. Cuidado con los carteristas en el metro, en la Torre Eiffel y en Montmartre. Muchos museos son gratis para menores de 18. El 1 de enero casi todos los museos y muchas tiendas cierran.'
   },
   {
     photo: 'assets/foto-praga.jpg',
-    place: 'Praga', who: 'Todos · 1 al 3 ene',
+    place: 'Praga', who: 'Todos menos Christofer · 1 al 3 ene',
     xmas: [
       '<b>Mercado de la Plaza de la Ciudad Vieja:</b> el más bonito de Europa para muchos, con el árbol gigante, el belén y las casitas de madera. Sigue abierto hasta el 6 de enero, así que nos toca.',
       '<b>Mercado de la Plaza de Wenceslao:</b> también hasta el 6 de enero, de 10:00 a 22:00. Más comida y menos gente que en la Ciudad Vieja.',
@@ -210,13 +210,13 @@ const recs = [
       '<b>Al castillo:</b> el tranvía 22 desde Karlovo náměstí sube hasta la parada Pražský hrad; así se ahorran la cuesta y bajan caminando por Malá Strana.',
       '<b>Vyšehrad:</b> la fortaleza está a 15 minutos caminando al sur del hotel; un mirador alto y tranquilo sobre el río, con parque para los niños.',
       '<b>Para comer cerca:</b> la zona de Vinohrady, a 10 minutos, tiene muchos restaurantes y cafés buenos y menos turísticos que el centro.',
-      '<b>Al aeropuerto el 3:</b> taxi o Uber, unos 30–40 minutos; con 6 personas y maletas, pidan una van. Dejen las maletas en el hotel por la mañana y paseen hasta la hora de salir.'
+      '<b>Al aeropuerto el 3:</b> taxi o Uber, unos 30–40 minutos; con 5 personas y maletas, pidan una van. Dejen las maletas en el hotel por la mañana y paseen hasta la hora de salir.'
     ],
     tip: 'La moneda es la corona checa, no el euro: paguen con tarjeta o cambien en casas de cambio confiables, nunca en la calle. El 1 de enero, cuando llegamos, muchos lugares abren tarde o cierran, pero los mercados de Navidad siguen abiertos. Hace mucho frío: ropa térmica.'
   },
   {
     photo: 'assets/foto-madrid.jpg',
-    place: 'Madrid', who: 'Todos · 3 al 7 ene',
+    place: 'Madrid', who: 'Todos menos Christofer · 3 al 7 ene',
     xmas: [
       '<b>Ojo:</b> el mercado de Navidad de la Plaza Mayor cierra el 31 de diciembre; cuando lleguemos ya no estará.',
       '<b>Belenes:</b> en Madrid lo típico son los nacimientos. El de la Real Casa de Correos en la Puerta del Sol, el de CentroCentro en Cibeles y el napolitano del Palacio Real. Son gratis; a veces hay fila.',
@@ -285,11 +285,11 @@ const store = {
 const pendientes = [
   { id: 'p-eta', title: 'Permiso ETA del Reino Unido para Christofer y Fabián', text: 'Con pasaporte guatemalteco se necesita un permiso electrónico (ETA) para entrar al Reino Unido. Se pide en la app «UK ETA» o en gov.uk, antes de volar el 21.', href: 'https://www.gov.uk/eta', link: 'Pedir el ETA' },
   { id: 'p-eurostar', title: 'Boletos Londres → París de Christofer y Fabián', text: 'Tren Eurostar del sábado 26 de diciembre, desde St Pancras.', href: 'https://www.eurostar.com', link: 'Eurostar' },
-  { id: 'p-christofer', title: 'Cambiar el vuelo de regreso de Christofer', text: 'Hoy regresa el 1 de enero; hay que pasarlo al jueves 7 con todos.', href: 'tel:+50222024949', link: 'Llamar a la agencia' },
-  { id: 'p-cdg-prg', title: 'Vuelo París CDG → Praga', text: 'Viernes 1 de enero, después de las 11:00 · 6 boletos (4 adultos y 2 niños).' },
-  { id: 'p-prg-mad', title: 'Vuelo Praga → Madrid', text: 'Domingo 3 de enero en la tarde · 6 boletos (4 adultos y 2 niños).' },
-  { id: 'p-madrid', title: 'Hotel de Madrid', text: 'Del 3 al 7 de enero, 4 noches. Entre Sol, Gran Vía, Ópera y el Retiro todo queda a pie.' },
-  { id: 'p-mamaison', title: 'Avisar al Mamaison de Praga que llegamos el 1 de enero', text: 'La reserva empieza el 31: que no la cancelen por no llegar esa noche.', href: 'tel:+420221022102', link: 'Llamar al hotel' }
+  { id: 'p-taxi-christofer', title: 'Reservar el taxi de Christofer al aeropuerto', text: 'Para el 1 de enero a las 4:00, del apartamento de los Campos Elíseos a CDG. Su vuelo sale a las 06:50.' },
+  { id: 'p-cdg-prg', title: 'Vuelo París CDG → Praga', text: 'Viernes 1 de enero, después de las 11:00 · 5 boletos (3 adultos y 2 niños); Christofer ya no va.' },
+  { id: 'p-prg-mad', title: 'Vuelo Praga → Madrid', text: 'Domingo 3 de enero en la tarde · 5 boletos (3 adultos y 2 niños).' },
+  { id: 'p-madrid', title: 'Hotel de Madrid', text: 'Del 3 al 7 de enero, 4 noches, para 5 (3 adultos y 2 niños). Entre Sol, Gran Vía, Ópera y el Retiro todo queda a pie.' },
+  { id: 'p-mamaison', title: 'Avisar al Mamaison de Praga que llegamos el 1 de enero', text: 'La reserva empieza el 31: que no la cancelen por no llegar esa noche. Avisar también que seremos 5 y no 6.', href: 'tel:+420221022102', link: 'Llamar al hotel' }
 ];
 
 const entradas = [
@@ -669,9 +669,9 @@ document.addEventListener('visibilitychange', () => {
 });
 
 const info = [
-  { label: 'Viajeros', value: '6 en total, 4 adultos y 2 niños. Adultos: Miguel, Krystel, Christofer y Fabián. Niños: Santiago y José Joaquín. Christofer y Fabián se adelantan a Londres el 21 de diciembre.' },
+  { label: 'Viajeros', value: '6 en total, 4 adultos y 2 niños. Adultos: Miguel, Krystel, Christofer y Fabián. Niños: Santiago y José Joaquín. Christofer y Fabián se adelantan a Londres el 21 de diciembre. Christofer regresa a Guatemala el 1 de enero; los demás, el 7.' },
   { label: 'Check-in', value: 'En línea en iberia.com, se abre 24 h antes de cada vuelo', href: 'https://www.iberia.com' },
-  { label: 'Equipaje', value: 'Ida 25 dic: sin maleta facturada (0PC). Vuelta 7 ene: 1 maleta facturada por persona (1PC)' },
+  { label: 'Equipaje', value: 'Ida 25 dic: sin maleta facturada (0PC). Vuelta 7 ene: 1 maleta facturada por persona (1PC). Christofer, 1 ene: el vuelo París → Madrid no incluye maleta facturada (0PC) y es un boleto aparte del regreso a Guatemala' },
   { label: 'Agencia', value: 'Town Tkt Office · Av. La Reforma 8-60 zona 9, Edificio Galerías Reforma · Tel. 2202-4949', href: 'tel:+50222024949' }
 ];
 
