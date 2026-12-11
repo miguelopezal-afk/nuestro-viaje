@@ -400,7 +400,16 @@ const maps = {
       { name: 'King’s Cross St Pancras (andén 9¾ y Eurostar)', lat: 51.5315, lng: -0.1250, q: 'St Pancras International, London' },
       { name: 'Camden Market', lat: 51.5415, lng: -0.1460 },
       { name: 'Notting Hill y Portobello Road', lat: 51.5155, lng: -0.2050, q: 'Portobello Road Market, London' },
-      { name: 'Stamford Bridge (Chelsea)', lat: 51.4817, lng: -0.1910, q: 'Stamford Bridge, London' }
+      { name: 'Stamford Bridge (Chelsea)', lat: 51.4817, lng: -0.1910, q: 'Stamford Bridge, London' },
+      { name: 'Dishoom Kensington', food: 'r', cost: 'unas £25–35 por persona', eat: 'Comida india estilo café de Bombay, de lo más querido de Londres. Pidan el black daal, el chicken ruby y el naan con queso. A 15 min a pie del hotel; hay otro en Covent Garden. Reserven o vayan temprano: se hace fila.', lat: 51.50124, lng: -0.19119, q: 'Dishoom Kensington, 4 Derry St, London' },
+      { name: 'Flat Iron (Covent Garden)', food: 'r', cost: 'unas £20–25 por persona', eat: 'Casi un solo plato: carne a la plancha con ensalada por unas £15, y al salir regalan un helado. No reservan: uno se anota y avisan.', lat: 51.51083, lng: -0.12410, q: 'Flat Iron, 17-18 Henrietta St, London' },
+      { name: 'The Churchill Arms', food: 'r', cost: 'unas £12–16 por plato', eat: 'Pub de 1750 que en Navidad se cubre de arbolitos y luces por fuera: de los más fotografiados de Londres. Adentro sirven comida tailandesa. A 20 min a pie del hotel.', lat: 51.50691, lng: -0.19470, q: 'The Churchill Arms, 119 Kensington Church St, London' },
+      { name: 'Rock & Sole Plaice (fish and chips)', food: 'r', cost: 'unas £20–25 por persona', eat: 'Uno de los locales de fish and chips más antiguos de Londres, a 5 min de Covent Garden. Las porciones son grandes: se puede compartir.', lat: 51.51482, lng: -0.12511, q: 'Rock and Sole Plaice, 47 Endell St, London' },
+      { name: 'Borough Market', food: 'r', cost: 'unas £8–14 por plato', eat: 'El mercado de comida más famoso de Londres: puestos de todo el mundo para comer de pie. Queda a 15 min a pie de Tower Bridge, perfecto para el almuerzo del 23. Cierra el 25 y el 26; revisar el horario del 24.', lat: 51.50550, lng: -0.09100, q: 'Borough Market, London' },
+      { name: 'Bread Ahead (donas rellenas)', food: 'd', cost: 'unas £5 cada una', eat: 'Las donas rellenas más famosas de Londres, dentro de Borough Market. La clásica es la de crema de vainilla.', lat: 51.50578, lng: -0.09043, q: 'Bread Ahead Bakery, Borough Market, London' },
+      { name: 'Humble Crumble (Covent Garden)', food: 'd', cost: 'unas £7–10', eat: 'Crumble de manzana caliente con natilla y merengue tostado encima; se hizo famoso en redes. También hay puesto en Borough Market.', lat: 51.51382, lng: -0.12561, q: 'Humble Crumble, 50A Earlham St, London' },
+      { name: 'Ben’s Cookies (Covent Garden)', food: 'd', cost: 'unas £3 cada una', eat: 'Galletas grandes recién horneadas, tibias y con trozos de chocolate. Hay otra tienda a 10 min del hotel, junto al metro South Kensington.', lat: 51.51225, lng: -0.12221, q: 'Bens Cookies, 13A The Piazza, Covent Garden, London' },
+      { name: 'Peggy Porschen (Belgravia)', food: 'd', cost: 'unas £6–9 por pastel', eat: 'La pastelería rosada más fotografiada de Londres, decorada de Navidad. Cupcakes y pasteles por porción.', lat: 51.49326, lng: -0.15045, q: 'Peggy Porschen, 116 Ebury St, London' }
     ]
   },
   'Disneyland Paris': {
@@ -415,7 +424,11 @@ const maps = {
       { name: 'Disney Village', xmas: 'Luces, música y tiendas navideñas junto al lago; entrada libre.', lat: 48.8696, lng: 2.7845, q: 'Disney Village, Chessy' },
       { name: 'Estación Marne-la-Vallée Chessy (TGV y RER A)', lat: 48.8698, lng: 2.7826, q: 'Gare de Marne-la-Vallée Chessy' },
       { name: 'Val d’Europe (centro comercial)', lat: 48.8540, lng: 2.7760, q: 'Val d\'Europe, Serris' },
-      { name: 'La Vallée Village (outlet)', lat: 48.8542, lng: 2.7830, q: 'La Vallée Village, Serris' }
+      { name: 'La Vallée Village (outlet)', lat: 48.8542, lng: 2.7830, q: 'La Vallée Village, Serris' },
+      { name: 'Earl of Sandwich', food: 'r', cost: 'unos 8–15 € por persona', eat: 'Sándwiches calientes recién hechos: lo más barato y rápido de Disney Village. Ideal para cenar al salir del parque.', lat: 48.86892, lng: 2.78617, q: 'Earl of Sandwich, Disney Village, Chessy' },
+      { name: 'Annette’s Diner', food: 'r', cost: 'unos 25–40 € por adulto', eat: 'Restaurante estilo años 50 con rocola, hamburguesas y malteadas; a veces los meseros andan en patines. A los niños les encanta. Reserven en la app de Disney.', lat: 48.86969, lng: 2.78365, q: 'Annettes Diner, Disney Village, Chessy' },
+      { name: 'Rainforest Cafe', food: 'r', cost: 'unos 25–40 € por adulto', eat: 'Se come dentro de una selva con animales que se mueven y tormentas cada rato. Vale más por la experiencia que por la comida.', lat: 48.86893, lng: 2.78563, q: 'Rainforest Cafe, Disney Village, Chessy' },
+      { name: 'Cable Car Bake Shop (Main Street)', food: 'd', cost: 'unos 4–7 €', eat: 'Pastelería de Main Street, dentro de Disneyland Park: muffins, galletas y pasteles con forma de Mickey. Buen lugar para sentarse a media tarde.', lat: 48.87197, lng: 2.77773, q: 'Cable Car Bake Shop, Disneyland Park, Chessy' }
     ]
   },
   'París': {
@@ -434,7 +447,7 @@ const maps = {
       { name: 'Jardin d’Acclimatation', lat: 48.8786, lng: 2.2633, q: 'Jardin d\'Acclimatation, Paris' },
       { name: 'Galerías Lafayette y Printemps', xmas: 'Árbol gigante bajo la cúpula de las Galerías Lafayette y vitrinas animadas en las dos tiendas.', lat: 48.8735, lng: 2.3300, q: 'Galeries Lafayette Haussmann, Paris' },
       { name: 'Mercado de Navidad de las Tullerías', xmas: 'La villa navideña más grande de París. Del 14 de noviembre al 3 de enero, de 11:00 a 23:30. Entrada gratis; los juegos se pagan.', lat: 48.8649, lng: 2.3245, q: 'Jardin des Tuileries, Paris' },
-      { name: 'Angelina (chocolate caliente)', lat: 48.8650, lng: 2.3285, q: 'Angelina, 226 Rue de Rivoli, Paris' },
+      { name: 'Angelina (chocolate caliente)', food: 'd', cost: 'unos 10 €', eat: 'El chocolate caliente más famoso de París (se llama L’Africain) y el pastel Mont-Blanc. Suele haber fila; hay mostrador para llevar.', lat: 48.8650, lng: 2.3285, q: 'Angelina, 226 Rue de Rivoli, Paris' },
       { name: 'Museo del Louvre', lat: 48.8610, lng: 2.3358, q: 'Musée du Louvre, Paris' },
       { name: 'Rue Montorgueil', lat: 48.8650, lng: 2.3470, q: 'Rue Montorgueil, Paris' },
       { name: 'Centro Pompidou', lat: 48.8606, lng: 2.3522, q: 'Centre Pompidou, Paris' },
@@ -444,7 +457,15 @@ const maps = {
       { name: 'Jardín de Luxemburgo', lat: 48.8462, lng: 2.3372, q: 'Jardin du Luxembourg, Paris' },
       { name: 'Sacré-Cœur y Montmartre', lat: 48.8867, lng: 2.3431, q: 'Basilique du Sacré-Cœur, Paris' },
       { name: 'Mercado de Navidad de La Défense', xmas: 'El mercado con más casitas de la región, al pie del Gran Arco. Según las guías abre hasta el 31 de diciembre (confirmar). La línea 1 del metro llega directo.', lat: 48.8920, lng: 2.2380, q: 'Marché de Noël de La Défense, Parvis de La Défense' },
-      { name: 'Mercado de Navidad de Saint-Michel', xmas: 'Mercadito a 5 min de Notre-Dame y la Sainte-Chapelle. Una guía lo da abierto hasta el 4 de enero (confirmar). El de Notre-Dame cierra el 27 de diciembre.', lat: 48.8533, lng: 2.3437, q: 'Place Saint-Michel, Paris' }
+      { name: 'Mercado de Navidad de Saint-Michel', xmas: 'Mercadito a 5 min de Notre-Dame y la Sainte-Chapelle. Una guía lo da abierto hasta el 4 de enero (confirmar). El de Notre-Dame cierra el 27 de diciembre.', lat: 48.8533, lng: 2.3437, q: 'Place Saint-Michel, Paris' },
+      { name: 'Bouillon Chartier', food: 'r', cost: 'unos 20–25 € por persona', eat: 'Comedor de 1896 donde los meseros de chaleco anotan la cuenta en el mantel. Comida francesa clásica muy barata: entradas desde 2 € y platos de 9 a 15 €. No reservan: lleguen antes de las 12:00 o de las 19:00. Abre todos los días.', lat: 48.87191, lng: 2.34304, q: 'Bouillon Chartier, 7 Rue du Faubourg Montmartre, Paris' },
+      { name: 'Le Relais de l’Entrecôte', food: 'r', cost: 'unos 30–35 € por persona', eat: 'Solo sirven un plato: ensalada y carne con papas fritas y su salsa secreta, y repiten las papas. A 10 min a pie del H2. No reservan: lleguen a la apertura.', lat: 48.86809, lng: 2.30284, q: 'Le Relais de l Entrecote, 15 Rue Marbeuf, Paris' },
+      { name: 'L’As du Fallafel', food: 'r', cost: 'unos 9–12 € por persona', eat: 'El falafel más famoso de París, en el barrio del Marais. Se pide para llevar en la ventanilla y se come caminando. A 15 min a pie del H1. Cierra el viernes en la noche y el sábado.', lat: 48.85742, lng: 2.35906, q: 'L As du Fallafel, 34 Rue des Rosiers, Paris' },
+      { name: 'Breizh Café (Montorgueil)', food: 'r', cost: 'unos 15–25 € por persona', eat: 'Las crepas más famosas de París: saladas de trigo sarraceno (galettes) y dulces con caramelo salado. A 4 min a pie del H1. Conviene reservar.', lat: 48.86693, lng: 2.34738, q: 'Breizh Café Montorgueil, 14 Rue des Petits Carreaux, Paris' },
+      { name: 'Stohrer (pastelería de 1730)', food: 'd', cost: 'unos 5–8 € por pastel', eat: 'La pastelería más antigua de París, a 3 min a pie del H1. Aquí se inventó el baba al ron; prueben también el éclair de chocolate.', lat: 48.86491, lng: 2.34676, q: 'Stohrer, 51 Rue Montorgueil, Paris' },
+      { name: 'Ladurée (Campos Elíseos)', food: 'd', cost: 'unos 3 € cada macaron', eat: 'Los macarons más famosos de París, en su salón de los Campos Elíseos, a 10 min a pie del H2. Una cajita de 6 es buen recuerdo.', lat: 48.87087, lng: 2.30319, q: 'Ladurée, 75 Avenue des Champs-Élysées, Paris' },
+      { name: 'Berthillon (helados)', food: 'd', cost: 'unos 4–7 €', eat: 'Los helados más famosos de París, en la Isla de San Luis, detrás de Notre-Dame. Cierra lunes y martes; revisar el horario de fin de año.', lat: 48.85171, lng: 2.35673, q: 'Berthillon, 31 Rue Saint-Louis en l Île, Paris' },
+      { name: 'Carette (Trocadero)', food: 'd', cost: 'unos 9–12 €', eat: 'Chocolate caliente espeso con crema batida, frente a la vista de la Torre Eiffel. Perfecto la noche del 29. Para llevar sale más barato que sentados.', lat: 48.86369, lng: 2.28730, q: 'Carette, 4 Place du Trocadéro, Paris' }
     ]
   },
   'Praga': {
@@ -467,7 +488,13 @@ const maps = {
       { name: 'Torre mirador de Petřín y laberinto', lat: 50.0835, lng: 14.3951, q: 'Petřínská rozhledna, Praha' },
       { name: 'Fortaleza de Vyšehrad', lat: 50.0645, lng: 14.4180, q: 'Vyšehrad, Praha' },
       { name: 'Zoológico de Praga', lat: 50.1170, lng: 14.4060, q: 'Zoo Praha' },
-      { name: 'Mercado de Havel (Havelské tržiště)', xmas: 'Mercado tradicional entre la Ciudad Vieja y la Plaza de Wenceslao, con puestos navideños hasta el 6 de enero.', lat: 50.0848, lng: 14.4203, q: 'Havelské tržiště, Praha' }
+      { name: 'Mercado de Havel (Havelské tržiště)', xmas: 'Mercado tradicional entre la Ciudad Vieja y la Plaza de Wenceslao, con puestos navideños hasta el 6 de enero.', lat: 50.0848, lng: 14.4203, q: 'Havelské tržiště, Praha' },
+      { name: 'Lokál Dlouhááá', food: 'r', cost: 'unas 250–350 Kč por plato (10–14 €)', eat: 'Cervecería checa adonde van los praguenses: svíčková (carne en salsa de crema, unas 295 Kč), goulash y queso frito. A 5 min de la Plaza de la Ciudad Vieja. Reserven.', lat: 50.09066, lng: 14.42577, q: 'Lokál Dlouhááá, Dlouhá 33, Praha' },
+      { name: 'Havelská Koruna', food: 'r', cost: 'unas 130–200 Kč por plato (5–8 €)', eat: 'Comedor de autoservicio con comida checa casera, de lo más barato del centro. Se toma bandeja, se escoge y se paga al salir. Cierra temprano en la noche (revisar horario).', lat: 50.08548, lng: 14.42169, q: 'Havelská Koruna, Havelská 21, Praha' },
+      { name: 'Café Louvre', food: 'r', cost: 'unas 250–400 Kč por plato (10–16 €)', eat: 'Café histórico de 1902 adonde iban Kafka y Einstein. Desayunos, comida checa y un chocolate caliente espeso. A 12 min a pie del hotel.', lat: 50.08210, lng: 14.41855, q: 'Café Louvre, Národní 22, Praha' },
+      { name: 'Cukrárna Myšák (pastelería)', food: 'd', cost: 'unas 100–170 Kč (4–7 €)', eat: 'Pastelería histórica de 1911, a 8 min a pie del hotel. Prueben el větrník (profiterol de caramelo) y la copa de helado Myšák.', lat: 50.08123, lng: 14.42474, q: 'Cukrárna Myšák, Vodičkova 31, Praha' },
+      { name: 'Ovocný Světozor (helados y pasteles)', food: 'd', cost: 'desde 45 Kč (2 €)', eat: 'La heladería y pastelería popular de los praguenses, en el pasaje Světozor, junto a la Plaza de Wenceslao. Helado, pasteles y pancitos checos (chlebíčky) baratos.', lat: 50.08175, lng: 14.42513, q: 'Ovocný Světozor, Vodičkova 39, Praha' },
+      { name: 'Good Food (trdelník)', food: 'd', cost: 'unas 120–200 Kč (5–8 €)', eat: 'El trdelník (rollo de canela a la brasa) relleno de helado o chocolate, camino al Puente de Carlos. En los mercados de Navidad sale más barato.', lat: 50.08614, lng: 14.41804, q: 'Good Food Coffee and Bakery, Karlova, Praha' }
     ]
   },
   'Madrid': {
@@ -478,9 +505,9 @@ const maps = {
     places: [
       { name: 'Puerta del Sol y belén de la Real Casa de Correos', xmas: 'Árbol gigante de luces en la plaza y belén gratis en la Real Casa de Correos, de 10:00 a 22:00, hasta el 6 de enero.', lat: 40.4167, lng: -3.7036, q: 'Puerta del Sol, Madrid' },
       { name: 'Cortylandia (El Corte Inglés de Preciados)', xmas: 'Fachada animada con muñecos y canciones varias veces al día (revisar horario).', lat: 40.4185, lng: -3.7055, q: 'El Corte Inglés Preciados, Madrid' },
-      { name: 'Chocolatería San Ginés', lat: 40.4170, lng: -3.7068, q: 'Chocolatería San Ginés, Madrid' },
+      { name: 'Chocolatería San Ginés', food: 'd', cost: 'unos 6 €', eat: 'El chocolate con churros más famoso de Madrid, desde 1894. Abre casi a toda hora; en la tarde hay fila, pero avanza rápido.', lat: 40.4170, lng: -3.7068, q: 'Chocolatería San Ginés, Madrid' },
       { name: 'Plaza Mayor', lat: 40.4155, lng: -3.7074 },
-      { name: 'Mercado de San Miguel', lat: 40.4154, lng: -3.7090 },
+      { name: 'Mercado de San Miguel', food: 'r', cost: 'unos 4–12 € por tapa', eat: 'Mercado de 1916 con puestos de tapas, mariscos y dulces. Es bonito pero es lo más caro de la lista: mejor para picar algo que para llenarse.', lat: 40.4154, lng: -3.7090 },
       { name: 'Palacio Real', lat: 40.4180, lng: -3.7143 },
       { name: 'Catedral de la Almudena', lat: 40.4157, lng: -3.7146 },
       { name: 'Templo de Debod', lat: 40.4240, lng: -3.7178 },
@@ -491,7 +518,12 @@ const maps = {
       { name: 'Parque del Retiro y Palacio de Cristal', lat: 40.4150, lng: -3.6835, q: 'Palacio de Cristal, Parque del Retiro, Madrid' },
       { name: 'Plaza de Colón (sale el Naviluz)', xmas: 'De aquí sale el bus de las luces de Navidad. No funciona el 5 de enero.', lat: 40.4250, lng: -3.6905, q: 'Plaza de Colón, Madrid' },
       { name: 'Estadio Santiago Bernabéu', lat: 40.4531, lng: -3.6883 },
-      { name: 'La Navideña (Plaza de España)', xmas: 'Villa navideña con más de 35 casetas, pista de hielo y un árbol de 14 metros. Según la Guía del Ocio abre hasta el 7 de enero (confirmar).', lat: 40.4233, lng: -3.7122, q: 'Plaza de España, Madrid' }
+      { name: 'La Navideña (Plaza de España)', xmas: 'Villa navideña con más de 35 casetas, pista de hielo y un árbol de 14 metros. Según la Guía del Ocio abre hasta el 7 de enero (confirmar).', lat: 40.4233, lng: -3.7122, q: 'Plaza de España, Madrid' },
+      { name: 'Casa Labra', food: 'r', cost: 'unos 8–10 € por persona', eat: 'Taberna de 1860 a un paso de Sol. Se pide en la barra: croquetas y tajada de bacalao rebozado, a unos 2 € la pieza. Se come de pie.', lat: 40.41718, lng: -3.70460, q: 'Casa Labra, Calle de Tetuán 12, Madrid' },
+      { name: 'La Campana (bocadillo de calamares)', food: 'r', cost: 'unos 4–5 € el bocadillo', eat: 'El bocadillo de calamares, lo más típico de Madrid, a la par de la Plaza Mayor. Se come de pie o caminando.', lat: 40.41492, lng: -3.70679, q: 'La Campana, Calle de las Botoneras 6, Madrid' },
+      { name: 'Museo del Jamón (Calle Mayor)', food: 'r', cost: 'desde 2–4 € el bocadillo', eat: 'Bar lleno de jamones colgados. Bocadillos y raciones de jamón muy baratos, para comer en la barra.', lat: 40.41634, lng: -3.70540, q: 'Museo del Jamón, Calle Mayor 7, Madrid' },
+      { name: 'La Mallorquina', food: 'd', cost: 'unos 2 € cada una', eat: 'Pastelería de 1894 en plena Puerta del Sol. La napolitana de crema recién hecha es un clásico; para Reyes venden roscón.', lat: 40.41660, lng: -3.70490, q: 'La Mallorquina, Puerta del Sol 8, Madrid' },
+      { name: 'Casa Mira (turrón)', food: 'd', cost: 'unos 10–15 € un trozo (al peso)', eat: 'Turrón artesanal desde 1842, el dulce típico de la Navidad española. Buen recuerdo para llevar a casa.', lat: 40.41646, lng: -3.69927, q: 'Casa Mira, Carrera de San Jerónimo 30, Madrid' }
     ]
   }
 };
@@ -861,7 +893,7 @@ function mapListHtml(place) {
     ...m.places.map((p, i) => {
       const k = markKey(place, p);
       const st = marks[k] || {};
-      return `<li data-key="${k}" data-place="${place}" data-index="${i}" class="${st.v ? 'visited' : ''}"><span class="map-num${tourOfPlace(place, p) ? ' tour' : ''}">${i + 1}</span><span class="map-name">${p.xmas ? '🎄 ' : ''}${p.name}${tourOfPlace(place, p) ? ` ${tourTag(tourOfPlace(place, p))}` : ''}</span><span class="map-actions">
+      return `<li data-key="${k}" data-place="${place}" data-index="${i}" class="${st.v ? 'visited' : ''}"><span class="map-num${tourOfPlace(place, p) ? ' tour' : ''}">${i + 1}</span><span class="map-name">${p.xmas ? '🎄 ' : ''}${p.food ? `${foodIcon(p)} ` : ''}${p.name}${tourOfPlace(place, p) ? ` ${tourTag(tourOfPlace(place, p))}` : ''}</span><span class="map-actions">
         <button type="button" class="mark-btn fav${st.f ? ' on' : ''}" data-mark="f" aria-pressed="${!!st.f}" aria-label="Favorito: ${p.name}">★</button>
         <button type="button" class="mark-btn${st.v ? ' on' : ''}" data-mark="v" aria-pressed="${!!st.v}" aria-label="Ya fuimos: ${p.name}">✓</button>
         ${go(p)}</span></li>`;
@@ -873,8 +905,34 @@ function mapListHtml(place) {
 function placeIcon(place, i) {
   const p = maps[place].places[i];
   const st = marks[markKey(place, p)] || {};
-  const size = p.xmas ? 32 : 26;
-  return L.divIcon({ className: `map-pin${p.xmas ? ' xmas' : ''}${tourOfPlace(place, p) ? ' tour' : ''}${st.v ? ' visited' : ''}${st.f ? ' fav' : ''}`, html: st.v ? '✓' : (p.xmas ? '🎄' : `${i + 1}`), iconSize: [size, size], iconAnchor: [size / 2, size / 2] });
+  const size = p.xmas ? 32 : (p.food ? 30 : 26);
+  const sign = p.xmas ? '🎄' : (p.food ? foodIcon(p) : `${i + 1}`);
+  return L.divIcon({ className: `map-pin${p.xmas ? ' xmas' : ''}${p.food ? ` food food-${p.food}` : ''}${tourOfPlace(place, p) ? ' tour' : ''}${st.v ? ' visited' : ''}${st.f ? ' fav' : ''}`, html: st.v ? '✓' : sign, iconSize: [size, size], iconAnchor: [size / 2, size / 2] });
+}
+
+// Restaurantes (tenedor) y postres (pastel) recomendados: buena experiencia sin gastar mucho.
+const foodIcon = (p) => (p.food === 'd' ? '🍰' : '🍴');
+const foodPlaces = (place) => maps[place].places.map((p, i) => ({ p, i })).filter((x) => x.p.food);
+
+function foodHtml(place) {
+  const m = maps[place];
+  const all = m ? foodPlaces(place) : [];
+  if (!all.length) return '';
+  const item = ({ p, i }) => `<li class="food-item food-${p.food}">
+    <div class="tour-top"><span class="tour-name">${foodIcon(p)} ${p.name}</span><span class="food-price">${p.cost}</span></div>
+    <p>${p.eat}</p>
+    <div class="tour-actions">
+      <button type="button" class="food-map-btn" data-tour-map="${place}" data-i="${i}">Ver en el mapa</button>
+      <a href="${directionsUrl(p, m.city)}" target="_blank" rel="noopener">Cómo llegar ↗</a>
+    </div>
+  </li>`;
+  const group = (kind, title) => {
+    const list = all.filter((x) => x.p.food === kind);
+    return list.length ? `<p class="food-group">${title}</p><ul class="food-list">${list.map(item).join('')}</ul>` : '';
+  };
+  return `<p class="rec-sub rec-sub-food">🍴 Dónde comer rico sin gastar mucho · 🍰 postres famosos</p>
+    <p class="map-help">Lugares conocidos que valen la visita. Los precios son aproximados, por persona: confirmar en el lugar.</p>
+    ${group('r', '🍴 Restaurantes')}${group('d', '🍰 Postres')}`;
 }
 
 function xmasListHtml(place) {
@@ -925,7 +983,7 @@ function initMap(el) {
     const t = tourOfPlace(place, p);
     const links = `<a href="${directionsUrl(p, m.city)}" target="_blank" rel="noopener">Cómo llegar ↗</a>${t && t.href ? ` · <a class="tour-buy" href="${t.href}" target="_blank" rel="noopener">${t.link} ↗</a>` : ''}`;
     // Los enlaces van arriba: si el globo es largo y hay que deslizar, "Cómo llegar" siempre queda a la vista.
-    return `<b>${p.xmas ? '🎄 ' : ''}${label}. ${p.name}</b><br />${links}${p.xmas ? `<span class="xmas-pop">${p.xmas}</span>` : ''}${t ? `<span class="tour-pop"><b>🎟 ${t.name}: ${t.short}</b>${t.sum && t.sum !== t.short ? `<br /><b>Total: ${t.sum}</b>` : ''}<br />${t.where}</span>` : ''}`;
+    return `<b>${p.xmas ? '🎄 ' : ''}${p.food ? `${foodIcon(p)} ` : ''}${label}. ${p.name}</b><br />${links}${p.food ? `<span class="food-pop"><b>${p.cost}</b><br />${p.eat}</span>` : ''}${p.xmas ? `<span class="xmas-pop">${p.xmas}</span>` : ''}${t ? `<span class="tour-pop"><b>🎟 ${t.name}: ${t.short}</b>${t.sum && t.sum !== t.short ? `<br /><b>Total: ${t.sum}</b>` : ''}<br />${t.where}</span>` : ''}`;
   };
   const points = [];
   m.hotels.forEach((h, i) => {
@@ -936,7 +994,7 @@ function initMap(el) {
   });
   const markers = m.places.map((p, i) => {
     points.push([p.lat, p.lng]);
-    return L.marker([p.lat, p.lng], { icon: placeIcon(place, i), zIndexOffset: p.xmas ? 500 : 0 }).bindPopup(popup(p, i + 1), popupOpts).addTo(map);
+    return L.marker([p.lat, p.lng], { icon: placeIcon(place, i), zIndexOffset: p.xmas ? 500 : (p.food ? 250 : 0) }).bindPopup(popup(p, i + 1), popupOpts).addTo(map);
   });
   map.fitBounds(points, { padding: [18, 18] });
   mapEntries[place] = { map, markers };
@@ -1652,6 +1710,7 @@ function renderTrip() {
         ${stations[r.place] ? `<p class="map-legend"><span class="map-pin station">${stationKindList(r.place)[0]}</span> Los cuadritos son estaciones (${stationKindList(r.place).map((k) => `${k} ${stationKinds[k].toLowerCase()}`).join(', ')}): toca una para ver sus líneas. El botón 🚇 las oculta.</p>` : ''}
         ${(tours[r.place] || []).some((t) => t.ref) ? `<p class="map-legend"><span class="map-pin tour">🎟</span> Los números naranja son lugares con tour o entrada: toca uno para ver el precio y dónde se toma.</p>` : ''}
         ${maps[r.place].hotels.length > 1 ? `<p class="map-legend map-legend-hotels">${maps[r.place].hotels.map((h, i) => `<span><span class="map-pin hotel">H${i + 1}</span> ${h.name}</span>`).join('')}</p>` : ''}
+        ${maps[r.place].places.some((p) => p.food) ? `<p class="map-legend"><span class="map-pin food">🍴</span> restaurantes y <span class="map-pin food">🍰</span> postres recomendados: toca uno para ver qué pedir y cuánto cuesta.</p>` : ''}
         ${maps[r.place].places.some((p) => p.xmas) ? `<p class="map-legend"><span class="map-pin xmas">🎄</span> Los arbolitos son villas y lugares navideños: toca uno para ver hasta cuándo abre y cómo llegar.</p>` : ''}
         <div class="rec-map" data-place="${r.place}"></div>
         <p class="map-gps-note" data-place="${r.place}" hidden></p>
@@ -1666,6 +1725,7 @@ function renderTrip() {
         <p class="map-help">Toca el nombre de una estación para verla de cerca en el mapa.</p>
         <ul class="st-list">${stationListHtml(r.place)}</ul></details>` : ''}` : ''}
         ${toursHtml(r.place)}
+        ${foodHtml(r.place)}
         ${transitHtml(r.place)}
         ${r.nearby ? `<p class="rec-sub">Desde nuestro hotel · ${r.hotel}</p><ul class="rec-nearby">${r.nearby.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''}
         ${r.nearby2 ? `<p class="rec-sub">Desde nuestro hotel · ${r.hotel2}</p><ul class="rec-nearby">${r.nearby2.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''}
