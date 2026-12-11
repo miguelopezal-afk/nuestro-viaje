@@ -63,13 +63,21 @@ const recs = [
   {
     photo: 'assets/foto-londres.jpg',
     place: 'Londres', who: 'Christofer y Fabián · 22 al 26 dic',
+    xmas: [
+      '<b>Winter Wonderland en Hyde Park:</b> la villa navideña más grande de Londres, con juegos mecánicos, pista de hielo, circo, mercado y comida. Abre todos los días hasta el 3 de enero, menos el 25. Comprar entrada en línea.',
+      '<b>Southbank Centre Winter Market:</b> casitas de madera junto al Támesis, al lado del London Eye, con comida y vino caliente. Queda perfecto después de Westminster el 23.',
+      '<b>Leicester Square y Covent Garden:</b> mercadito navideño en Leicester Square y el árbol gigante con decoración en Covent Garden; ideales en la noche del 24.',
+      '<b>Villancicos en Trafalgar Square:</b> en las tardes antes de Navidad cantan villancicos bajo el árbol que regala Noruega cada año.',
+      '<b>Nochebuena (24):</b> servicio de villancicos o misa de medianoche en la Abadía de Westminster o en St Paul’s. La entrada es gratis pero se hace fila: lleguen con mucho tiempo.',
+      '<b>Navidad (25):</b> todo cerrado y sin transporte. A las 15:00 se ve el mensaje del Rey en la tele, como los británicos, y en la tarde un paseo por Hyde Park (Winter Wonderland cierra ese día).',
+      '<b>Boxing Day (26):</b> empiezan las grandes rebajas en Oxford Street y Harrods; ese mismo día viajan a París.'
+    ],
     items: [
       '<b>Westminster:</b> Big Ben, el Parlamento y la Abadía de Westminster; cruzar el puente para ver el London Eye y, si quieren, subirse.',
       '<b>Buckingham:</b> cambio de guardia (ver el horario en la web de la Guardia Real) y caminar por St James’s Park hasta Trafalgar Square.',
       '<b>Torre de Londres:</b> las Joyas de la Corona y los Beefeaters; después cruzar el Tower Bridge y bajar a su mirador de piso de vidrio.',
       '<b>Museos gratis:</b> British Museum (la Piedra Rosetta), National Gallery en Trafalgar y el Museo de Historia Natural con la pista de hielo navideña.',
       '<b>Luces de Navidad:</b> Regent Street, Oxford Street, Carnaby Street y Covent Garden con su árbol gigante y mercado.',
-      '<b>Winter Wonderland en Hyde Park:</b> feria navideña con juegos, pista de hielo, mercado y comida. Comprar entrada en línea.',
       '<b>Camden Market:</b> puestos de comida de todo el mundo y tiendas alternativas; ideal para almorzar.',
       '<b>Notting Hill y Portobello Road:</b> casas de colores y el mercado (los sábados está completo).',
       '<b>Soho y Chinatown:</b> para cenar y salir en la noche; Leicester Square está al lado.',
@@ -93,6 +101,13 @@ const recs = [
   {
     photo: 'assets/foto-disney.jpg',
     place: 'Disneyland Paris', who: 'Todos · 26 al 29 dic',
+    xmas: [
+      '<b>Navidad Encantada de Disney:</b> la temporada navideña dura hasta el 6 de enero, así que nos toca completa: Main Street decorada, el árbol gigante en Town Square y el castillo iluminado.',
+      '<b>Desfile de Navidad de Mickey:</b> pasa por Main Street en la tarde, con los personajes vestidos de Navidad. Revisen la hora en la app y busquen lugar con tiempo.',
+      '<b>Ojo con Santa:</b> Santa Claus está en el parque solo hasta el 25 de diciembre, porque sale a repartir regalos. Cuando lleguemos ya no estará, pero sí los personajes con ropa navideña.',
+      '<b>World of Frozen (Arendelle):</b> este año celebra la Navidad por primera vez, con decoración y fiesta propia. Ideal para los niños.',
+      '<b>Disney Village en la noche:</b> luces, música y tiendas navideñas junto al lago, buen plan para cenar después de los fuegos.'
+    ],
     items: [
       '<b>Fantasyland (lo mejor para los niños):</b> Peter Pan’s Flight, Dumbo, It’s a Small World, el Carrusel de Lancelot y el laberinto de Alicia.',
       '<b>Castillo de la Bella Durmiente:</b> subir al castillo y bajar a la cueva del dragón que está debajo.',
@@ -120,10 +135,18 @@ const recs = [
   {
     photo: 'assets/foto-paris.jpg',
     place: 'París', who: 'Todos · 29 dic al 1 ene · Año Nuevo',
+    xmas: [
+      '<b>Mercado de Navidad de las Tullerías (La Magie de Noël):</b> la villa navideña más grande de París, entre el Louvre y la Concordia. Abre hasta el 3 de enero, más o menos de 11:00 a 23:30. Entrada gratis; los juegos (rueda de la fortuna, carruseles) se pagan aparte. Queda a 10 minutos del apartamento del Louvre.',
+      '<b>Luces de los Campos Elíseos:</b> los árboles de toda la avenida iluminados hasta principios de enero; el mejor paseo es al anochecer del 31, antes de los fuegos.',
+      '<b>Vitrinas animadas:</b> las de las Galerías Lafayette y las de Printemps, una al lado de la otra en el Boulevard Haussmann. A los niños les encantan.',
+      '<b>Jardin d’Acclimatation:</b> parque de juegos para niños en el Bois de Boulogne; la línea 1 del metro llega a Les Sablons. Buena opción para la mañana del 31 desde los Campos Elíseos (revisar horario).',
+      '<b>Año Nuevo (31):</b> luces proyectadas en el Arco del Triunfo y fuegos a medianoche. Reserven la cena con tiempo: esa noche muchos restaurantes solo tienen menú especial.',
+      '<b>1 de enero:</b> museos, tiendas y la mayoría de los restaurantes cierran. Es día de descanso y de viajar a Praga.'
+    ],
     items: [
       '<b>Torre Eiffel:</b> subir con boletos comprados en línea (se agotan); en la noche ver el centelleo de luces cada hora en punto desde Trocadero.',
       '<b>Louvre:</b> la Mona Lisa, la Venus de Milo y las antigüedades egipcias; entrada con horario reservada. Cierra los martes, así que el 30.',
-      '<b>Jardín de las Tullerías:</b> entre el Louvre y la Plaza de la Concordia; en diciembre suele haber feria con rueda de la fortuna.',
+      '<b>Jardín de las Tullerías:</b> entre el Louvre y la Plaza de la Concordia; en estas fechas tiene el mercado de Navidad (ver arriba).',
       '<b>Île de la Cité:</b> Notre-Dame, ya reabierta (entrada gratis, mejor con reserva), y los vitrales de la Sainte-Chapelle.',
       '<b>Barco por el Sena:</b> Bateaux Mouches o Vedettes du Pont Neuf, mejor al atardecer o de noche con la ciudad iluminada.',
       '<b>Año Nuevo en los Campos Elíseos:</b> la noche del 31 hay espectáculo de luces proyectadas en el Arco del Triunfo y fuegos artificiales a medianoche. Es gratis pero se llena muchísimo; con los niños, lleguen temprano y quédense en una orilla, cerca de la salida hacia el apartamento.',
@@ -155,6 +178,14 @@ const recs = [
   {
     photo: 'assets/foto-praga.jpg',
     place: 'Praga', who: 'Todos · 1 al 3 ene',
+    xmas: [
+      '<b>Mercado de la Plaza de la Ciudad Vieja:</b> el más bonito de Europa para muchos, con el árbol gigante, el belén y las casitas de madera. Sigue abierto hasta el 6 de enero, así que nos toca.',
+      '<b>Mercado de la Plaza de Wenceslao:</b> también hasta el 6 de enero, de 10:00 a 22:00. Más comida y menos gente que en la Ciudad Vieja.',
+      '<b>Mariánské náměstí:</b> otro mercadito pequeño, al lado de la Ciudad Vieja, abierto hasta el 6 de enero.',
+      '<b>Ojo:</b> los mercados más pequeños, como el de Náměstí Míru cerca del hotel, cierran antes de Navidad. Vayan directo a los del centro.',
+      '<b>Qué probar en los mercados:</b> trdelník (el rollo de canela), salchichas, chocolate caliente o ponche sin alcohol para los niños y vino caliente (svařák) para los grandes.',
+      '<b>Concierto navideño:</b> en la iglesia de San Nicolás de Malá Strana hay conciertos de música clásica casi todos los días; buena opción para la tarde del 2 después del castillo.'
+    ],
     items: [
       '<b>Plaza de la Ciudad Vieja:</b> el Reloj Astronómico (show cada hora en punto), la iglesia de Týn y el mercado de Navidad con su árbol gigante.',
       '<b>Puente de Carlos:</b> el puente de las estatuas; ir muy temprano para las fotos sin gente y tocar la estatua de San Juan Nepomuceno para la suerte.',
@@ -181,6 +212,15 @@ const recs = [
   {
     photo: 'assets/foto-madrid.jpg',
     place: 'Madrid', who: 'Todos · 3 al 7 ene',
+    xmas: [
+      '<b>Ojo:</b> el mercado de Navidad de la Plaza Mayor cierra el 31 de diciembre; cuando lleguemos ya no estará.',
+      '<b>Belenes:</b> en Madrid lo típico son los nacimientos. El de la Real Casa de Correos en la Puerta del Sol, el de CentroCentro en Cibeles y el napolitano del Palacio Real. Son gratis; a veces hay fila.',
+      '<b>Cortylandia:</b> la fachada animada de El Corte Inglés de la calle Preciados, junto a Sol, con muñecos que se mueven y canciones varias veces al día. Les va a encantar a los niños (revisar horario).',
+      '<b>Naviluz:</b> un bus descubierto que recorre las luces de Navidad en la noche y sale de la Plaza de Colón. Cuesta unos 12–16 € por persona; revisen si sigue funcionando en enero.',
+      '<b>Luces de Navidad:</b> siguen hasta el 6 de enero en la Gran Vía, Sol, la calle Alcalá y Cibeles, con el árbol gigante de la Puerta del Sol.',
+      '<b>Carta a los Reyes:</b> antes del 5 de enero, los niños le pueden entregar su carta al Cartero Real de los Reyes Magos (revisar dónde está este año).',
+      '<b>Reyes (5 y 6):</b> la Cabalgata en la tarde del 5 y el roscón el 6, el día que los niños españoles abren sus regalos.'
+    ],
     items: [
       '<b>Cabalgata de Reyes (5 ene, en la tarde):</b> el gran desfile de los Reyes Magos por la Castellana y Cibeles, con carrozas y dulces para los niños. Lleguen temprano.',
       '<b>Roscón de Reyes (6 ene):</b> desayunarlo como los españoles; el que encuentra la figurita tiene suerte.',
@@ -242,6 +282,7 @@ function renderTrip() {
         <span class="hotel-name">${r.place}</span>
         ${r.nearby ? `<p class="rec-sub">Desde nuestro hotel · ${r.hotel}</p><ul class="rec-nearby">${r.nearby.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''}
         ${r.nearby2 ? `<p class="rec-sub">Desde nuestro hotel · ${r.hotel2}</p><ul class="rec-nearby">${r.nearby2.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''}
+        ${r.xmas ? `<p class="rec-sub rec-sub-xmas">🎄 Villas navideñas y qué hacer en estas fechas</p><ul class="rec-xmas">${r.xmas.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''}
         <p class="rec-sub">Qué ver y hacer</p>
         <ul>${r.items.map((it) => `<li>${it}</li>`).join('')}</ul>
         <p class="rec-tip"><b>Ojo:</b> ${r.tip}</p>
