@@ -1,4 +1,4 @@
-const CACHE = 'nuestro-viaje-v42';
+const CACHE = 'nuestro-viaje-v43';
 const CORE = [
   './',
   './index.html',
@@ -12,7 +12,9 @@ const CORE = [
   './assets/foto-disney.jpg',
   './assets/foto-praga.jpg',
   './assets/foto-paris.jpg',
-  './assets/foto-madrid.jpg'
+  './assets/foto-madrid.jpg',
+  './assets/leaflet/leaflet.js',
+  './assets/leaflet/leaflet.css'
 ];
 
 self.addEventListener('install', (event) => {

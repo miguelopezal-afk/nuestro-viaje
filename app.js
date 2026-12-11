@@ -243,6 +243,159 @@ const recs = [
   }
 ];
 
+// Mapas de cada lugar: hoteles (H) y lugares numerados.
+// q = lo que se busca en Google Maps para la ruta (si no hay, se usa nombre + ciudad).
+const maps = {
+  'Londres': {
+    city: 'London',
+    hotels: [
+      { name: 'London Marriott Hotel Kensington', lat: 51.4945, lng: -0.1915, q: 'London Marriott Hotel Kensington, 147c Cromwell Road, London SW5 0TH' }
+    ],
+    places: [
+      { name: 'Big Ben y Parlamento', lat: 51.5007, lng: -0.1246, q: 'Big Ben, London' },
+      { name: 'Abadía de Westminster', lat: 51.4993, lng: -0.1273, q: 'Westminster Abbey, London' },
+      { name: 'London Eye', lat: 51.5033, lng: -0.1196 },
+      { name: 'Southbank Centre Winter Market', lat: 51.5058, lng: -0.1166, q: 'Southbank Centre, London' },
+      { name: 'Palacio de Buckingham', lat: 51.5014, lng: -0.1419, q: 'Buckingham Palace, London' },
+      { name: 'Trafalgar Square y National Gallery', lat: 51.5080, lng: -0.1281, q: 'Trafalgar Square, London' },
+      { name: 'Leicester Square', lat: 51.5103, lng: -0.1301 },
+      { name: 'Covent Garden', lat: 51.5117, lng: -0.1240 },
+      { name: 'Regent Street (luces de Navidad)', lat: 51.5115, lng: -0.1405, q: 'Regent Street, London' },
+      { name: 'Winter Wonderland en Hyde Park', lat: 51.5070, lng: -0.1580, q: 'Hyde Park Winter Wonderland, London' },
+      { name: 'Museo de Historia Natural (pista de hielo)', lat: 51.4967, lng: -0.1764, q: 'Natural History Museum, London' },
+      { name: 'Palacio de Kensington', lat: 51.5058, lng: -0.1877, q: 'Kensington Palace, London' },
+      { name: 'Harrods', lat: 51.4994, lng: -0.1632 },
+      { name: 'British Museum', lat: 51.5194, lng: -0.1270 },
+      { name: 'Catedral de St Paul’s', lat: 51.5138, lng: -0.0984, q: 'St Paul\'s Cathedral, London' },
+      { name: 'Sky Garden', lat: 51.5112, lng: -0.0835 },
+      { name: 'Torre de Londres', lat: 51.5081, lng: -0.0759, q: 'Tower of London' },
+      { name: 'Tower Bridge', lat: 51.5055, lng: -0.0754 },
+      { name: 'King’s Cross St Pancras (andén 9¾ y Eurostar)', lat: 51.5315, lng: -0.1250, q: 'St Pancras International, London' },
+      { name: 'Camden Market', lat: 51.5415, lng: -0.1460 },
+      { name: 'Notting Hill y Portobello Road', lat: 51.5155, lng: -0.2050, q: 'Portobello Road Market, London' },
+      { name: 'Stamford Bridge (Chelsea)', lat: 51.4817, lng: -0.1910, q: 'Stamford Bridge, London' }
+    ]
+  },
+  'Disneyland Paris': {
+    city: 'Disneyland Paris',
+    hotels: [
+      { name: 'Les Villages Nature Paris', lat: 48.8290, lng: 2.8180, q: 'Villages Nature Paris' }
+    ],
+    places: [
+      { name: 'Disneyland Park (entrada y castillo)', lat: 48.8708, lng: 2.7799, q: 'Disneyland Park, Chessy' },
+      { name: 'Walt Disney Studios', lat: 48.8682, lng: 2.7805, q: 'Walt Disney Studios Park, Chessy' },
+      { name: 'Disney Village', lat: 48.8696, lng: 2.7845, q: 'Disney Village, Chessy' },
+      { name: 'Estación Marne-la-Vallée Chessy (TGV y RER A)', lat: 48.8698, lng: 2.7826, q: 'Gare de Marne-la-Vallée Chessy' },
+      { name: 'Val d’Europe (centro comercial)', lat: 48.8540, lng: 2.7760, q: 'Val d\'Europe, Serris' },
+      { name: 'La Vallée Village (outlet)', lat: 48.8542, lng: 2.7830, q: 'La Vallée Village, Serris' }
+    ]
+  },
+  'París': {
+    city: 'Paris',
+    hotels: [
+      { name: 'Apartments du Louvre Le Marais (29–31 dic)', lat: 48.8636, lng: 2.3505, q: '4 Rue Étienne Marcel, 75002 Paris' },
+      { name: 'Apartamento Campos Elíseos (31 dic)', lat: 48.8737, lng: 2.3100, q: '5 Rue de Courcelles, 75008 Paris' }
+    ],
+    places: [
+      { name: 'Torre Eiffel', lat: 48.8584, lng: 2.2945, q: 'Tour Eiffel, Paris' },
+      { name: 'Trocadero (vista de la torre)', lat: 48.8616, lng: 2.2893, q: 'Place du Trocadéro, Paris' },
+      { name: 'Arco del Triunfo', lat: 48.8738, lng: 2.2950, q: 'Arc de Triomphe, Paris' },
+      { name: 'Campos Elíseos', lat: 48.8698, lng: 2.3078, q: 'Champs-Élysées, Paris' },
+      { name: 'Parque Monceau', lat: 48.8797, lng: 2.3091, q: 'Parc Monceau, Paris' },
+      { name: 'Jardin d’Acclimatation', lat: 48.8786, lng: 2.2633, q: 'Jardin d\'Acclimatation, Paris' },
+      { name: 'Galerías Lafayette y Printemps', lat: 48.8735, lng: 2.3300, q: 'Galeries Lafayette Haussmann, Paris' },
+      { name: 'Mercado de Navidad de las Tullerías', lat: 48.8649, lng: 2.3245, q: 'Jardin des Tuileries, Paris' },
+      { name: 'Angelina (chocolate caliente)', lat: 48.8650, lng: 2.3285, q: 'Angelina, 226 Rue de Rivoli, Paris' },
+      { name: 'Museo del Louvre', lat: 48.8610, lng: 2.3358, q: 'Musée du Louvre, Paris' },
+      { name: 'Rue Montorgueil', lat: 48.8650, lng: 2.3470, q: 'Rue Montorgueil, Paris' },
+      { name: 'Centro Pompidou', lat: 48.8606, lng: 2.3522, q: 'Centre Pompidou, Paris' },
+      { name: 'Barcos Vedettes du Pont Neuf', lat: 48.8576, lng: 2.3412, q: 'Vedettes du Pont Neuf, Paris' },
+      { name: 'Sainte-Chapelle', lat: 48.8554, lng: 2.3450, q: 'Sainte-Chapelle, Paris' },
+      { name: 'Notre-Dame', lat: 48.8530, lng: 2.3499, q: 'Cathédrale Notre-Dame de Paris' },
+      { name: 'Jardín de Luxemburgo', lat: 48.8462, lng: 2.3372, q: 'Jardin du Luxembourg, Paris' },
+      { name: 'Sacré-Cœur y Montmartre', lat: 48.8867, lng: 2.3431, q: 'Basilique du Sacré-Cœur, Paris' }
+    ]
+  },
+  'Praga': {
+    city: 'Praha',
+    hotels: [
+      { name: 'Mamaison Residence Downtown Prague', lat: 50.0765, lng: 14.4262, q: 'Mamaison Residence Downtown Prague, Na Rybníčku 5, Praha' }
+    ],
+    places: [
+      { name: 'Plaza de la Ciudad Vieja, Reloj Astronómico y mercado', lat: 50.0873, lng: 14.4211, q: 'Staroměstské náměstí, Praha' },
+      { name: 'Mercado de Mariánské náměstí', lat: 50.0873, lng: 14.4166, q: 'Mariánské náměstí, Praha' },
+      { name: 'Plaza de Wenceslao y su mercado', lat: 50.0846, lng: 14.4233, q: 'Václavské náměstí, Praha' },
+      { name: 'Barrio Judío (Josefov)', lat: 50.0902, lng: 14.4174, q: 'Starý židovský hřbitov, Praha' },
+      { name: 'Puente de Carlos', lat: 50.0865, lng: 14.4114, q: 'Karlův most, Praha' },
+      { name: 'Muro de John Lennon', lat: 50.0862, lng: 14.4067, q: 'Lennonova zeď, Praha' },
+      { name: 'Iglesia de San Nicolás (Malá Strana)', lat: 50.0880, lng: 14.4034, q: 'Kostel svatého Mikuláše, Malostranské náměstí, Praha' },
+      { name: 'Castillo de Praga y Catedral de San Vito', lat: 50.0909, lng: 14.4003, q: 'Pražský hrad, Praha' },
+      { name: 'Callejón del Oro', lat: 50.0921, lng: 14.4035, q: 'Zlatá ulička, Praha' },
+      { name: 'Funicular de Petřín (abajo)', lat: 50.0812, lng: 14.4053, q: 'Lanová dráha na Petřín, Újezd, Praha' },
+      { name: 'Torre mirador de Petřín y laberinto', lat: 50.0835, lng: 14.3951, q: 'Petřínská rozhledna, Praha' },
+      { name: 'Fortaleza de Vyšehrad', lat: 50.0645, lng: 14.4180, q: 'Vyšehrad, Praha' },
+      { name: 'Zoológico de Praga', lat: 50.1170, lng: 14.4060, q: 'Zoo Praha' }
+    ]
+  },
+  'Madrid': {
+    city: 'Madrid',
+    hotels: [],
+    note: 'El hotel de Madrid todavía no está reservado: cuando lo tengan, lo agrego al mapa.',
+    places: [
+      { name: 'Puerta del Sol y belén de la Real Casa de Correos', lat: 40.4167, lng: -3.7036, q: 'Puerta del Sol, Madrid' },
+      { name: 'Cortylandia (El Corte Inglés de Preciados)', lat: 40.4185, lng: -3.7055, q: 'El Corte Inglés Preciados, Madrid' },
+      { name: 'Chocolatería San Ginés', lat: 40.4170, lng: -3.7068, q: 'Chocolatería San Ginés, Madrid' },
+      { name: 'Plaza Mayor', lat: 40.4155, lng: -3.7074 },
+      { name: 'Mercado de San Miguel', lat: 40.4154, lng: -3.7090 },
+      { name: 'Palacio Real', lat: 40.4180, lng: -3.7143 },
+      { name: 'Catedral de la Almudena', lat: 40.4157, lng: -3.7146 },
+      { name: 'Templo de Debod', lat: 40.4240, lng: -3.7178 },
+      { name: 'Gran Vía (Callao)', lat: 40.4200, lng: -3.7058, q: 'Plaza del Callao, Madrid' },
+      { name: 'Cibeles y belén de CentroCentro', lat: 40.4193, lng: -3.6920, q: 'CentroCentro, Plaza de Cibeles, Madrid' },
+      { name: 'Puerta de Alcalá', lat: 40.4200, lng: -3.6887 },
+      { name: 'Museo del Prado', lat: 40.4138, lng: -3.6921 },
+      { name: 'Parque del Retiro y Palacio de Cristal', lat: 40.4150, lng: -3.6835, q: 'Palacio de Cristal, Parque del Retiro, Madrid' },
+      { name: 'Plaza de Colón (sale el Naviluz)', lat: 40.4250, lng: -3.6905, q: 'Plaza de Colón, Madrid' },
+      { name: 'Estadio Santiago Bernabéu', lat: 40.4531, lng: -3.6883 }
+    ]
+  }
+};
+
+const directionsUrl = (p, city) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p.q || `${p.name}, ${city}`)}`;
+
+function mapListHtml(m) {
+  const row = (p, label, cls) => `<li><span class="map-num${cls}">${label}</span><span class="map-name">${p.name}</span><a href="${directionsUrl(p, m.city)}" target="_blank" rel="noopener">Cómo llegar</a></li>`;
+  return [
+    ...m.hotels.map((h) => row(h, 'H', ' hotel')),
+    ...m.places.map((p, i) => row(p, i + 1, ''))
+  ].join('');
+}
+
+function initMaps() {
+  const els = document.querySelectorAll('.rec-map');
+  if (!window.L) {
+    els.forEach((el) => { el.hidden = true; });
+    return;
+  }
+  els.forEach((el) => {
+    const m = maps[el.dataset.place];
+    if (!m) return;
+    const map = L.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(map);
+    const pin = (p, label, cls) => L.marker([p.lat, p.lng], {
+      icon: L.divIcon({ className: `map-pin${cls}`, html: `${label}`, iconSize: [26, 26], iconAnchor: [13, 13] }),
+      zIndexOffset: cls ? 1000 : 0
+    }).bindPopup(`<b>${label}. ${p.name}</b><br /><a href="${directionsUrl(p, m.city)}" target="_blank" rel="noopener">Cómo llegar ↗</a>`).addTo(map);
+    const points = [];
+    m.hotels.forEach((h) => { pin(h, 'H', ' hotel'); points.push([h.lat, h.lng]); });
+    m.places.forEach((p, i) => { pin(p, i + 1, ''); points.push([p.lat, p.lng]); });
+    map.fitBounds(points, { padding: [18, 18] });
+  });
+}
+
 const info = [
   { label: 'Viajeros', value: '6 en total, 4 adultos y 2 niños. Adultos: Miguel, Krystel, Christofer y Fabián. Niños: Santiago y José Joaquín. Christofer y Fabián se adelantan a Londres el 21 de diciembre.' },
   { label: 'Check-in', value: 'En línea en iberia.com, se abre 24 h antes de cada vuelo', href: 'https://www.iberia.com' },
@@ -280,6 +433,10 @@ function renderTrip() {
         ${r.photo ? `<img class="rec-photo" src="${r.photo}" alt="${r.place}" />` : ''}
         <span class="hotel-city">${r.who}</span>
         <span class="hotel-name">${r.place}</span>
+        ${maps[r.place] ? `<p class="rec-sub">Mapa · toca un número para ver cómo llegar</p>
+        <div class="rec-map" data-place="${r.place}"></div>
+        ${maps[r.place].note ? `<p class="map-note">${maps[r.place].note}</p>` : ''}
+        <details class="map-details"><summary>Lista de lugares del mapa</summary><ul class="map-list">${mapListHtml(maps[r.place])}</ul></details>` : ''}
         ${r.nearby ? `<p class="rec-sub">Desde nuestro hotel · ${r.hotel}</p><ul class="rec-nearby">${r.nearby.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''}
         ${r.nearby2 ? `<p class="rec-sub">Desde nuestro hotel · ${r.hotel2}</p><ul class="rec-nearby">${r.nearby2.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''}
         ${r.xmas ? `<p class="rec-sub rec-sub-xmas">🎄 Villas navideñas y qué hacer en estas fechas</p><ul class="rec-xmas">${r.xmas.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''}
@@ -314,6 +471,7 @@ shareButton.addEventListener('click', async () => {
 });
 
 renderTrip();
+initMaps();
 updateCountdown();
 setInterval(updateCountdown, 1000);
 

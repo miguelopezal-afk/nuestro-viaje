@@ -100,3 +100,16 @@ h2 { margin: 6px 0 14px; font-size: 1.45rem; line-height: 1.1; }
 .rec-sub-xmas { color: var(--coral); }
 .rec-xmas { margin: 0; padding: 10px 10px 10px 28px; border-radius: 6px; background: rgba(217, 93, 76, 0.08); color: var(--ink); font-size: 0.9rem; line-height: 1.5; font-weight: 600; }
 .rec-xmas li { margin-bottom: 4px; }
+.rec-map { height: 280px; margin: 0 0 6px; border-radius: 8px; border: 1px solid var(--line); overflow: hidden; z-index: 0; }
+.map-pin { display: grid; place-items: center; border-radius: 999px; background: var(--teal); color: white; font-size: 0.74rem; font-weight: 900; border: 2px solid white; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); }
+.map-pin.hotel { background: var(--coral); font-size: 0.8rem; }
+.map-note { margin: 0 0 6px; color: var(--muted); font-size: 0.85rem; font-weight: 700; }
+.map-details { margin: 0 0 4px; }
+.map-details summary { cursor: pointer; color: var(--teal); font-size: 0.88rem; font-weight: 800; padding: 6px 0; }
+.map-list { list-style: none; margin: 4px 0 0; padding: 0 !important; display: grid; gap: 6px; }
+.map-list li { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 8px; margin: 0; font-size: 0.88rem; }
+.map-num { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 999px; background: var(--teal); color: white; font-size: 0.72rem; font-weight: 900; }
+.map-num.hotel { background: var(--coral); }
+.map-list a { color: var(--teal); font-size: 0.8rem; font-weight: 800; white-space: nowrap; }
+.leaflet-popup-content { font-family: inherit; font-size: 0.88rem; }
+.leaflet-popup-content a { color: var(--teal); font-weight: 800; }
