@@ -162,7 +162,7 @@ const recs = [
       '<b>Para los niños:</b> el Jardín de Luxemburgo con sus juegos y barquitos, o la Ciudad de las Ciencias.',
       '<b>Qué comer:</b> crepes en la calle, croissants de panadería, chocolate caliente en Angelina y macarons de Ladurée.'
     ],
-    hotel: 'Apartments du Louvre Le Marais · Rue Étienne Marcel, 2º distrito',
+    hotel: 'H1 · Apartments du Louvre Le Marais · Rue Étienne Marcel, 2º distrito (29 al 31 dic)',
     nearby: [
       '<b>Ubicación de lujo:</b> están en pleno centro, junto a Les Halles, entre el Louvre y el Marais. Casi todo lo importante queda caminando.',
       '<b>Caminando:</b> Centro Pompidou (5 min), Louvre y Tullerías (10 min), el Marais y la Plaza de los Vosgos (10 min), Notre-Dame y la Sainte-Chapelle (12 min), Pont Neuf y el Sena (8 min).',
@@ -171,7 +171,7 @@ const recs = [
       '<b>Galerías Lafayette:</b> 20 minutos caminando por la Ópera, o línea 7 (metro Chaussée d’Antin).',
       '<b>Al apartamento de los Campos Elíseos el 31:</b> con 6 personas y maletas, lo más cómodo es un taxi o van (unos 15–20 minutos). En metro, línea 4 hasta Strasbourg–Saint-Denis y línea 9 hasta Saint-Philippe-du-Roule, a 3 minutos del apartamento.'
     ],
-    hotel2: 'Champs Elysée Arc de Triomphe Apartment · 5 Rue de Courcelles, 8º distrito (31 dic)',
+    hotel2: 'H2 · Champs Elysée Arc de Triomphe Apartment · 5 Rue de Courcelles, 8º distrito (31 dic)',
     nearby2: [
       '<b>Ubicación:</b> a pocas cuadras de los Campos Elíseos, perfecto para Año Nuevo: después de los fuegos se regresa caminando.',
       '<b>Caminando:</b> los Campos Elíseos (unos 10 min), el Arco del Triunfo (unos 20 min) y el Parque Monceau, con juegos para los niños (unos 10 min, subiendo por la misma Rue de Courcelles).',
@@ -600,7 +600,7 @@ const transit = {
       '<b>App:</b> Bonjour RATP o Citymapper. Los precios son los de 2026 y pueden subir el 1 de enero.'
     ],
     groups: [{
-      from: 'Desde el apartamento del Louvre · 29 al 31 dic',
+      from: 'H1 · Desde el apartamento del Louvre · 29 al 31 dic',
       routes: [
         { to: 'Trocadero y Torre Eiffel', ref: 'Trocadero (vista de la torre)', lines: ['m4', 'm9'], how: 'línea 4 desde Étienne Marcel (dirección Porte de Clignancourt), 2 paradas hasta Strasbourg–Saint-Denis; ahí línea 9 (dirección Pont de Sèvres) hasta <b>Trocadéro</b>. Se sale frente a la mejor vista y se baja caminando a la torre (10 min).', time: '30 min' },
         { to: 'Arco del Triunfo', ref: 'Arco del Triunfo', lines: ['m1'], how: 'desde Châtelet (dirección La Défense) hasta <b>Charles de Gaulle–Étoile</b>.', time: '25 min' },
@@ -615,7 +615,7 @@ const transit = {
         { to: 'Rue Montorgueil, Centro Pompidou y Pont Neuf', ref: 'Centro Pompidou', lines: ['walk'], how: 'todo queda entre 2 y 10 min del apartamento.', time: '5 min' }
       ]
     }, {
-      from: 'Desde el apartamento de los Campos Elíseos · 31 dic',
+      from: 'H2 · Desde el apartamento de los Campos Elíseos · 31 dic',
       routes: [
         { to: 'Campos Elíseos', ref: 'Campos Elíseos', lines: ['walk'], how: 'unas cuadras hacia el sur, por la Rue La Boétie.', time: '10 min' },
         { to: 'Trocadero y Torre Eiffel', ref: 'Trocadero (vista de la torre)', lines: ['m9'], how: 'desde Saint-Philippe-du-Roule (dirección Pont de Sèvres), 4 paradas hasta <b>Trocadéro</b>.', time: '10 min' },
@@ -850,11 +850,14 @@ function visitedText(place) {
   return `${n} de ${m.places.length} visitados`;
 }
 
+// Con dos hoteles en la misma ciudad (París) se numeran H1 y H2, en el orden en que nos quedamos.
+const hotelLabel = (m, i) => (m.hotels.length > 1 ? `H${i + 1}` : 'H');
+
 function mapListHtml(place) {
   const m = maps[place];
   const go = (p) => `<a href="${directionsUrl(p, m.city)}" target="_blank" rel="noopener">Cómo llegar</a>`;
   return [
-    ...m.hotels.map((h) => `<li><span class="map-num hotel">H</span><span class="map-name">${h.name}</span><span class="map-actions">${go(h)}</span></li>`),
+    ...m.hotels.map((h, i) => `<li><span class="map-num hotel">${hotelLabel(m, i)}</span><span class="map-name">${h.name}</span><span class="map-actions">${go(h)}</span></li>`),
     ...m.places.map((p, i) => {
       const k = markKey(place, p);
       const st = marks[k] || {};
@@ -925,8 +928,10 @@ function initMap(el) {
     return `<b>${p.xmas ? '🎄 ' : ''}${label}. ${p.name}</b><br />${links}${p.xmas ? `<span class="xmas-pop">${p.xmas}</span>` : ''}${t ? `<span class="tour-pop"><b>🎟 ${t.name}: ${t.short}</b>${t.sum && t.sum !== t.short ? `<br /><b>Total: ${t.sum}</b>` : ''}<br />${t.where}</span>` : ''}`;
   };
   const points = [];
-  m.hotels.forEach((h) => {
-    L.marker([h.lat, h.lng], { icon: L.divIcon({ className: 'map-pin hotel', html: 'H', iconSize: [26, 26], iconAnchor: [13, 13] }), zIndexOffset: 1000 }).bindPopup(popup(h, 'H'), popupOpts).addTo(map);
+  m.hotels.forEach((h, i) => {
+    const label = hotelLabel(m, i);
+    const size = label.length > 1 ? 30 : 26;
+    L.marker([h.lat, h.lng], { icon: L.divIcon({ className: 'map-pin hotel', html: label, iconSize: [size, size], iconAnchor: [size / 2, size / 2] }), zIndexOffset: 1000 }).bindPopup(popup(h, label), popupOpts).addTo(map);
     points.push([h.lat, h.lng]);
   });
   const markers = m.places.map((p, i) => {
@@ -1646,6 +1651,7 @@ function renderTrip() {
         ${maps[r.place] ? `<p class="rec-sub">Mapa · toca un número para ver cómo llegar, o 📍 para ver dónde estás</p>
         ${stations[r.place] ? `<p class="map-legend"><span class="map-pin station">${stationKindList(r.place)[0]}</span> Los cuadritos son estaciones (${stationKindList(r.place).map((k) => `${k} ${stationKinds[k].toLowerCase()}`).join(', ')}): toca una para ver sus líneas. El botón 🚇 las oculta.</p>` : ''}
         ${(tours[r.place] || []).some((t) => t.ref) ? `<p class="map-legend"><span class="map-pin tour">🎟</span> Los números naranja son lugares con tour o entrada: toca uno para ver el precio y dónde se toma.</p>` : ''}
+        ${maps[r.place].hotels.length > 1 ? `<p class="map-legend map-legend-hotels">${maps[r.place].hotels.map((h, i) => `<span><span class="map-pin hotel">H${i + 1}</span> ${h.name}</span>`).join('')}</p>` : ''}
         ${maps[r.place].places.some((p) => p.xmas) ? `<p class="map-legend"><span class="map-pin xmas">🎄</span> Los arbolitos son villas y lugares navideños: toca uno para ver hasta cuándo abre y cómo llegar.</p>` : ''}
         <div class="rec-map" data-place="${r.place}"></div>
         <p class="map-gps-note" data-place="${r.place}" hidden></p>

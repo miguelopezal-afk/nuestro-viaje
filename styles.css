@@ -363,3 +363,8 @@ section[id], .rec-card { scroll-margin-top: calc(58px + env(safe-area-inset-top)
 .xmas-pop { display: block; margin: 6px 0 0; padding: 6px 8px; border-radius: 8px; background: #eaf6ee; color: var(--ink); font-size: 0.82rem; line-height: 1.4; }
 .xmas-list .st-info a { color: var(--primary); font-weight: 800; white-space: nowrap; }
 .leaflet-popup-scrolled { border: 0; padding-right: 4px; }
+
+/* Dos hoteles en la misma ciudad: H1 y H2 */
+.map-legend-hotels { display: grid; gap: 4px; }
+.map-legend .map-pin.hotel { width: 24px; height: 20px; font-size: 0.62rem; border-width: 1.5px; margin-right: 4px; }
+.map-num.hotel { font-size: 0.68rem; }
