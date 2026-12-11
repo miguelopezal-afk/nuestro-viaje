@@ -291,3 +291,23 @@ section[id], .rec-card { scroll-margin-top: calc(58px + env(safe-area-inset-top)
 /* El mapa y sus controles siempre en claro. */
 .rec-map { color-scheme: light; }
 .map-details summary { color: var(--primary); }
+
+/* Metro y tren */
+.rec-body .rec-sub-transit { color: var(--primary); }
+.transit-intro { margin: 0 0 10px; color: var(--ink); font-size: 0.92rem; line-height: 1.5; font-weight: 500; }
+.transit-box { margin: 0 0 8px; border: 1px solid var(--line); border-radius: 12px; background: #fff; overflow: hidden; }
+.transit-box summary { cursor: pointer; padding: 11px 12px; color: var(--primary); font-size: 0.9rem; font-weight: 800; line-height: 1.3; }
+.transit-box[open] summary { border-bottom: 1px solid var(--line); background: rgba(91, 63, 214, 0.06); }
+.rec-body ul.transit-list { padding: 10px 12px 6px 28px; font-size: 0.9rem; }
+.rec-body ul.route-list { list-style: none; padding: 0; }
+.rec-body .route { margin: 0; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.rec-body .route:last-child { border-bottom: 0; }
+.route-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.route-to { font-weight: 800; font-size: 0.93rem; line-height: 1.3; color: var(--ink); min-width: 0; }
+.route-time { flex: none; color: var(--muted); font-size: 0.8rem; font-weight: 800; white-space: nowrap; }
+.route-how { margin-top: 5px; font-size: 0.88rem; line-height: 1.6; color: var(--ink); font-weight: 500; }
+.line-pill { display: inline-block; margin-right: 3px; padding: 1px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; line-height: 1.55; white-space: nowrap; vertical-align: 1px; }
+.line-pill-outline { box-shadow: inset 0 0 0 1px rgba(29, 22, 66, 0.4); }
+.route-link { display: inline-block; margin-top: 4px; color: var(--primary); font-size: 0.8rem; font-weight: 800; text-decoration: none; }
+.transit-notes { margin: 0 0 8px; border-radius: 12px; background: #fff1c9; }
+.transit-foot { margin: 0 0 6px; color: var(--muted); font-size: 0.76rem; font-weight: 600; line-height: 1.4; }

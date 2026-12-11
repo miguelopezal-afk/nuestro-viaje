@@ -124,16 +124,16 @@ const recs = [
       '<b>Personajes:</b> Meet Mickey Mouse en Fantasyland y las princesas en Princess Pavilion; ver horarios en la app.',
       '<b>Comidas:</b> una comida con personajes (Auberge de Cendrillon o Plaza Gardens) reservada con anticipación; para algo rápido, Disney Village.',
       '<b>Disney Village:</b> en la noche, cenar, ver tiendas y el lago.',
-      '<b>Nuestro hotel, Les Villages Nature Paris:</b> queda a unos 15 minutos en carro de los parques, no dentro de Disney. Hay autobús gratis del hotel a los parques; revisen los horarios para llegar a la apertura.',
+      '<b>Nuestro hotel, Les Villages Nature Paris:</b> queda a unos 15 minutos en carro de los parques, no dentro de Disney. Hay un bus público del hotel a los parques (se paga, unos 2 € por persona); revisen los horarios para llegar a la apertura.',
       '<b>Aqualagon:</b> el parque acuático bajo techo del hotel, con agua caliente e incluido en la estadía. Ideal para la tarde del 26 al llegar del vuelo, o en la noche después de los parques. Lleven trajes de baño.'
     ],
     hotel: 'Les Villages Nature Paris · Bailly-Romainvilliers',
     nearby: [
       '<b>Desde CDG el 26:</b> lo más rápido es el tren TGV de la terminal 2 a Marne-la-Vallée Chessy (10 minutos, hay que comprar boleto) y de ahí taxi o el autobús del hotel; también está el Magical Shuttle, un bus directo de unos 45 minutos.',
-      '<b>A los parques:</b> autobús gratis del hotel, unos 20 minutos. Revisen la primera salida de la mañana para estar en la puerta a la apertura.',
+      '<b>A los parques:</b> bus público desde el hotel, unos 20 minutos y unos 2 € por persona. Revisen la primera salida de la mañana para estar en la puerta a la apertura.',
       '<b>Las casitas tienen cocina:</b> hay supermercado en el complejo; comprar desayuno y meriendas ahorra bastante con 6 personas.',
       '<b>Cerca:</b> el outlet La Vallée Village y el centro comercial Val d’Europe, a 10 minutos en carro, por si necesitan algo.',
-      '<b>Al centro de París el 29:</b> desde la estación Marne-la-Vallée Chessy el RER A va directo a Châtelet–Les Halles en 40 minutos, y de ahí el apartamento está a 5 minutos a pie.'
+      '<b>Al centro de París el 29:</b> desde la estación Marne-la-Vallée Chessy el RER A va directo a Châtelet–Les Halles en 40 minutos, y de ahí el apartamento está a unos 7 minutos a pie.'
     ],
     tip: 'Son de las fechas más llenas del año: lleguen a la apertura y hagan primero lo más popular, usen la app de Disneyland Paris para ver tiempos de espera y reservar comidas, y consideren Premier Access para Peter Pan, Ratatouille y Big Thunder. Hace frío: gorro, guantes y capas de ropa para los niños.'
   },
@@ -166,9 +166,9 @@ const recs = [
       '<b>Ubicación de lujo:</b> están en pleno centro, junto a Les Halles, entre el Louvre y el Marais. Casi todo lo importante queda caminando.',
       '<b>Caminando:</b> Centro Pompidou (5 min), Louvre y Tullerías (10 min), el Marais y la Plaza de los Vosgos (10 min), Notre-Dame y la Sainte-Chapelle (12 min), Pont Neuf y el Sena (8 min).',
       '<b>Rue Montorgueil:</b> a 2 minutos, la calle de mercado más rica de París: panaderías, quesos, crepes y la pastelería Stohrer, la más antigua de la ciudad. Perfecta para el desayuno.',
-      '<b>Metro:</b> Châtelet–Les Halles es la estación más conectada de París. Línea 1 a los Campos Elíseos y el Arco del Triunfo; línea 4 a Montmartre; RER C desde Saint-Michel a la Torre Eiffel.',
+      '<b>Metro:</b> Étienne Marcel (línea 4) está a 2 minutos y Châtelet–Les Halles, la estación más conectada de París, a 7. Las rutas a cada lugar están arriba, en «En metro y tren».',
       '<b>Galerías Lafayette:</b> 20 minutos caminando por la Ópera, o línea 7 (metro Chaussée d’Antin).',
-      '<b>Al apartamento de los Campos Elíseos el 31:</b> con 6 personas y maletas, lo más cómodo es un taxi o van (unos 15–20 minutos). En metro, la línea 1 va de Châtelet a Franklin D. Roosevelt y de ahí son unos 10 minutos a pie.'
+      '<b>Al apartamento de los Campos Elíseos el 31:</b> con 6 personas y maletas, lo más cómodo es un taxi o van (unos 15–20 minutos). En metro, línea 4 hasta Strasbourg–Saint-Denis y línea 9 hasta Saint-Philippe-du-Roule, a 3 minutos del apartamento.'
     ],
     hotel2: 'Champs Elysée Arc de Triomphe Apartment · 5 Rue de Courcelles, 8º distrito (31 dic)',
     nearby2: [
@@ -178,7 +178,7 @@ const recs = [
       '<b>Galerías Lafayette:</b> unos 20 minutos caminando por el Boulevard Haussmann, por si quieren ir el 31 en la mañana.',
       '<b>A CDG el 1 de enero:</b> con 5 personas y maletas, un taxi o van (unos 55–65 € tarifa fija, 45 minutos). Salida del apartamento antes de las 11:00. Christofer sale aparte, hacia las 4:00: reserven su taxi con anticipación, porque en la madrugada de Año Nuevo casi no hay.'
     ],
-    tip: 'El metro es la forma más rápida de moverse; compren boletos en las máquinas o usen la app de RATP. Cuidado con los carteristas en el metro, en la Torre Eiffel y en Montmartre. Muchos museos son gratis para menores de 18. El 1 de enero casi todos los museos y muchas tiendas cierran.'
+    tip: 'El metro es la forma más rápida de moverse; cada persona necesita su tarjeta Navigo Easy o los boletos en el celular. Cuidado con los carteristas en el metro, en la Torre Eiffel y en Montmartre. Muchos museos son gratis para menores de 18. El 1 de enero casi todos los museos y muchas tiendas cierran.'
   },
   {
     photo: 'assets/foto-praga.jpg',
@@ -205,9 +205,9 @@ const recs = [
     ],
     hotel: 'Mamaison Residence Downtown · Na Rybníčku, Ciudad Nueva',
     nearby: [
-      '<b>Metro y tranvía:</b> la estación I. P. Pavlova (línea C) y la parada Karlovo náměstí están a 5 minutos. Compren boletos de 24 o 72 horas; sirven para metro, tranvía y bus.',
+      '<b>Metro y tranvía:</b> la estación I. P. Pavlova (línea C) y la parada de tranvía Štěpánská están a 3–5 minutos. Compren boletos de 24 o 72 horas; sirven para metro, tranvía y bus.',
       '<b>Caminando:</b> Plaza de Wenceslao y su mercado de Navidad (10 min), Plaza de la Ciudad Vieja y el Reloj Astronómico (20 min), Puente de Carlos (25 min).',
-      '<b>Al castillo:</b> el tranvía 22 desde Karlovo náměstí sube hasta la parada Pražský hrad; así se ahorran la cuesta y bajan caminando por Malá Strana.',
+      '<b>Al castillo:</b> el tranvía 22 desde Štěpánská o I. P. Pavlova sube hasta la parada Pražský hrad; así se ahorran la cuesta y bajan caminando por Malá Strana.',
       '<b>Vyšehrad:</b> la fortaleza está a 15 minutos caminando al sur del hotel; un mirador alto y tranquilo sobre el río, con parque para los niños.',
       '<b>Para comer cerca:</b> la zona de Vinohrady, a 10 minutos, tiene muchos restaurantes y cafés buenos y menos turísticos que el centro.',
       '<b>Al aeropuerto el 3:</b> taxi o Uber, unos 30–40 minutos; con 5 personas y maletas, pidan una van. Dejen las maletas en el hotel por la mañana y paseen hasta la hora de salir.'
@@ -242,7 +242,7 @@ const recs = [
     hotel: 'Hotel por reservar',
     nearby: [
       'Cuando reserven el hotel, mándenme la dirección y les armo esta parte: qué queda caminando, qué metro tomar y cómo ir a la T4 el 7 en la mañana.',
-      '<b>Sugerencia para elegir zona:</b> entre Sol, Gran Vía, Ópera y el Retiro todo queda a pie, y desde Nuevos Ministerios o Sol hay tren directo a la T4 (Cercanías C-1, unos 25 minutos).'
+      '<b>Sugerencia para elegir zona:</b> entre Sol, Gran Vía, Ópera y el Retiro todo queda a pie, y desde Atocha, Recoletos o Nuevos Ministerios hay tren directo a la T4 (Cercanías C-1 o C-10, 22 a 29 minutos).'
     ],
     tip: 'El 6 de enero es feriado y muchas tiendas cierran: hagan las compras el 4 o el 5. Los españoles cenan tarde, muchos restaurantes abren para cenar a las 20:30 o 21:00. El 7 el vuelo sale a las 11:50 de la T4S: estén en el aeropuerto unas 3 horas antes.'
   }
@@ -488,7 +488,239 @@ const maps = {
   }
 };
 
-const directionsUrl = (p, city) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p.q || `${p.name}, ${city}`)}`;
+const directionsUrl = (p, city) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p.q || `${p.name}, ${city}`)}&travelmode=transit`;
+
+// ---------- Metro y tren: líneas, rutas desde el hotel, precios y traslados ----------
+// Colores oficiales de cada línea: [nombre, fondo, texto].
+const LN = {
+  // Londres
+  picc: ['Piccadilly', '#003688', '#fff'], dist: ['District', '#00782a', '#fff'], circ: ['Circle', '#ffd300', '#1d1642'], north: ['Northern', '#111', '#fff'],
+  // París
+  m1: ['M 1', '#ffcd00', '#1d1642'], m2: ['M 2', '#003ca6', '#fff'], m3: ['M 3', '#837902', '#fff'], m4: ['M 4', '#cf009e', '#fff'], m9: ['M 9', '#b6bd00', '#1d1642'],
+  rerA: ['RER A', '#e2231a', '#fff'], rerB: ['RER B', '#5291ce', '#fff'], busFr: ['Bus', '#4a4a6a', '#fff'],
+  // Praga
+  pA: ['Metro A', '#00a562', '#fff'], pC: ['Metro C', '#cf003d', '#fff'], t22: ['Tranvía 22', '#7a1f2b', '#fff'], b112: ['Bus 112', '#00629b', '#fff'], t59: ['Trolebús 59', '#00629b', '#fff'],
+  // Madrid
+  ml1: ['L1', '#38a3dc', '#fff'], ml2: ['L2', '#e0292f', '#fff'], ml3: ['L3', '#ffd000', '#1d1642'], ml4: ['L4', '#824100', '#fff'], ml5: ['L5', '#96bf0d', '#1d1642'],
+  ml7: ['L7', '#f96611', '#fff'], ml8: ['L8', '#f373b7', '#1d1642'], ml10: ['L10', '#005aa9', '#fff'], mlR: ['R', '#ffffff', '#1d1642'], cerc: ['Cercanías', '#e20714', '#fff'],
+  walk: ['A pie', '#e9e4fb', '#1d1642']
+};
+
+// ref = nombre del lugar en el mapa, para armar el enlace de la ruta en Google Maps.
+const transit = {
+  'Londres': {
+    intro: 'La estación del hotel es <b>Gloucester Road</b>, a 5 minutos a pie, con tres líneas: Piccadilly (azul oscuro), District (verde) y Circle (amarilla). En los andenes, «eastbound» es hacia el centro.',
+    tickets: [
+      '<b>Cómo se paga:</b> no hay que comprar boleto. Cada uno toca su tarjeta sin contacto o su celular (Apple Pay o Google Pay) en el lector amarillo al entrar <b>y también al salir</b>, siempre con la misma tarjeta. Cada persona usa la suya.',
+      '<b>Precio por viaje:</b> en zona 1, donde está casi todo, £3.10 en hora pico (lunes a viernes de 6:30 a 9:30 y de 16:00 a 19:00) y £3.00 el resto del tiempo. Si entran a la zona 2 (Camden, Stamford Bridge), £3.60 y £3.10.',
+      '<b>Tope por día:</b> por más viajes que hagan, no pagan más de £8.90 al día en zonas 1 y 2, sumando metro y bus.',
+      '<b>Bus rojo:</b> unas £1.75 por viaje (revisar), con transbordos gratis durante una hora. Solo se toca al subir y no aceptan efectivo.',
+      '<b>Tarjeta Oyster:</b> solo vale la pena si su tarjeta cobra comisión en el extranjero. Cuesta £7 y se recarga en las máquinas; las tarifas son las mismas.',
+      '<b>App:</b> TfL Go o Citymapper dicen qué tren tomar y avisan si una línea está cerrada.'
+    ],
+    groups: [{
+      from: 'Desde el hotel · estación Gloucester Road',
+      routes: [
+        { to: 'Big Ben, Parlamento y Abadía de Westminster', ref: 'Big Ben y Parlamento', lines: ['dist', 'circ'], how: 'hacia el este, 5 paradas hasta <b>Westminster</b>. Se sale frente al Big Ben.', time: '12 min' },
+        { to: 'London Eye y mercado de Southbank', ref: 'London Eye', lines: ['dist', 'circ'], how: 'hasta <b>Westminster</b> y cruzar el puente a pie (8 min).', time: '20 min' },
+        { to: 'Palacio de Buckingham', ref: 'Palacio de Buckingham', lines: ['picc'], how: '4 paradas hasta <b>Green Park</b> y 8 min a pie cruzando el parque.', time: '18 min' },
+        { to: 'Trafalgar Square y National Gallery', ref: 'Trafalgar Square y National Gallery', lines: ['dist', 'circ'], how: '6 paradas hasta <b>Embankment</b> y 5 min a pie.', time: '20 min' },
+        { to: 'Regent Street, Oxford Street y Carnaby', ref: 'Regent Street (luces de Navidad)', lines: ['picc'], how: '5 paradas hasta <b>Piccadilly Circus</b>.', time: '12 min' },
+        { to: 'Leicester Square, Soho y Chinatown', ref: 'Leicester Square', lines: ['picc'], how: '6 paradas hasta <b>Leicester Square</b>.', time: '14 min' },
+        { to: 'Covent Garden', ref: 'Covent Garden', lines: ['picc'], how: '7 paradas hasta <b>Covent Garden</b>. La estación solo tiene ascensores y se llena: también pueden bajarse en Leicester Square y caminar 5 min.', time: '16 min' },
+        { to: 'Winter Wonderland en Hyde Park', ref: 'Winter Wonderland en Hyde Park', lines: ['picc'], how: '3 paradas hasta <b>Hyde Park Corner</b> y 5 min a pie.', time: '12 min' },
+        { to: 'Harrods', ref: 'Harrods', lines: ['picc'], how: '2 paradas hasta <b>Knightsbridge</b>.', time: '5 min' },
+        { to: 'Museos de Historia Natural, Ciencia y V&A', ref: 'Museo de Historia Natural (pista de hielo)', lines: ['walk'], how: '10 min por Cromwell Road; o una parada hasta South Kensington.', time: '10 min' },
+        { to: 'Palacio de Kensington', ref: 'Palacio de Kensington', lines: ['circ'], how: 'tren hacia Edgware Road, 1 parada hasta <b>High Street Kensington</b> y 10 min a pie; o 20 min caminando desde el hotel.', time: '15 min' },
+        { to: 'Notting Hill y Portobello Road', ref: 'Notting Hill y Portobello Road', lines: ['circ'], how: 'tren hacia Edgware Road, 2 paradas hasta <b>Notting Hill Gate</b> y 8 min a pie.', time: '15 min' },
+        { to: 'British Museum', ref: 'British Museum', lines: ['picc'], how: '8 paradas hasta <b>Holborn</b> y 8 min a pie.', time: '25 min' },
+        { to: 'Catedral de St Paul’s', ref: 'Catedral de St Paul’s', lines: ['dist', 'circ'], how: '9 paradas hasta <b>Mansion House</b> y 5 min a pie.', time: '25 min' },
+        { to: 'Sky Garden', ref: 'Sky Garden', lines: ['dist', 'circ'], how: '11 paradas hasta <b>Monument</b> y 3 min a pie.', time: '27 min' },
+        { to: 'Torre de Londres y Tower Bridge', ref: 'Torre de Londres', lines: ['dist', 'circ'], how: '12 paradas hasta <b>Tower Hill</b>. Se sale frente a la torre.', time: '30 min' },
+        { to: 'King’s Cross St Pancras (andén 9¾ y Eurostar)', ref: 'King’s Cross St Pancras (andén 9¾ y Eurostar)', lines: ['picc'], how: '10 paradas, directo, hasta <b>King’s Cross St Pancras</b>.', time: '25 min' },
+        { to: 'Camden Market', ref: 'Camden Market', lines: ['picc', 'north'], how: 'Piccadilly hasta Leicester Square; ahí Northern hacia el norte (Edgware o High Barnet), 6 paradas hasta <b>Camden Town</b>.', time: '30 min' },
+        { to: 'Stamford Bridge (Chelsea)', ref: 'Stamford Bridge (Chelsea)', lines: ['dist'], how: 'hacia el oeste, en un tren que diga Wimbledon, 3 paradas hasta <b>Fulham Broadway</b>.', time: '10 min' }
+      ]
+    }],
+    trips: [
+      '<b>De Heathrow al hotel (22 dic):</b> la línea Piccadilly sale de la misma terminal 5 y llega directo a Gloucester Road, sin cambios, en unos 45 minutos. Cuesta £5.90 por persona; un taxi cuesta bastante más (unas £60–90).',
+      '<b>Del hotel al Eurostar (26 dic):</b> Piccadilly directo a King’s Cross St Pancras, 25 minutos, £3.00. Eurostar pide llegar entre 60 y 90 minutos antes por el control de pasaportes; revisen la hora límite en su boleto.'
+    ],
+    notes: [
+      '<b>24 de diciembre:</b> el metro empieza a reducirse desde las 18:00 y termina más temprano de lo normal. Si van a la misa de medianoche, el regreso es en taxi o Uber.',
+      '<b>25 de diciembre:</b> no hay metro, buses ni trenes en todo Londres. Todo se hace a pie.',
+      '<b>26 de diciembre:</b> el metro vuelve con horario reducido y puede haber líneas cerradas. Revisen TfL Go en la mañana y salgan con margen al Eurostar; el plan B es un taxi (unos 30 minutos).'
+    ]
+  },
+  'Disneyland Paris': {
+    intro: 'Aquí casi no se usa tren: los dos parques, Disney Village y la estación <b>Marne-la-Vallée Chessy</b> están pegados y todo se camina. El tren sirve para llegar, para ir de compras y para irse a París.',
+    tickets: [
+      '<b>Bus del hotel a los parques:</b> es un bus público y se paga, unos 2 € por persona por viaje (boleto Bus-Tram, 2,05 €). No pasa muy seguido: pidan el horario y el número de línea en recepción al llegar.',
+      '<b>Ojo con el regreso:</b> revisen a qué hora sale el último bus después de los fuegos. El plan B es un taxi o Uber, unos 15 minutos; con 6 personas, pidan una van.',
+      '<b>Tren RER A:</b> es el mismo boleto de París, 2,55 € por adulto y 1,30 € los niños de 4 a 9 años, sin importar la distancia.',
+      '<b>Cómo se paga:</b> igual que en París, con tarjeta Navigo Easy o desde el celular. Los detalles están en la tarjeta de París.'
+    ],
+    groups: [{
+      from: 'Desde el hotel · Les Villages Nature',
+      routes: [
+        { to: 'Disneyland Park, Disney Adventure World y Disney Village', ref: 'Disneyland Park (entrada y castillo)', lines: ['busFr'], how: 'bus público del hotel hasta la estación <b>Marne-la-Vallée Chessy</b>; las entradas de los dos parques están a 3 min a pie.', time: '20 min' },
+        { to: 'Val d’Europe y outlet La Vallée Village', ref: 'Val d’Europe (centro comercial)', lines: ['rerA'], how: 'desde Marne-la-Vallée Chessy, 1 parada hasta <b>Val d’Europe</b>. El outlet queda a 10 min a pie, pasando el centro comercial.', time: '5 min' },
+        { to: 'Centro de París', lines: ['rerA'], how: 'directo desde Marne-la-Vallée Chessy hasta <b>Châtelet–Les Halles</b>. Es el inicio de la línea, así que hay asiento.', time: '40 min' }
+      ]
+    }],
+    trips: [
+      '<b>Del aeropuerto CDG al hotel (26 dic) · taxi o van:</b> unos 45 minutos y aproximadamente 80–100 €. Con niños y maletas después de dos vuelos, es lo más cómodo.',
+      '<b>CDG · tren TGV:</b> 10 minutos de la terminal 2 a Marne-la-Vallée Chessy, entre 17 y 35 € por persona. Hay pocos al día y el boleto es para una hora fija (SNCF Connect), así que es arriesgado si el vuelo se atrasa. De la estación al hotel, bus o taxi.',
+      '<b>CDG · Magical Shuttle:</b> bus directo a Disney, 24 € por adulto y 11 € por niño de 3 a 11 años, cerca de una hora. Solo con tarjeta. Revisen si deja en Villages Nature o solo en los hoteles Disney.',
+      '<b>CDG · trenes RER:</b> RER B hasta Châtelet–Les Halles y ahí RER A hasta Marne-la-Vallée Chessy. Es lo más barato (boleto de aeropuerto, 14 € por adulto), pero toma 1 h 20 y es pesado con maletas.',
+      '<b>Christofer y Fabián desde el Eurostar (26 dic):</b> llegan a Gare du Nord. Ahí RER B o D, 1 parada hasta Châtelet–Les Halles, y RER A (dirección Marne-la-Vallée Chessy) hasta el final. Unos 55 minutos, 2,55 € cada uno.',
+      '<b>A París (29 dic):</b> RER A directo a Châtelet–Les Halles, 40 minutos, 2,55 € por adulto. La estación es enorme: sigan los letreros «Sortie» hacia Forum des Halles; de ahí el apartamento está a 7 minutos a pie. Con 6 personas y maletas, comparen con una van (unos 45–60 minutos).'
+    ]
+  },
+  'París': {
+    intro: 'Del primer apartamento (29 al 31 dic), el metro más cercano es <b>Étienne Marcel</b> (línea 4, a 2 min); <b>Réaumur–Sébastopol</b> (línea 3) y <b>Châtelet</b> (línea 1) quedan a 5–7 min. Del apartamento de Año Nuevo, <b>Saint-Philippe-du-Roule</b> (línea 9, a 3 min). En el andén, fíjense en el nombre de la última estación: esa es la «dirección».',
+    tickets: [
+      '<b>Boleto de metro, tren y RER:</b> 2,55 € por viaje. Sirve para todos los cambios de metro y RER que hagan falta durante 2 horas, a cualquier parte menos a los aeropuertos. Incluye Disney y Versalles.',
+      '<b>Niños:</b> de 4 a 9 años pagan 1,30 €. Menores de 4 viajan gratis. Desde los 10 años pagan como adulto.',
+      '<b>Cómo se paga:</b> ya no existen los boletos de cartón. Cada persona necesita su propia tarjeta Navigo Easy (cuesta 2 €, en máquinas y ventanillas) y se le cargan los boletos; o se compran en el celular con la app Île-de-France Mobilités (en iPhone, también desde Wallet). Una tarjeta no se puede compartir en el mismo viaje, y los niños con media tarifa necesitan la suya.',
+      '<b>Bus y tranvía:</b> es otro boleto, de 2,05 €. El de metro no sirve en el bus ni al revés.',
+      '<b>Pase de un día (Navigo Jour):</b> 12,30 € con viajes sin límite, sin aeropuertos. Conviene desde 5 viajes en el día.',
+      '<b>Aeropuertos:</b> boleto especial de 14 € por adulto.',
+      '<b>App:</b> Bonjour RATP o Citymapper. Los precios son los de 2026 y pueden subir el 1 de enero.'
+    ],
+    groups: [{
+      from: 'Desde el apartamento del Louvre · 29 al 31 dic',
+      routes: [
+        { to: 'Trocadero y Torre Eiffel', ref: 'Trocadero (vista de la torre)', lines: ['m4', 'm9'], how: 'línea 4 desde Étienne Marcel (dirección Porte de Clignancourt), 2 paradas hasta Strasbourg–Saint-Denis; ahí línea 9 (dirección Pont de Sèvres) hasta <b>Trocadéro</b>. Se sale frente a la mejor vista y se baja caminando a la torre (10 min).', time: '30 min' },
+        { to: 'Arco del Triunfo', ref: 'Arco del Triunfo', lines: ['m1'], how: 'desde Châtelet (dirección La Défense) hasta <b>Charles de Gaulle–Étoile</b>.', time: '25 min' },
+        { to: 'Campos Elíseos', ref: 'Campos Elíseos', lines: ['m1'], how: 'desde Châtelet (dirección La Défense) hasta <b>Franklin D. Roosevelt</b> o <b>George V</b>.', time: '20 min' },
+        { to: 'Jardin d’Acclimatation', ref: 'Jardin d’Acclimatation', lines: ['m1'], how: 'desde Châtelet (dirección La Défense) hasta <b>Les Sablons</b> y 8 min a pie.', time: '35 min' },
+        { to: 'Galerías Lafayette y Printemps', ref: 'Galerías Lafayette y Printemps', lines: ['m3'], how: 'desde Réaumur–Sébastopol (dirección Pont de Levallois), 5 paradas hasta <b>Havre–Caumartin</b>.', time: '15 min' },
+        { to: 'Parque Monceau', ref: 'Parque Monceau', lines: ['m3'], how: 'desde Réaumur–Sébastopol (dirección Pont de Levallois) hasta <b>Villiers</b> y 5 min a pie.', time: '25 min' },
+        { to: 'Sacré-Cœur y Montmartre', ref: 'Sacré-Cœur y Montmartre', lines: ['m4', 'm2'], how: 'línea 4 desde Étienne Marcel (dirección Porte de Clignancourt), 6 paradas hasta Barbès–Rochechouart; ahí línea 2 (dirección Porte Dauphine), 1 parada hasta <b>Anvers</b>. El funicular para subir se paga con un boleto de metro.', time: '20 min' },
+        { to: 'Notre-Dame y Sainte-Chapelle', ref: 'Notre-Dame', lines: ['m4'], how: 'desde Étienne Marcel (dirección Bagneux), 3 paradas hasta <b>Cité</b>; o 12 min caminando.', time: '8 min' },
+        { to: 'Jardín de Luxemburgo', ref: 'Jardín de Luxemburgo', lines: ['m4'], how: 'desde Étienne Marcel (dirección Bagneux), 5 paradas hasta <b>Odéon</b> y 6 min a pie.', time: '15 min' },
+        { to: 'Louvre, Tullerías y Angelina', ref: 'Museo del Louvre', lines: ['walk'], how: '10 a 15 min; o línea 1 desde Châtelet, 3 paradas hasta Tuileries.', time: '12 min' },
+        { to: 'Rue Montorgueil, Centro Pompidou y Pont Neuf', ref: 'Centro Pompidou', lines: ['walk'], how: 'todo queda entre 2 y 10 min del apartamento.', time: '5 min' }
+      ]
+    }, {
+      from: 'Desde el apartamento de los Campos Elíseos · 31 dic',
+      routes: [
+        { to: 'Campos Elíseos', ref: 'Campos Elíseos', lines: ['walk'], how: 'unas cuadras hacia el sur, por la Rue La Boétie.', time: '10 min' },
+        { to: 'Trocadero y Torre Eiffel', ref: 'Trocadero (vista de la torre)', lines: ['m9'], how: 'desde Saint-Philippe-du-Roule (dirección Pont de Sèvres), 4 paradas hasta <b>Trocadéro</b>.', time: '10 min' },
+        { to: 'Galerías Lafayette y Printemps', ref: 'Galerías Lafayette y Printemps', lines: ['m9'], how: 'desde Saint-Philippe-du-Roule (dirección Mairie de Montreuil), 4 paradas hasta <b>Chaussée d’Antin–La Fayette</b>.', time: '10 min' },
+        { to: 'Arco del Triunfo', ref: 'Arco del Triunfo', lines: ['m9', 'm1'], how: 'línea 9, 1 parada hasta Franklin D. Roosevelt; ahí línea 1 (dirección La Défense), 2 paradas hasta <b>Charles de Gaulle–Étoile</b>. O 20 min caminando.', time: '15 min' },
+        { to: 'Louvre y Tullerías', ref: 'Museo del Louvre', lines: ['m9', 'm1'], how: 'línea 9, 1 parada hasta Franklin D. Roosevelt; ahí línea 1 (dirección Château de Vincennes) hasta <b>Tuileries</b> o <b>Palais Royal</b>.', time: '15 min' },
+        { to: 'Parque Monceau', ref: 'Parque Monceau', lines: ['walk'], how: 'subiendo por la misma Rue de Courcelles.', time: '10 min' }
+      ]
+    }],
+    trips: [
+      '<b>Cambio de apartamento (31 dic):</b> en metro, línea 4 desde Étienne Marcel hasta Strasbourg–Saint-Denis y ahí línea 9 (dirección Pont de Sèvres) hasta Saint-Philippe-du-Roule, unos 25 minutos. Con 6 personas y maletas es más cómodo un taxi o van (15–20 minutos).',
+      '<b>Al aeropuerto CDG (1 ene):</b> en tren hay que ir en metro hasta Gare du Nord o Châtelet y ahí tomar el RER B: más de una hora, con cambios y gradas, y 14 € por adulto. Para 5 personas el taxi o van cuesta casi lo mismo (tarifa fija de unos 55–65 €) y los recoge en la puerta.',
+      '<b>Christofer (1 ene, 4:00):</b> a esa hora todavía no hay RER al aeropuerto. Tiene que ser un taxi reservado con anticipación.'
+    ],
+    notes: [
+      '<b>Noche del 31:</b> cierran varias estaciones alrededor de los Campos Elíseos desde la tarde. Desde el apartamento se va y se regresa a pie, así que no dependen del metro.',
+      '<b>Transporte gratis en Año Nuevo:</b> otros años ha sido gratis desde las 17:00 del 31 hasta el mediodía del 1. Para este año todavía no lo encontré confirmado: revisen la app.',
+      '<b>Carteristas:</b> en el metro, mochilas al frente y celulares guardados al abrir y cerrar las puertas.'
+    ]
+  },
+  'Praga': {
+    intro: 'Lo más útil es el <b>tranvía 22</b>: pasa por las paradas <b>Štěpánská</b> e <b>I. P. Pavlova</b>, a 3–5 minutos del hotel, y sube al castillo, a Malá Strana y a Petřín. El metro más cercano es <b>I. P. Pavlova</b> (línea C, roja).',
+    tickets: [
+      '<b>Un solo boleto para todo:</b> sirve en metro, tranvía, bus y trolebús, con cambios, durante el tiempo que dice. 30 minutos: 39 Kč. 90 minutos: 50 Kč. 24 horas: 150 Kč. 72 horas: 350 Kč. En la app son un poco más baratos (36, 46, 140 y 340 Kč).',
+      '<b>Niños:</b> los menores de 15 años viajan gratis. Desde los 6 años hay que poder comprobar la edad: lleven la foto del pasaporte en el celular.',
+      '<b>Cómo se paga:</b> con tarjeta sin contacto en las máquinas dentro de los tranvías y en las estaciones de metro, o con la app PID Lítačka. Un boleto por adulto.',
+      '<b>Ojo con el boleto de papel:</b> hay que marcarlo en la maquinita amarilla la primera vez que se usa. Sin marcar no vale y la multa es alta.',
+      '<b>Qué conviene:</b> para los tres adultos, el de 72 horas cubre toda la estadía, incluido el viaje al aeropuerto. Si van a caminar casi todo, salen mejor los boletos sueltos de 30 minutos.',
+      '<b>Funicular de Petřín:</b> reabrió en septiembre de 2026 con vagones nuevos y ahora lleva boleto aparte, de unos 90–100 Kč por viaje (revisar); el boleto normal no sirve. Funciona de 7:00 a 22:15, cada 10 minutos.'
+    ],
+    groups: [{
+      from: 'Desde el hotel · Mamaison Residence',
+      routes: [
+        { to: 'Castillo de Praga, Catedral de San Vito y Callejón del Oro', ref: 'Castillo de Praga y Catedral de San Vito', lines: ['t22'], how: 'dirección Bílá Hora hasta <b>Pražský hrad</b> y 5 min a pie. Se llega por arriba, sin cuesta, y se baja caminando.', time: '20 min' },
+        { to: 'Malá Strana: San Nicolás y Muro de John Lennon', ref: 'Iglesia de San Nicolás (Malá Strana)', lines: ['t22'], how: 'dirección Bílá Hora hasta <b>Malostranské náměstí</b> (San Nicolás) o <b>Hellichova</b> (Muro de Lennon, 5 min a pie).', time: '15 min' },
+        { to: 'Petřín: funicular, torre mirador y laberinto', ref: 'Funicular de Petřín (abajo)', lines: ['t22'], how: 'dirección Bílá Hora hasta <b>Újezd</b>; de ahí sale el funicular.', time: '12 min' },
+        { to: 'Plaza de la Ciudad Vieja, Reloj Astronómico y mercados', ref: 'Plaza de la Ciudad Vieja, Reloj Astronómico y mercado', lines: ['pC', 'pA'], how: 'línea C desde I. P. Pavlova, 1 parada hasta Muzeum; ahí línea A (dirección Nemocnice Motol), 2 paradas hasta <b>Staroměstská</b> y 5 min a pie. O 20 min caminando.', time: '15 min' },
+        { to: 'Barrio Judío y Puente de Carlos', ref: 'Puente de Carlos', lines: ['pC', 'pA'], how: 'igual, hasta <b>Staroměstská</b>: el Barrio Judío está a 3 min y el puente a 6 min a pie.', time: '15 min' },
+        { to: 'Plaza de Wenceslao y su mercado', ref: 'Plaza de Wenceslao y su mercado', lines: ['walk'], how: '10 min; o línea C, 1 parada hasta Muzeum.', time: '10 min' },
+        { to: 'Fortaleza de Vyšehrad', ref: 'Fortaleza de Vyšehrad', lines: ['pC'], how: 'desde I. P. Pavlova (dirección Háje), 1 parada hasta <b>Vyšehrad</b> y 10 min a pie.', time: '15 min' },
+        { to: 'Zoológico de Praga', ref: 'Zoológico de Praga', lines: ['pC', 'b112'], how: 'línea C (dirección Letňany), 5 paradas hasta Nádraží Holešovice; ahí bus 112 hasta <b>Zoologická zahrada</b>.', time: '40 min' }
+      ]
+    }],
+    trips: [
+      '<b>Aeropuerto ↔ hotel en transporte público (1 y 3 ene):</b> trolebús 59 entre el aeropuerto y la estación Nádraží Veleslavín; ahí metro A hasta Muzeum y línea C, 1 parada, hasta I. P. Pavlova. Unos 55 minutos con un boleto de 90 minutos (50 Kč por adulto, los niños gratis).',
+      '<b>Con maletas:</b> Uber, Bolt o taxi, 30–40 minutos y aproximadamente 600–900 Kč; para 5 personas pidan una van. Sale poco más que el transporte público y es puerta a puerta.'
+    ],
+    notes: [
+      '<b>1 de enero:</b> es feriado y el transporte funciona con horario de domingo, con menos frecuencia.',
+      '<b>Tranvía de regreso:</b> el 22 de vuelta al hotel dice Nádraží Hostivař o Nádraží Strašnice; bájense en Štěpánská o I. P. Pavlova.'
+    ]
+  },
+  'Madrid': {
+    intro: 'Todavía no hay hotel, así que aquí va la estación de metro que queda junto a cada lugar. Cuando lo reserven, les armo las rutas desde la puerta. El centro (Sol, Plaza Mayor, Palacio Real, Gran Vía) se recorre a pie.',
+    tickets: [
+      '<b>Tarjeta Multi:</b> es una tarjeta roja recargable que cuesta 2,50 € en las máquinas de cualquier estación. <b>Se puede compartir</b>: una sola sirve para los cinco, pasándola una vez por persona.',
+      '<b>10 viajes:</b> 7,30 € con el descuento vigente (el precio normal es 12,20 €; revisar en la máquina). Sirve en metro y en los buses de la ciudad. Es lo que más conviene: se carga en la tarjeta Multi y se reparte entre todos.',
+      '<b>Boleto sencillo:</b> de 1,50 a 2,00 € según cuántas estaciones sean.',
+      '<b>Niños:</b> los menores de 4 años no pagan.',
+      '<b>Aeropuerto en metro:</b> se paga un suplemento de 3 € por persona, además del viaje.',
+      '<b>Abono turístico:</b> viajes sin límite, incluido el aeropuerto: 10,30 € por 1 día, 17,50 € por 2, 23,10 € por 3, 27,80 € por 4 y 33,40 € por 5. Es personal y solo conviene si usan mucho el metro.'
+    ],
+    groups: [{
+      from: 'Qué estación queda junto a cada lugar', unit: 'lugares',
+      routes: [
+        { to: 'Puerta del Sol, Cortylandia, San Ginés, Plaza Mayor y Mercado de San Miguel', ref: 'Puerta del Sol y belén de la Real Casa de Correos', lines: ['ml1', 'ml2', 'ml3'], how: 'estación <b>Sol</b>. Todo queda a menos de 6 min a pie.' },
+        { to: 'Palacio Real y Catedral de la Almudena', ref: 'Palacio Real', lines: ['ml2', 'ml5', 'mlR'], how: 'estación <b>Ópera</b> y 5 min a pie.' },
+        { to: 'Templo de Debod', ref: 'Templo de Debod', lines: ['ml3', 'ml10'], how: 'estación <b>Plaza de España</b> y 8 min a pie.' },
+        { to: 'Gran Vía', ref: 'Gran Vía (Callao)', lines: ['ml3', 'ml5'], how: 'estación <b>Callao</b>; también <b>Gran Vía</b> (líneas 1 y 5).' },
+        { to: 'Cibeles y Puerta de Alcalá', ref: 'Cibeles y belén de CentroCentro', lines: ['ml2'], how: 'estación <b>Banco de España</b> para Cibeles y <b>Retiro</b> para la Puerta de Alcalá.' },
+        { to: 'Parque del Retiro', ref: 'Parque del Retiro y Palacio de Cristal', lines: ['ml2'], how: 'estación <b>Retiro</b>, en la entrada del parque.' },
+        { to: 'Museo del Prado', ref: 'Museo del Prado', lines: ['ml2', 'ml1'], how: 'estación <b>Banco de España</b> (línea 2) o <b>Estación del Arte</b> (línea 1), y 10 min a pie.' },
+        { to: 'Plaza de Colón (sale el Naviluz)', ref: 'Plaza de Colón (sale el Naviluz)', lines: ['ml4'], how: 'estación <b>Colón</b>.' },
+        { to: 'Estadio Santiago Bernabéu', ref: 'Estadio Santiago Bernabéu', lines: ['ml10'], how: 'estación <b>Santiago Bernabéu</b>, frente al estadio. Desde el centro son unos 20–25 min con un cambio.' },
+        { to: 'Cabalgata de Reyes (5 ene)', lines: ['ml7', 'ml10', 'ml5', 'ml4'], how: 'el desfile baja por la Castellana, de Nuevos Ministerios a Cibeles. Estaciones para verlo: <b>Gregorio Marañón</b> (líneas 7 y 10), <b>Rubén Darío</b> (línea 5) y <b>Colón</b> (línea 4). Las de Cibeles se llenan o cierran.' }
+      ]
+    }],
+    trips: [
+      '<b>Del aeropuerto al llegar (3 ene):</b> la terminal depende de la aerolínea que compren. En metro, la línea 8 sale de las terminales 1-2-3 y de la 4 y llega a Nuevos Ministerios en 15–25 minutos; ahí se cambia según el hotel. Lleva el suplemento de 3 €.',
+      '<b>Al aeropuerto en tren (7 ene):</b> el Cercanías C-1 o C-10 va directo a la T4 desde Atocha (29 min), Recoletos, Nuevos Ministerios (22 min) y Chamartín (15 min). Cuesta 2,60 € por persona (revisar), sin suplemento. El boleto se compra en las máquinas rojas de Renfe; la tarjeta Multi no sirve. Ojo: no pasa por Sol.',
+      '<b>En bus:</b> el Exprés Aeropuerto sale de Atocha y de Cibeles las 24 horas, tarda unos 40 minutos y cuesta 5 € por persona; se paga al subir.',
+      '<b>En taxi:</b> tarifa fija de 33 € por carro (no por persona) entre el centro y el aeropuerto. Para 5 con maletas, dos taxis o una van.',
+      '<b>Ojo con la T4S:</b> el vuelo sale de la T4S, que es otro edificio. Se registra en la T4 y después de seguridad se toma un trenecito interno: cuenten 25–30 minutos más. Con el vuelo a las 11:50, estén en la T4 a las 8:50.'
+    ],
+    notes: [
+      '<b>6 de enero:</b> es feriado y el metro funciona con horario de festivo, con menos frecuencia.',
+      '<b>App:</b> la oficial de Metro de Madrid o Citymapper.'
+    ]
+  }
+};
+
+const linePill = (k) => { const [name, bg, fg] = LN[k]; return `<span class="line-pill${k === 'mlR' ? ' line-pill-outline' : ''}" style="background:${bg};color:${fg}">${name}</span>`; };
+
+function transitHtml(place) {
+  const t = transit[place];
+  if (!t) return '';
+  const m = maps[place];
+  const routeHtml = (r) => {
+    const p = r.ref && m ? m.places.find((x) => x.name === r.ref) : null;
+    return `<li class="route">
+      <div class="route-top"><span class="route-to">${r.to}</span>${r.time ? `<span class="route-time">${r.time}</span>` : ''}</div>
+      <div class="route-how">${r.lines.map(linePill).join('')} ${r.how}</div>
+      ${p ? `<a class="route-link" href="${directionsUrl(p, m.city)}" target="_blank" rel="noopener">Ruta en vivo ↗</a>` : ''}
+    </li>`;
+  };
+  const list = (items, cls) => `<ul class="${cls}">${items.map((it) => `<li>${it}</li>`).join('')}</ul>`;
+  return `<p class="rec-sub rec-sub-transit">🚇 En metro y tren</p>
+    <p class="transit-intro">${t.intro}</p>
+    <details class="transit-box"><summary>Boletos, precios y cómo se paga</summary>${list(t.tickets, 'transit-list')}</details>
+    ${t.groups.map((g, i) => `<details class="transit-box"${i === 0 ? ' open' : ''}><summary>${g.from} · ${g.routes.length} ${g.unit || 'rutas'}</summary>
+      <ul class="route-list">${g.routes.map(routeHtml).join('')}</ul></details>`).join('')}
+    ${t.trips ? `<details class="transit-box"><summary>Aeropuertos y traslados</summary>${list(t.trips, 'transit-list')}</details>` : ''}
+    ${t.notes ? `<div class="transit-notes">${list(t.notes, 'transit-list')}</div>` : ''}
+    <p class="transit-foot">Precios de 2026 revisados en diciembre. «Ruta en vivo» abre Google Maps con el transporte de ese momento.</p>`;
+}
+
 
 // ---------- Lugares visitados y favoritos (se guardan en este celular) ----------
 const marks = store.get('nv-marks', {});
@@ -1034,6 +1266,7 @@ function renderTrip() {
         <details class="map-details"><summary>Lista de lugares del mapa · <span class="map-count">${visitedText(r.place)}</span></summary>
         <p class="map-help">★ favorito · ✓ ya fuimos. Se guarda solo en este celular.</p>
         <ul class="map-list">${mapListHtml(r.place)}</ul></details>` : ''}
+        ${transitHtml(r.place)}
         ${r.nearby ? `<p class="rec-sub">Desde nuestro hotel · ${r.hotel}</p><ul class="rec-nearby">${r.nearby.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''}
         ${r.nearby2 ? `<p class="rec-sub">Desde nuestro hotel · ${r.hotel2}</p><ul class="rec-nearby">${r.nearby2.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''}
         ${r.xmas ? `<p class="rec-sub rec-sub-xmas">🎄 Villas navideñas y qué hacer en estas fechas</p><ul class="rec-xmas">${r.xmas.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''}
