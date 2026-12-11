@@ -52,7 +52,7 @@ const itinerary = [
 
 const stays = [
   { city: 'Londres · Christofer y Fabián', dates: '22 al 26 dic', nights: '4 noches', name: 'London Marriott Hotel Kensington', addr: '147c Cromwell Road, Kensington y Chelsea, Londres SW5 0TH', tel: '+44 20 7973 1000', hours: 'Entrada desde las 15:00 · salida antes de las 12:00' },
-  { city: 'Disneyland Paris', dates: '26 al 29 dic', nights: '3 noches', name: 'Les Villages Nature Paris', addr: 'Paquete hotel + entradas · 1 habitación para 6 (4 adultos y 2 niños)', hours: 'Entradas: 3 días, 2 parques (Disneyland Park y Walt Disney Studios)' },
+  { city: 'Disneyland Paris', dates: '26 al 29 dic', nights: '3 noches', name: 'Les Villages Nature Paris', addr: 'Paquete hotel + entradas · 1 habitación para 6 (4 adultos y 2 niños) · Reserva n.º 37265270', hours: 'Entradas: 3 días, 2 parques (Disneyland Park y Walt Disney Studios)' },
   { city: 'Centro de París', dates: '29 al 31 dic', nights: '2 noches', name: 'Apartments Du Louvre - Le Marais', addr: '4 Rue Etienne Marcel, 2º distrito, 75002 París', tel: '+33 1 88 40 13 85', hours: 'Entrada de 15:00 a 18:00 · salida antes de las 10:00' },
   { city: 'París · Año Nuevo', dates: '31 dic al 1 ene', nights: '1 noche', name: 'Champs Elysée Arc de Triomphe 2 Bedroom Apartment', addr: '5 Rue de Courcelles, 8º distrito, 75008 París', hours: 'Entrada de 15:00 a 22:00 · salida antes de las 11:00' },
   { city: 'Praga', dates: '31 dic al 3 ene', nights: 'llegamos el 1 ene', name: 'Mamaison Residence Downtown Prague', addr: 'Na Rybníčku 5, 120 00 Praga', tel: '+420 221 022 102', hours: 'Entrada desde las 15:00 · salida antes de las 12:00' },
