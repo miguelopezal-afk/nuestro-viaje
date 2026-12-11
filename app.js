@@ -497,12 +497,13 @@ const LN = {
   picc: ['Piccadilly', '#003688', '#fff'], dist: ['District', '#00782a', '#fff'], circ: ['Circle', '#ffd300', '#1d1642'], north: ['Northern', '#111', '#fff'], euro: ['Eurostar', '#0a1e5a', '#ffd200'], b74: ['Bus 74', '#dc241f', '#fff'], b9: ['Bus 9', '#dc241f', '#fff'],
   // París
   m1: ['M 1', '#ffcd00', '#1d1642'], m2: ['M 2', '#003ca6', '#fff'], m3: ['M 3', '#837902', '#fff'], m4: ['M 4', '#cf009e', '#fff'], m9: ['M 9', '#b6bd00', '#1d1642'],
-  rerA: ['RER A', '#e2231a', '#fff'], rerB: ['RER B', '#5291ce', '#fff'], busFr: ['Bus', '#4a4a6a', '#fff'],
+  rerA: ['RER A', '#e2231a', '#fff'], rerB: ['RER B', '#5291ce', '#fff'], busFr: ['Bus', '#4a4a6a', '#fff'], b2231: ['Bus 2231', '#1f7a6d', '#fff'], tgv: ['TGV', '#8d1b3d', '#fff'],
+  p22: ['Bus 22', '#1f7a6d', '#fff'], p29: ['Bus 29', '#1f7a6d', '#fff'], p38: ['Bus 38', '#1f7a6d', '#fff'], p52: ['Bus 52', '#1f7a6d', '#fff'], p69: ['Bus 69', '#1f7a6d', '#fff'], p72: ['Bus 72', '#1f7a6d', '#fff'],
   // Praga
-  pA: ['Metro A', '#00a562', '#fff'], pC: ['Metro C', '#cf003d', '#fff'], t22: ['Tranvía 22', '#7a1f2b', '#fff'], b112: ['Bus 112', '#00629b', '#fff'], t59: ['Trolebús 59', '#00629b', '#fff'],
+  pA: ['Metro A', '#00a562', '#fff'], pC: ['Metro C', '#cf003d', '#fff'], t22: ['Tranvía 22', '#7a1f2b', '#fff'], b112: ['Bus 112', '#00629b', '#fff'], t59: ['Trolebús 59', '#00629b', '#fff'], trenCz: ['Trenes', '#1a4d8f', '#fff'],
   // Madrid
   ml1: ['L1', '#38a3dc', '#fff'], ml2: ['L2', '#e0292f', '#fff'], ml3: ['L3', '#ffd000', '#1d1642'], ml4: ['L4', '#824100', '#fff'], ml5: ['L5', '#96bf0d', '#1d1642'],
-  ml7: ['L7', '#f96611', '#fff'], ml8: ['L8', '#f373b7', '#1d1642'], ml10: ['L10', '#005aa9', '#fff'], mlR: ['R', '#ffffff', '#1d1642'], cerc: ['Cercanías', '#e20714', '#fff'],
+  ml7: ['L7', '#f96611', '#fff'], ml8: ['L8', '#f373b7', '#1d1642'], ml10: ['L10', '#005aa9', '#fff'], mlR: ['R', '#ffffff', '#1d1642'], cerc: ['Cercanías', '#e20714', '#fff'], b203: ['Exprés Aeropuerto', '#f2b600', '#1d1642'], b001: ['Bus 001 gratis', '#0072ce', '#fff'],
   walk: ['A pie', '#e9e4fb', '#1d1642']
 };
 
@@ -556,15 +557,15 @@ const transit = {
   'Disneyland Paris': {
     intro: 'Aquí casi no se usa tren: los dos parques, Disney Village y la estación <b>Marne-la-Vallée Chessy</b> están pegados y todo se camina. El tren sirve para llegar, para ir de compras y para irse a París.',
     tickets: [
-      '<b>Bus del hotel a los parques:</b> es un bus público y se paga, unos 2 € por persona por viaje (boleto Bus-Tram, 2,05 €). No pasa muy seguido: pidan el horario y el número de línea en recepción al llegar.',
-      '<b>Ojo con el regreso:</b> revisen a qué hora sale el último bus después de los fuegos. El plan B es un taxi o Uber, unos 15 minutos; con 6 personas, pidan una van.',
+      '<b>Bus del hotel a los parques:</b> es la línea <b>2231</b>, un bus público que va de la parada Villages Nature a la estación de los parques (Chessy Sud) en unos 20 minutos. Se paga con un boleto Bus-Tram, 2,05 € por persona. En junio pasaba cada 30 minutos (cada 20 en la mañana), desde las 6:00; confirmen el horario de diciembre en recepción.',
+      '<b>Ojo con el regreso:</b> en junio los últimos buses salían de la estación (Chessy Sud, andén K) pasada la medianoche; confirmen el de diciembre antes de quedarse a los fuegos. El plan B es un taxi o Uber, unos 15 minutos; con 6 personas, pidan una van.',
       '<b>Tren RER A:</b> es el mismo boleto de París, 2,55 € por adulto y 1,30 € los niños de 4 a 9 años, sin importar la distancia.',
       '<b>Cómo se paga:</b> igual que en París, con tarjeta Navigo Easy o desde el celular. Los detalles están en la tarjeta de París.'
     ],
     groups: [{
       from: 'Desde el hotel · Les Villages Nature',
       routes: [
-        { to: 'Disneyland Park, Disney Adventure World y Disney Village', ref: 'Disneyland Park (entrada y castillo)', lines: ['busFr'], how: 'bus público del hotel hasta la estación <b>Marne-la-Vallée Chessy</b>; las entradas de los dos parques están a 3 min a pie.', time: '20 min' },
+        { to: 'Disneyland Park, Disney Adventure World y Disney Village', ref: 'Disneyland Park (entrada y castillo)', lines: ['b2231'], how: 'desde la parada Villages Nature hasta el final, <b>Chessy Sud</b>, pegado a la estación Marne-la-Vallée Chessy; las entradas de los dos parques están a 3 min a pie.', time: '20 min' },
         { to: 'Val d’Europe y outlet La Vallée Village', ref: 'Val d’Europe (centro comercial)', lines: ['rerA'], how: 'desde Marne-la-Vallée Chessy, 1 parada hasta <b>Val d’Europe</b>. El outlet queda a 10 min a pie, pasando el centro comercial.', time: '5 min' },
         { to: 'Centro de París', lines: ['rerA'], how: 'directo desde Marne-la-Vallée Chessy hasta <b>Châtelet–Les Halles</b>. Es el inicio de la línea, así que hay asiento.', time: '40 min' }
       ]
@@ -572,7 +573,7 @@ const transit = {
     trips: [
       '<b>Del aeropuerto CDG al hotel (26 dic) · taxi o van:</b> unos 45 minutos y aproximadamente 80–100 €. Con niños y maletas después de dos vuelos, es lo más cómodo.',
       '<b>CDG · tren TGV:</b> 10 minutos de la terminal 2 a Marne-la-Vallée Chessy, entre 17 y 35 € por persona. Hay pocos al día y el boleto es para una hora fija (SNCF Connect), así que es arriesgado si el vuelo se atrasa. De la estación al hotel, bus o taxi.',
-      '<b>CDG · Magical Shuttle:</b> bus directo a Disney, 24 € por adulto y 11 € por niño de 3 a 11 años, cerca de una hora. Solo con tarjeta. Revisen si deja en Villages Nature o solo en los hoteles Disney.',
+      '<b>CDG · Magical Shuttle:</b> bus directo a Disney, 24 € por adulto y 11 € por niño de 3 a 11 años, cerca de una hora. Solo con tarjeta. Según los horarios de junio, deja en la estación de Chessy y en los hoteles Disney, no en Villages Nature: de la estación al hotel, bus 2231 o taxi. El último salía del aeropuerto a las 19:45.',
       '<b>CDG · trenes RER:</b> RER B hasta Châtelet–Les Halles y ahí RER A hasta Marne-la-Vallée Chessy. Es lo más barato (boleto de aeropuerto, 14 € por adulto), pero toma 1 h 20 y es pesado con maletas.',
       '<b>Christofer y Fabián desde el Eurostar (26 dic):</b> llegan a Gare du Nord. Ahí RER B o D, 1 parada hasta Châtelet–Les Halles, y RER A (dirección Marne-la-Vallée Chessy) hasta el final. Unos 55 minutos, 2,55 € cada uno.',
       '<b>A París (29 dic):</b> RER A directo a Châtelet–Les Halles, 40 minutos, 2,55 € por adulto. La estación es enorme: sigan los letreros «Sortie» hacia Forum des Halles; de ahí el apartamento está a 7 minutos a pie. Con 6 personas y maletas, comparen con una van (unos 45–60 minutos).'
@@ -585,6 +586,7 @@ const transit = {
       '<b>Niños:</b> de 4 a 9 años pagan 1,30 €. Menores de 4 viajan gratis. Desde los 10 años pagan como adulto.',
       '<b>Cómo se paga:</b> ya no existen los boletos de cartón. Cada persona necesita su propia tarjeta Navigo Easy (cuesta 2 €, en máquinas y ventanillas) y se le cargan los boletos; o se compran en el celular con la app Île-de-France Mobilités (en iPhone, también desde Wallet). Una tarjeta no se puede compartir en el mismo viaje, y los niños con media tarifa necesitan la suya.',
       '<b>Bus y tranvía:</b> es otro boleto, de 2,05 €. El de metro no sirve en el bus ni al revés.',
+      '<b>Buses útiles:</b> el 29 pasa a la vuelta del primer apartamento y va al Marais y a la Ópera; el 72 va de Châtelet a la Torre Eiffel por la orilla del Sena; el 69 pasa por el Louvre y el Museo de Orsay hasta el Campo de Marte; el 22 va del apartamento de Año Nuevo al Arco del Triunfo y al Trocadero. Son más lentos que el metro, pero se ve la ciudad. Las paradas están marcadas con una B en el mapa.',
       '<b>Pase de un día (Navigo Jour):</b> 12,30 € con viajes sin límite, sin aeropuertos. Conviene desde 5 viajes en el día.',
       '<b>Aeropuertos:</b> boleto especial de 14 € por adulto.',
       '<b>App:</b> Bonjour RATP o Citymapper. Los precios son los de 2026 y pueden subir el 1 de enero.'
@@ -665,6 +667,7 @@ const transit = {
       '<b>10 viajes:</b> 7,30 € con el descuento vigente (el precio normal es 12,20 €; revisar en la máquina). Sirve en metro y en los buses de la ciudad. Es lo que más conviene: se carga en la tarjeta Multi y se reparte entre todos.',
       '<b>Boleto sencillo:</b> de 1,50 a 2,00 € según cuántas estaciones sean.',
       '<b>Niños:</b> los menores de 4 años no pagan.',
+      '<b>Bus gratis:</b> las líneas 001 y 002 no se pagan. La 001 va de Atocha a Moncloa por el Paseo del Prado, Cibeles, toda la Gran Vía y Plaza de España. Las paradas están marcadas con una B en el mapa.',
       '<b>Aeropuerto en metro:</b> se paga un suplemento de 3 € por persona, además del viaje.',
       '<b>Abono turístico:</b> viajes sin límite, incluido el aeropuerto: 10,30 € por 1 día, 17,50 € por 2, 23,10 € por 3, 27,80 € por 4 y 33,40 € por 5. Es personal y solo conviene si usan mucho el metro.'
     ],
@@ -726,7 +729,10 @@ const stations = {
       { name: 'High Street Kensington (bus)', lat: 51.5008, lng: -0.1921, lines: ['b9'], note: 'Frente a la estación de metro. El 9 pasa por el Royal Albert Hall, Knightsbridge, Hyde Park Corner, Green Park, Piccadilly Circus y Trafalgar Square.', kind: 'B', q: 'High Street Kensington Station bus stop, London' }
   ] },
   'Disneyland Paris': { q: ' RER, France', list: [
-      { name: 'Val d’Europe', lat: 48.85494, lng: 2.7728, lines: ['rerA'], note: 'Centro comercial Val d’Europe y outlet La Vallée Village.', kind: 'R' }
+      { name: 'Val d’Europe', lat: 48.85494, lng: 2.7728, lines: ['rerA'], note: 'Centro comercial Val d’Europe y outlet La Vallée Village.', kind: 'R' },
+      { name: 'Marne-la-Vallée Chessy', lat: 48.86918, lng: 2.78291, lines: ['rerA', 'tgv'], note: 'La estación de los parques. RER A a París y TGV al aeropuerto.', kind: 'R', q: 'Gare de Marne-la-Vallée Chessy' },
+      { name: 'Chessy Sud · andén K', lat: 48.86561, lng: 2.78288, lines: ['b2231'], note: 'De aquí sale el bus 2231 al hotel, unos 20 min. Está junto a la estación de tren.', kind: 'B', q: '48.86561,2.78288' },
+      { name: 'Villages Nature (bus)', lat: 48.83131, lng: 2.80566, lines: ['b2231'], note: 'Parada del hotel. El bus 2231 va a la estación de los parques. Pregunten en recepción cuál parada queda más cerca de su casita.', kind: 'B', q: '48.83131,2.80566' }
   ] },
   'París': { q: ' métro, Paris', list: [
       { name: 'Étienne Marcel', lat: 48.86369, lng: 2.3493, lines: ['m4'], note: 'La del apartamento del Louvre, a 2 min.' },
@@ -749,7 +755,14 @@ const stations = {
       { name: 'Odéon', lat: 48.85208, lng: 2.33999, lines: ['m4'], note: 'Jardín de Luxemburgo, a 6 min a pie.' },
       { name: 'Tuileries', lat: 48.86458, lng: 2.32966, lines: ['m1'], note: 'Mercado de Navidad de las Tullerías y Angelina.' },
       { name: 'Palais Royal–Musée du Louvre', lat: 48.86258, lng: 2.33647, lines: ['m1'], note: 'Museo del Louvre.' },
-      { name: 'Gare du Nord', lat: 48.88075, lng: 2.35719, lines: ['rerB', 'm4'], note: 'Llegada del Eurostar. RER B al aeropuerto.', kind: 'R' }
+      { name: 'Gare du Nord', lat: 48.88075, lng: 2.35719, lines: ['rerB', 'm4'], note: 'Llegada del Eurostar. RER B al aeropuerto.', kind: 'R' },
+      { name: 'Sébastopol–Étienne Marcel (bus)', lat: 48.86356, lng: 2.35061, lines: ['p29'], note: 'A la vuelta del apartamento del Louvre. El 29 va al Centro Pompidou, el Marais, la Plaza de los Vosges y Bastille; en sentido contrario, a la Ópera y las Galerías Lafayette (parada Havre–Haussmann).', kind: 'B', q: '48.86356,2.35061' },
+      { name: 'Grenier Saint-Lazare (bus)', lat: 48.86287, lng: 2.35421, lines: ['p38'], note: 'A 4 min del apartamento. El 38 (dirección Porte d’Orléans) va a Châtelet, la Isla de la Cité (Notre-Dame y Sainte-Chapelle) y el Jardín de Luxemburgo.', kind: 'B', q: '48.86287,2.35421' },
+      { name: 'Châtelet (bus)', lat: 48.85841, lng: 2.34884, lines: ['p72', 'p69'], note: 'El 72 va por la orilla del Sena: Louvre, Concorde, Grand Palais y Pont d’Iéna, al pie de la Torre Eiffel. El 69 pasa por el Louvre y el Museo de Orsay y termina en el Campo de Marte, detrás de la torre.', kind: 'B', q: '48.85841,2.34884' },
+      { name: 'Pont d’Iéna (bus)', lat: 48.86093, lng: 2.29196, lines: ['p72'], note: 'Entre la Torre Eiffel y el Trocadero. El 72 regresa a Châtelet por la orilla del Sena.', kind: 'B', q: '48.86093,2.29196' },
+      { name: 'Champ de Mars (bus)', lat: 48.85506, lng: 2.2968, lines: ['p69'], note: 'Detrás de la Torre Eiffel. El 69 regresa al Louvre, Châtelet y el Marais.', kind: 'B', q: '48.85506,2.2968' },
+      { name: 'Saint-Philippe-du-Roule (bus)', lat: 48.87341, lng: 2.31015, lines: ['p52'], note: 'Junto al apartamento de Año Nuevo. El 52 va al Arco del Triunfo; en sentido contrario, a la Madeleine y la Ópera.', kind: 'B', q: '48.87341,2.31015' },
+      { name: 'Haussmann–Courcelles (bus)', lat: 48.87509, lng: 2.30796, lines: ['p22', 'p52'], note: 'A 2 min del apartamento de Año Nuevo. El 22 va directo al Arco del Triunfo y al Trocadero, con la mejor vista de la Torre Eiffel.', kind: 'B', q: '48.87509,2.30796' }
   ] },
   'Praga': { q: ', Praha', list: [
       { name: 'I. P. Pavlova', lat: 50.07488, lng: 14.43064, lines: ['pC', 't22'], note: 'El metro del hotel, a 5 min. También para el tranvía 22.' },
@@ -762,7 +775,9 @@ const stations = {
       { name: 'Nádraží Holešovice', lat: 50.10905, lng: 14.43939, lines: ['pC', 'b112'], note: 'Aquí se cambia al bus 112 para el zoológico.' },
       { name: 'Pražský hrad', lat: 50.0934, lng: 14.3988, lines: ['t22'], note: 'Castillo de Praga, a 5 min a pie. Se llega por arriba, sin cuesta.', kind: 'T' },
       { name: 'Tyršův dům', lat: 50.08419, lng: 14.40447, lines: ['t22'], note: 'Muro de John Lennon, a 5 min a pie. Antes se llamaba Hellichova; de regreso la parada se llama Pražské Jezulátko.', kind: 'T' },
-      { name: 'Zoo Praha-Troja', lat: 50.11675, lng: 14.41174, lines: ['b112'], note: 'Zoológico de Praga. Final del bus 112.', kind: 'B' }
+      { name: 'Zoo Praha-Troja', lat: 50.11675, lng: 14.41174, lines: ['b112'], note: 'Zoológico de Praga. Final del bus 112.', kind: 'B' },
+      { name: 'Hlavní nádraží', lat: 50.08387, lng: 14.43466, lines: ['pC', 'trenCz'], note: 'Estación central de trenes, a una parada de Muzeum. Solo hace falta para una excursión fuera de Praga.', kind: 'R' },
+      { name: 'Nádraží Veleslavín', lat: 50.09573, lng: 14.34691, lines: ['pA', 't59'], note: 'Aquí se cambia del metro A al trolebús 59 que va al aeropuerto. Queda al oeste, fuera de la vista inicial del mapa.', kind: 'B' }
   ] },
   'Madrid': { q: ' Metro, Madrid', list: [
       { name: 'Sol', lat: 40.41685, lng: -3.70326, lines: ['ml1', 'ml2', 'ml3'], note: 'Puerta del Sol, Cortylandia, San Ginés, Plaza Mayor y Mercado de San Miguel.' },
@@ -779,7 +794,11 @@ const stations = {
       { name: 'Santiago Bernabéu', lat: 40.45159, lng: -3.69038, lines: ['ml10'], note: 'Estadio Santiago Bernabéu.' },
       { name: 'Nuevos Ministerios', lat: 40.4466, lng: -3.69242, lines: ['ml8', 'ml10', 'cerc'], note: 'Línea 8 y Cercanías al aeropuerto.' },
       { name: 'Recoletos', lat: 40.42341, lng: -3.69086, lines: ['cerc'], note: 'Tren Cercanías directo a la T4 del aeropuerto.', kind: 'R' },
-      { name: 'Atocha', lat: 40.40659, lng: -3.6893, lines: ['cerc', 'ml1'], note: 'Tren Cercanías y bus Exprés al aeropuerto.', kind: 'R' }
+      { name: 'Atocha', lat: 40.40659, lng: -3.6893, lines: ['cerc', 'ml1'], note: 'Tren Cercanías y bus Exprés al aeropuerto.', kind: 'R' },
+      { name: 'Atocha · Exprés Aeropuerto', lat: 40.40675, lng: -3.68984, lines: ['b203', 'b001'], note: 'Bus directo al aeropuerto las 24 horas, 5 €. De aquí sale también el bus 001, gratis, hacia el Prado y la Gran Vía.', kind: 'B', q: '40.40675,-3.68984' },
+      { name: 'Cibeles · Exprés Aeropuerto', lat: 40.41876, lng: -3.69263, lines: ['b203'], note: 'Parada hacia el aeropuerto. Viniendo del aeropuerto, el bus deja en Banco de España, a una cuadra.', kind: 'B', q: '40.41876,-3.69263' },
+      { name: 'Museo del Prado (bus)', lat: 40.41304, lng: -3.69283, lines: ['b001'], note: 'El bus 001 es gratis: sube por el Paseo del Prado y recorre toda la Gran Vía hasta Plaza de España y Moncloa.', kind: 'B', q: '40.41304,-3.69283' },
+      { name: 'Gran Vía–Callao (bus)', lat: 40.4204, lng: -3.7044, lines: ['b001'], note: 'El bus 001 es gratis: hacia un lado va a Plaza de España; hacia el otro, a Cibeles, el Museo del Prado y Atocha.', kind: 'B', q: '40.4204,-3.7044' }
   ] }
 };
 const stationKinds = { M: 'Metro', T: 'Tranvía', R: 'Tren', B: 'Bus' };
