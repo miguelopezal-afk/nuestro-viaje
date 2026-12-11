@@ -409,7 +409,11 @@ const maps = {
       { name: 'Bread Ahead (donas rellenas)', food: 'd', cost: 'unas £5 cada una', eat: 'Las donas rellenas más famosas de Londres, dentro de Borough Market. La clásica es la de crema de vainilla.', lat: 51.50578, lng: -0.09043, q: 'Bread Ahead Bakery, Borough Market, London' },
       { name: 'Humble Crumble (Covent Garden)', food: 'd', cost: 'unas £7–10', eat: 'Crumble de manzana caliente con natilla y merengue tostado encima; se hizo famoso en redes. También hay puesto en Borough Market.', lat: 51.51382, lng: -0.12561, q: 'Humble Crumble, 50A Earlham St, London' },
       { name: 'Ben’s Cookies (Covent Garden)', food: 'd', cost: 'unas £3 cada una', eat: 'Galletas grandes recién horneadas, tibias y con trozos de chocolate. Hay otra tienda a 10 min del hotel, junto al metro South Kensington.', lat: 51.51225, lng: -0.12221, q: 'Bens Cookies, 13A The Piazza, Covent Garden, London' },
-      { name: 'Peggy Porschen (Belgravia)', food: 'd', cost: 'unas £6–9 por pastel', eat: 'La pastelería rosada más fotografiada de Londres, decorada de Navidad. Cupcakes y pasteles por porción.', lat: 51.49326, lng: -0.15045, q: 'Peggy Porschen, 116 Ebury St, London' }
+      { name: 'Peggy Porschen (Belgravia)', food: 'd', cost: 'unas £6–9 por pastel', eat: 'La pastelería rosada más fotografiada de Londres, decorada de Navidad. Cupcakes y pasteles por porción.', lat: 51.49326, lng: -0.15045, q: 'Peggy Porschen, 116 Ebury St, London' },
+      { name: 'Primark (Oxford Street)', shop: true, tag: 'muy barato', buy: 'La tienda más grande de Primark en Londres, junto al metro Marble Arch: ropa, pijamas y abrigos baratísimos. Hay otra junto al metro Tottenham Court Road.', lat: 51.51352, lng: -0.15598, q: 'Primark, 499 Oxford St, London' },
+      { name: 'Uniqlo (Oxford Street)', shop: true, tag: 'buen precio', buy: 'Ropa básica, térmica (Heattech) y chaquetas livianas de pluma: lo mejor para el frío del viaje. Hay otra en Kensington High Street, a 15 min a pie del hotel.', lat: 51.51466, lng: -0.14543, q: 'Uniqlo, 311 Oxford St, London' },
+      { name: 'TK Maxx (Kensington High Street)', shop: true, tag: 'marcas con descuento', buy: 'Ropa y zapatos de marcas conocidas con descuentos de hasta 60 %, tipo outlet: hay que buscar entre los percheros. A 15 min a pie del hotel.', lat: 51.50243, lng: -0.18925, q: 'TK Maxx, 26-40 Kensington High Street, London' },
+      { name: 'Lillywhites (Piccadilly Circus)', shop: true, tag: 'deportes con descuento', buy: 'Seis pisos de ropa y zapatos deportivos (Nike, Adidas, Puma) y camisolas de fútbol rebajadas, en plena Piccadilly Circus.', lat: 51.50954, lng: -0.13423, q: 'Lillywhites, 24-36 Regent Street, London' }
     ]
   },
   'Disneyland Paris': {
@@ -423,8 +427,8 @@ const maps = {
       { name: 'Disney Adventure World (antes Walt Disney Studios)', xmas: 'World of Frozen celebra su primera Navidad, con decoración y fiesta propia.', lat: 48.8682, lng: 2.7805, q: 'Disney Adventure World, Chessy' },
       { name: 'Disney Village', xmas: 'Luces, música y tiendas navideñas junto al lago; entrada libre.', lat: 48.8696, lng: 2.7845, q: 'Disney Village, Chessy' },
       { name: 'Estación Marne-la-Vallée Chessy (TGV y RER A)', lat: 48.8698, lng: 2.7826, q: 'Gare de Marne-la-Vallée Chessy' },
-      { name: 'Val d’Europe (centro comercial)', lat: 48.8540, lng: 2.7760, q: 'Val d\'Europe, Serris' },
-      { name: 'La Vallée Village (outlet)', lat: 48.8542, lng: 2.7830, q: 'La Vallée Village, Serris' },
+      { name: 'Val d’Europe (centro comercial)', shop: true, tag: 'centro comercial', buy: 'Centro comercial pegado al outlet, con Primark, Uniqlo, Zara y H&M. Buen lugar para comprar abrigos, guantes y gorros baratos al llegar.', lat: 48.8540, lng: 2.7760, q: 'Val d\'Europe, Serris' },
+      { name: 'La Vallée Village (outlet)', shop: true, tag: 'outlet de marcas', buy: 'Más de 100 tiendas de marca con descuentos todo el año: Polo Ralph Lauren, Tommy Hilfiger, Calvin Klein, Lacoste y más. Está a una parada de RER de Disney (estación Val d’Europe). Revisar el horario: suele cerrar el 25 de diciembre y el 1 de enero.', lat: 48.8542, lng: 2.7830, q: 'La Vallée Village, Serris' },
       { name: 'Earl of Sandwich', food: 'r', cost: 'unos 8–15 € por persona', eat: 'Sándwiches calientes recién hechos: lo más barato y rápido de Disney Village. Ideal para cenar al salir del parque.', lat: 48.86892, lng: 2.78617, q: 'Earl of Sandwich, Disney Village, Chessy' },
       { name: 'Annette’s Diner', food: 'r', cost: 'unos 25–40 € por adulto', eat: 'Restaurante estilo años 50 con rocola, hamburguesas y malteadas; a veces los meseros andan en patines. A los niños les encanta. Reserven en la app de Disney.', lat: 48.86969, lng: 2.78365, q: 'Annettes Diner, Disney Village, Chessy' },
       { name: 'Rainforest Cafe', food: 'r', cost: 'unos 25–40 € por adulto', eat: 'Se come dentro de una selva con animales que se mueven y tormentas cada rato. Vale más por la experiencia que por la comida.', lat: 48.86893, lng: 2.78563, q: 'Rainforest Cafe, Disney Village, Chessy' },
@@ -465,7 +469,11 @@ const maps = {
       { name: 'Stohrer (pastelería de 1730)', food: 'd', cost: 'unos 5–8 € por pastel', eat: 'La pastelería más antigua de París, a 3 min a pie del H1. Aquí se inventó el baba al ron; prueben también el éclair de chocolate.', lat: 48.86491, lng: 2.34676, q: 'Stohrer, 51 Rue Montorgueil, Paris' },
       { name: 'Ladurée (Campos Elíseos)', food: 'd', cost: 'unos 3 € cada macaron', eat: 'Los macarons más famosos de París, en su salón de los Campos Elíseos, a 10 min a pie del H2. Una cajita de 6 es buen recuerdo.', lat: 48.87087, lng: 2.30319, q: 'Ladurée, 75 Avenue des Champs-Élysées, Paris' },
       { name: 'Berthillon (helados)', food: 'd', cost: 'unos 4–7 €', eat: 'Los helados más famosos de París, en la Isla de San Luis, detrás de Notre-Dame. Cierra lunes y martes; revisar el horario de fin de año.', lat: 48.85171, lng: 2.35673, q: 'Berthillon, 31 Rue Saint-Louis en l Île, Paris' },
-      { name: 'Carette (Trocadero)', food: 'd', cost: 'unos 9–12 €', eat: 'Chocolate caliente espeso con crema batida, frente a la vista de la Torre Eiffel. Perfecto la noche del 29. Para llevar sale más barato que sentados.', lat: 48.86369, lng: 2.28730, q: 'Carette, 4 Place du Trocadéro, Paris' }
+      { name: 'Carette (Trocadero)', food: 'd', cost: 'unos 9–12 €', eat: 'Chocolate caliente espeso con crema batida, frente a la vista de la Torre Eiffel. Perfecto la noche del 29. Para llevar sale más barato que sentados.', lat: 48.86369, lng: 2.28730, q: 'Carette, 4 Place du Trocadéro, Paris' },
+      { name: 'Westfield Forum des Halles', shop: true, tag: 'centro comercial', buy: 'Centro comercial bajo tierra con H&M, Zara, Bershka, Pull&Bear, Nike y Lego, a 5 min a pie del H1. Abre también los domingos.', lat: 48.86196, lng: 2.34726, q: 'Westfield Forum des Halles, Paris' },
+      { name: 'Uniqlo (Rue de Rivoli)', shop: true, tag: 'buen precio', buy: 'Ropa térmica y chaquetas de pluma, a 8 min a pie del H1. La tienda grande de París está en Ópera (17 Rue Scribe).', lat: 48.85969, lng: 2.34424, q: 'Uniqlo, 67 Rue de Rivoli, Paris' },
+      { name: 'Decathlon (La Madeleine)', shop: true, tag: 'deportes, muy barato', buy: 'Marca francesa de ropa deportiva y de frío muy barata: guantes, gorros, térmicas y chaquetas impermeables.', lat: 48.86930, lng: 2.32552, q: 'Decathlon Paris La Madeleine, 23 Boulevard de la Madeleine, Paris' },
+      { name: 'Monoprix (Campos Elíseos)', shop: true, tag: 'buen precio', buy: 'Supermercado francés con ropa de marca propia, de buena calidad y precio, sobre todo para niños. A 8 min a pie del H2 y abre hasta tarde.', lat: 48.87054, lng: 2.30639, q: 'Monoprix, 52 Avenue des Champs-Élysées, Paris' }
     ]
   },
   'Praga': {
@@ -494,7 +502,11 @@ const maps = {
       { name: 'Café Louvre', food: 'r', cost: 'unas 250–400 Kč por plato (10–16 €)', eat: 'Café histórico de 1902 adonde iban Kafka y Einstein. Desayunos, comida checa y un chocolate caliente espeso. A 12 min a pie del hotel.', lat: 50.08210, lng: 14.41855, q: 'Café Louvre, Národní 22, Praha' },
       { name: 'Cukrárna Myšák (pastelería)', food: 'd', cost: 'unas 100–170 Kč (4–7 €)', eat: 'Pastelería histórica de 1911, a 8 min a pie del hotel. Prueben el větrník (profiterol de caramelo) y la copa de helado Myšák.', lat: 50.08123, lng: 14.42474, q: 'Cukrárna Myšák, Vodičkova 31, Praha' },
       { name: 'Ovocný Světozor (helados y pasteles)', food: 'd', cost: 'desde 45 Kč (2 €)', eat: 'La heladería y pastelería popular de los praguenses, en el pasaje Světozor, junto a la Plaza de Wenceslao. Helado, pasteles y pancitos checos (chlebíčky) baratos.', lat: 50.08175, lng: 14.42513, q: 'Ovocný Světozor, Vodičkova 39, Praha' },
-      { name: 'Good Food (trdelník)', food: 'd', cost: 'unas 120–200 Kč (5–8 €)', eat: 'El trdelník (rollo de canela a la brasa) relleno de helado o chocolate, camino al Puente de Carlos. En los mercados de Navidad sale más barato.', lat: 50.08614, lng: 14.41804, q: 'Good Food Coffee and Bakery, Karlova, Praha' }
+      { name: 'Good Food (trdelník)', food: 'd', cost: 'unas 120–200 Kč (5–8 €)', eat: 'El trdelník (rollo de canela a la brasa) relleno de helado o chocolate, camino al Puente de Carlos. En los mercados de Navidad sale más barato.', lat: 50.08614, lng: 14.41804, q: 'Good Food Coffee and Bakery, Karlova, Praha' },
+      { name: 'Primark (Plaza de Wenceslao)', shop: true, tag: 'muy barato', buy: 'Primark de varios pisos en la parte alta de la Plaza de Wenceslao, a 8 min a pie del hotel.', lat: 50.08091, lng: 14.42875, q: 'Primark, Václavské náměstí 47, Praha' },
+      { name: 'Calle Na Příkopě (Zara, H&M, New Yorker)', shop: true, tag: 'marcas conocidas', buy: 'La calle de tiendas entre la Plaza de Wenceslao y Náměstí Republiky: Zara, H&M, New Yorker y Reserved, una junto a la otra.', lat: 50.08528, lng: 14.42480, q: 'Na Příkopě 15, Praha' },
+      { name: 'Palladium', shop: true, tag: 'centro comercial', buy: 'El centro comercial del centro, con unas 170 tiendas: H&M, Reserved, Marks & Spencer y más. Junto al metro Náměstí Republiky.', lat: 50.08924, lng: 14.42904, q: 'Palladium, Náměstí Republiky 1, Praha' },
+      { name: 'Fashion Arena Prague Outlet', shop: true, tag: 'outlet', buy: 'El outlet más grande del país: Nike, Adidas, Puma, Levi’s y más de 100 marcas con descuento. Metro A hasta Depo Hostivař y de ahí el bus gratis del outlet (unos 35 min en total). Queda lejos del centro: solo si les sobra medio día.', lat: 50.07495, lng: 14.53901, q: 'Fashion Arena Prague Outlet, Zamenhofova 440, Praha', far: true }
     ]
   },
   'Madrid': {
@@ -523,7 +535,12 @@ const maps = {
       { name: 'La Campana (bocadillo de calamares)', food: 'r', cost: 'unos 4–5 € el bocadillo', eat: 'El bocadillo de calamares, lo más típico de Madrid, a la par de la Plaza Mayor. Se come de pie o caminando.', lat: 40.41492, lng: -3.70679, q: 'La Campana, Calle de las Botoneras 6, Madrid' },
       { name: 'Museo del Jamón (Calle Mayor)', food: 'r', cost: 'desde 2–4 € el bocadillo', eat: 'Bar lleno de jamones colgados. Bocadillos y raciones de jamón muy baratos, para comer en la barra.', lat: 40.41634, lng: -3.70540, q: 'Museo del Jamón, Calle Mayor 7, Madrid' },
       { name: 'La Mallorquina', food: 'd', cost: 'unos 2 € cada una', eat: 'Pastelería de 1894 en plena Puerta del Sol. La napolitana de crema recién hecha es un clásico; para Reyes venden roscón.', lat: 40.41660, lng: -3.70490, q: 'La Mallorquina, Puerta del Sol 8, Madrid' },
-      { name: 'Casa Mira (turrón)', food: 'd', cost: 'unos 10–15 € un trozo (al peso)', eat: 'Turrón artesanal desde 1842, el dulce típico de la Navidad española. Buen recuerdo para llevar a casa.', lat: 40.41646, lng: -3.69927, q: 'Casa Mira, Carrera de San Jerónimo 30, Madrid' }
+      { name: 'Casa Mira (turrón)', food: 'd', cost: 'unos 10–15 € un trozo (al peso)', eat: 'Turrón artesanal desde 1842, el dulce típico de la Navidad española. Buen recuerdo para llevar a casa.', lat: 40.41646, lng: -3.69927, q: 'Casa Mira, Carrera de San Jerónimo 30, Madrid' },
+      { name: 'Primark (Gran Vía)', shop: true, tag: 'muy barato', buy: 'El Primark más famoso de España: cinco pisos en un edificio histórico de la Gran Vía. Vayan temprano; en la tarde se llena.', lat: 40.42031, lng: -3.70315, q: 'Primark, Gran Vía 32, Madrid' },
+      { name: 'Zara (Plaza de España)', shop: true, tag: 'marca española', buy: 'Una de las tiendas Zara más grandes del mundo, junto a La Navideña. Zara es española y aquí suele costar menos que en América. En la Gran Vía 32–34 hay otro Zara, Mango y Pull&Bear juntos.', lat: 40.42367, lng: -3.71079, q: 'Zara, Plaza de España 19, Madrid' },
+      { name: 'Lefties (Calle de la Montera)', shop: true, tag: 'muy barato', buy: 'La marca económica de los dueños de Zara: mismo estilo, a precios tipo Primark. Entre Sol y la Gran Vía.', lat: 40.41858, lng: -3.70244, q: 'Lefties, Calle de la Montera 25, Madrid' },
+      { name: 'Las Rozas Village (outlet)', shop: true, tag: 'outlet de marcas', buy: 'Outlet al aire libre con más de 100 marcas (Polo Ralph Lauren, Tommy Hilfiger, The North Face, Armani) con descuentos de hasta 60 %. Queda a 30–40 min de Madrid: hay un bus del outlet (Shopping Express; costaba 16 € ida y vuelta por adulto, confirmar) y buses desde el intercambiador de Moncloa.', lat: 40.51850, lng: -3.90100, q: 'Las Rozas Village, Calle Juan Ramón Jiménez 3, Las Rozas', far: true },
+      { name: 'Las Rozas The Style Outlets', shop: true, tag: 'outlet', buy: 'Otro outlet a 1 km de Las Rozas Village, más económico: Adidas y otras marcas deportivas y de moda. Se pueden visitar los dos en la misma salida.', lat: 40.51780, lng: -3.88850, q: 'Las Rozas The Style Outlets, Las Rozas de Madrid', far: true }
     ]
   }
 };
@@ -893,7 +910,7 @@ function mapListHtml(place) {
     ...m.places.map((p, i) => {
       const k = markKey(place, p);
       const st = marks[k] || {};
-      return `<li data-key="${k}" data-place="${place}" data-index="${i}" class="${st.v ? 'visited' : ''}"><span class="map-num${tourOfPlace(place, p) ? ' tour' : ''}">${i + 1}</span><span class="map-name">${p.xmas ? '🎄 ' : ''}${p.food ? `${foodIcon(p)} ` : ''}${p.name}${tourOfPlace(place, p) ? ` ${tourTag(tourOfPlace(place, p))}` : ''}</span><span class="map-actions">
+      return `<li data-key="${k}" data-place="${place}" data-index="${i}" class="${st.v ? 'visited' : ''}"><span class="map-num${tourOfPlace(place, p) ? ' tour' : ''}">${i + 1}</span><span class="map-name">${p.xmas ? '🎄 ' : ''}${p.food ? `${foodIcon(p)} ` : ''}${p.shop ? '🛍️ ' : ''}${p.name}${tourOfPlace(place, p) ? ` ${tourTag(tourOfPlace(place, p))}` : ''}</span><span class="map-actions">
         <button type="button" class="mark-btn fav${st.f ? ' on' : ''}" data-mark="f" aria-pressed="${!!st.f}" aria-label="Favorito: ${p.name}">★</button>
         <button type="button" class="mark-btn${st.v ? ' on' : ''}" data-mark="v" aria-pressed="${!!st.v}" aria-label="Ya fuimos: ${p.name}">✓</button>
         ${go(p)}</span></li>`;
@@ -905,9 +922,9 @@ function mapListHtml(place) {
 function placeIcon(place, i) {
   const p = maps[place].places[i];
   const st = marks[markKey(place, p)] || {};
-  const size = p.xmas ? 32 : (p.food ? 30 : 26);
-  const sign = p.xmas ? '🎄' : (p.food ? foodIcon(p) : `${i + 1}`);
-  return L.divIcon({ className: `map-pin${p.xmas ? ' xmas' : ''}${p.food ? ` food food-${p.food}` : ''}${tourOfPlace(place, p) ? ' tour' : ''}${st.v ? ' visited' : ''}${st.f ? ' fav' : ''}`, html: st.v ? '✓' : sign, iconSize: [size, size], iconAnchor: [size / 2, size / 2] });
+  const size = p.xmas ? 32 : (p.food || p.shop ? 30 : 26);
+  const sign = p.xmas ? '🎄' : (p.food ? foodIcon(p) : (p.shop ? '🛍️' : `${i + 1}`));
+  return L.divIcon({ className: `map-pin${p.xmas ? ' xmas' : ''}${p.food ? ` food food-${p.food}` : ''}${p.shop ? ' food shop' : ''}${tourOfPlace(place, p) ? ' tour' : ''}${st.v ? ' visited' : ''}${st.f ? ' fav' : ''}`, html: st.v ? '✓' : sign, iconSize: [size, size], iconAnchor: [size / 2, size / 2] });
 }
 
 // Restaurantes (tenedor) y postres (pastel) recomendados: buena experiencia sin gastar mucho.
@@ -983,7 +1000,7 @@ function initMap(el) {
     const t = tourOfPlace(place, p);
     const links = `<a href="${directionsUrl(p, m.city)}" target="_blank" rel="noopener">Cómo llegar ↗</a>${t && t.href ? ` · <a class="tour-buy" href="${t.href}" target="_blank" rel="noopener">${t.link} ↗</a>` : ''}`;
     // Los enlaces van arriba: si el globo es largo y hay que deslizar, "Cómo llegar" siempre queda a la vista.
-    return `<b>${p.xmas ? '🎄 ' : ''}${p.food ? `${foodIcon(p)} ` : ''}${label}. ${p.name}</b><br />${links}${p.food ? `<span class="food-pop"><b>${p.cost}</b><br />${p.eat}</span>` : ''}${p.xmas ? `<span class="xmas-pop">${p.xmas}</span>` : ''}${t ? `<span class="tour-pop"><b>🎟 ${t.name}: ${t.short}</b>${t.sum && t.sum !== t.short ? `<br /><b>Total: ${t.sum}</b>` : ''}<br />${t.where}</span>` : ''}`;
+    return `<b>${p.xmas ? '🎄 ' : ''}${p.food ? `${foodIcon(p)} ` : ''}${p.shop ? '🛍️ ' : ''}${label}. ${p.name}</b><br />${links}${p.food ? `<span class="food-pop"><b>${p.cost}</b><br />${p.eat}</span>` : ''}${p.shop ? `<span class="food-pop shop-pop"><b>${p.tag}</b><br />${p.buy}</span>` : ''}${p.xmas ? `<span class="xmas-pop">${p.xmas}</span>` : ''}${t ? `<span class="tour-pop"><b>🎟 ${t.name}: ${t.short}</b>${t.sum && t.sum !== t.short ? `<br /><b>Total: ${t.sum}</b>` : ''}<br />${t.where}</span>` : ''}`;
   };
   const points = [];
   m.hotels.forEach((h, i) => {
@@ -993,8 +1010,8 @@ function initMap(el) {
     points.push([h.lat, h.lng]);
   });
   const markers = m.places.map((p, i) => {
-    points.push([p.lat, p.lng]);
-    return L.marker([p.lat, p.lng], { icon: placeIcon(place, i), zIndexOffset: p.xmas ? 500 : (p.food ? 250 : 0) }).bindPopup(popup(p, i + 1), popupOpts).addTo(map);
+    if (!p.far) points.push([p.lat, p.lng]); // los outlets lejanos no alejan el encuadre inicial
+    return L.marker([p.lat, p.lng], { icon: placeIcon(place, i), zIndexOffset: p.xmas ? 500 : (p.food || p.shop ? 250 : 0) }).bindPopup(popup(p, i + 1), popupOpts).addTo(map);
   });
   map.fitBounds(points, { padding: [18, 18] });
   mapEntries[place] = { map, markers };
@@ -1221,6 +1238,31 @@ function toursHtml(place) {
   return `<p class="rec-sub rec-sub-tour">🎟 Tours y entradas · dónde se toman y cuánto cuestan</p>
     <p class="map-help">${tourGroup[place] || ''} Precios de 2026, revisados en diciembre. Pueden cambiar: confirmar al comprar.</p>
     <ul class="tour-list">${list.map((t, i) => tourItemHtml({ ...t, place, i })).join('')}</ul>`;
+}
+
+// Tiendas de ropa: marcas conocidas a buen precio y outlets (bolsa de compras en el mapa).
+const shopNotes = {
+  'Londres': 'El 25 todo cierra. Las grandes rebajas empiezan el 26 (Boxing Day), el día que viajan a París.',
+  'Disneyland Paris': 'Las dos quedan juntas, a una parada de tren de Disney: se pueden ver en la misma salida.',
+  'París': 'Las rebajas de invierno en Francia empiezan el 6 de enero, cuando ya no estaremos: en París no esperen grandes descuentos. El 1 de enero casi todo cierra.',
+  'Praga': 'El 1 de enero las tiendas grandes cierran por ley; el 2 abren normal.',
+  'Madrid': 'Las rebajas de invierno suelen empezar el 7 de enero en las tiendas y el 6 en la noche por internet, justo al final del viaje (fechas por confirmar). El 6 es feriado y muchas tiendas cierran: compren el 4 o el 5.'
+};
+
+function shopHtml(place) {
+  const m = maps[place];
+  const all = m ? m.places.map((p, i) => ({ p, i })).filter((x) => x.p.shop) : [];
+  if (!all.length) return '';
+  return `<p class="rec-sub rec-sub-shop">🛍️ Ropa de marcas conocidas a buen precio y outlets</p>
+    <p class="map-help">${shopNotes[place] || ''}</p>
+    <ul class="food-list">${all.map(({ p, i }) => `<li class="food-item shop-item">
+    <div class="tour-top"><span class="tour-name">🛍️ ${p.name}</span><span class="food-price">${p.tag}</span></div>
+    <p>${p.buy}</p>
+    <div class="tour-actions">
+      <button type="button" class="food-map-btn" data-tour-map="${place}" data-i="${i}">Ver en el mapa</button>
+      <a href="${directionsUrl(p, m.city)}" target="_blank" rel="noopener">Cómo llegar ↗</a>
+    </div>
+  </li>`).join('')}</ul>`;
 }
 
 // Desde la lista de tours: acerca el mapa al lugar y abre su globo.
@@ -1711,6 +1753,7 @@ function renderTrip() {
         ${(tours[r.place] || []).some((t) => t.ref) ? `<p class="map-legend"><span class="map-pin tour">🎟</span> Los números naranja son lugares con tour o entrada: toca uno para ver el precio y dónde se toma.</p>` : ''}
         ${maps[r.place].hotels.length > 1 ? `<p class="map-legend map-legend-hotels">${maps[r.place].hotels.map((h, i) => `<span><span class="map-pin hotel">H${i + 1}</span> ${h.name}</span>`).join('')}</p>` : ''}
         ${maps[r.place].places.some((p) => p.food) ? `<p class="map-legend"><span class="map-pin food">🍴</span> restaurantes y <span class="map-pin food">🍰</span> postres recomendados: toca uno para ver qué pedir y cuánto cuesta.</p>` : ''}
+        ${maps[r.place].places.some((p) => p.shop) ? `<p class="map-legend"><span class="map-pin food shop">🛍️</span> tiendas de ropa a buen precio y outlets.${maps[r.place].places.some((p) => p.far) ? ' Los outlets quedan fuera del centro: aparecen al alejar el mapa o con «Ver en el mapa».' : ''}</p>` : ''}
         ${maps[r.place].places.some((p) => p.xmas) ? `<p class="map-legend"><span class="map-pin xmas">🎄</span> Los arbolitos son villas y lugares navideños: toca uno para ver hasta cuándo abre y cómo llegar.</p>` : ''}
         <div class="rec-map" data-place="${r.place}"></div>
         <p class="map-gps-note" data-place="${r.place}" hidden></p>
@@ -1726,6 +1769,7 @@ function renderTrip() {
         <ul class="st-list">${stationListHtml(r.place)}</ul></details>` : ''}` : ''}
         ${toursHtml(r.place)}
         ${foodHtml(r.place)}
+        ${shopHtml(r.place)}
         ${transitHtml(r.place)}
         ${r.nearby ? `<p class="rec-sub">Desde nuestro hotel · ${r.hotel}</p><ul class="rec-nearby">${r.nearby.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''}
         ${r.nearby2 ? `<p class="rec-sub">Desde nuestro hotel · ${r.hotel2}</p><ul class="rec-nearby">${r.nearby2.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''}

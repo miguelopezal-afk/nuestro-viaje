@@ -207,6 +207,7 @@ section[id], .rec-card { scroll-margin-top: calc(58px + env(safe-area-inset-top)
 .map-pin.xmas.tour { background: #fff; border-color: var(--tour); border-width: 3px; }
 .map-pin.food { background: #fff; border-color: var(--food); font-size: 0.92rem; line-height: 1; }
 .map-pin.food-d { border-color: var(--sweet); }
+.map-pin.shop { border-color: var(--shop); }
 .map-pin.visited { background: var(--green); }
 .map-pin.food.visited, .map-pin.xmas.visited, .map-pin.xmas.tour.visited { background: var(--green); border-color: #fff; border-width: 2px; font-size: 0.8rem; }
 .map-pin.fav { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold), 0 2px 6px rgba(0, 0, 0, 0.35); }
@@ -388,3 +389,13 @@ section[id], .rec-card { scroll-margin-top: calc(58px + env(safe-area-inset-top)
 .food-d .food-map-btn { border-color: var(--sweet); color: var(--sweet); }
 .food-pop { display: block; margin: 6px 0 0; padding: 6px 8px; border-radius: 8px; background: var(--food-soft); color: var(--ink); font-size: 0.82rem; line-height: 1.4; }
 .food-pop b { color: var(--food); }
+
+/* Tiendas de ropa y outlets */
+:root { --shop: #1864ab; --shop-soft: #e7f1fb; }
+.rec-body .rec-sub-shop { color: var(--shop); }
+.rec-body .shop-item { border-color: #bcd6f0; border-left-color: var(--shop); }
+.shop-item .food-price { color: var(--shop); }
+.shop-item .tour-actions a { background: var(--shop); border-color: var(--shop); }
+.shop-item .food-map-btn { border-color: var(--shop); color: var(--shop); }
+.food-pop.shop-pop { background: var(--shop-soft); }
+.food-pop.shop-pop b { color: var(--shop); }
