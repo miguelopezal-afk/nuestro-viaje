@@ -51,12 +51,17 @@ const itinerary = [
 ];
 
 const stays = [
-  { city: 'Londres · Christofer y Fabián', dates: '22 al 26 dic', nights: '4 noches', name: 'London Marriott Hotel Kensington', addr: '147c Cromwell Road, Kensington y Chelsea, Londres SW5 0TH', tel: '+44 20 7973 1000', hours: 'Entrada desde las 15:00 · salida antes de las 12:00' },
-  { city: 'Disneyland Paris', dates: '26 al 29 dic', nights: '3 noches', name: 'Les Villages Nature Paris', addr: 'Paquete hotel + entradas · 1 habitación para 6 (4 adultos y 2 niños) · Reserva n.º 37265270', hours: 'Entradas: 3 días, 2 parques (Disneyland Park y Disney Adventure World)' },
-  { city: 'Centro de París', dates: '29 al 31 dic', nights: '2 noches', name: 'Apartments Du Louvre - Le Marais', addr: '4 Rue Etienne Marcel, 2º distrito, 75002 París', tel: '+33 1 88 40 13 85', hours: 'Entrada de 15:00 a 18:00 · salida antes de las 10:00' },
-  { city: 'París · Año Nuevo', dates: '31 dic al 1 ene', nights: '1 noche', name: 'Champs Elysée Arc de Triomphe 2 Bedroom Apartment', addr: '5 Rue de Courcelles, 8º distrito, 75008 París', hours: 'Entrada de 15:00 a 22:00 · salida antes de las 11:00' },
-  { city: 'Praga', dates: '31 dic al 3 ene', nights: 'llegamos el 1 ene', name: 'Mamaison Residence Downtown Prague', addr: 'Na Rybníčku 5, 120 00 Praga', tel: '+420 221 022 102', hours: 'Entrada desde las 15:00 · salida antes de las 12:00' },
-  { city: 'Madrid', dates: '3 al 7 ene', nights: '4 noches · regreso a casa', pending: 'Hotel por reservar' }
+  { from: '2026-12-22', to: '2026-12-26', place: 'Londres', city: 'Londres · Christofer y Fabián', dates: '22 al 26 dic', nights: '4 noches', name: 'London Marriott Hotel Kensington', addr: '147c Cromwell Road, Kensington y Chelsea, Londres SW5 0TH', tel: '+44 20 7973 1000', hours: 'Entrada desde las 15:00 · salida antes de las 12:00',
+    q: 'London Marriott Hotel Kensington, 147c Cromwell Road, London SW5 0TH', taxi: { phrase: 'Hello, please take me to this address. Thank you.', lines: ['London Marriott Hotel Kensington', '147c Cromwell Road', 'London SW5 0TH'] } },
+  { from: '2026-12-26', to: '2026-12-29', place: 'Disneyland Paris', city: 'Disneyland Paris', dates: '26 al 29 dic', nights: '3 noches', name: 'Les Villages Nature Paris', addr: 'Paquete hotel + entradas · 1 habitación para 6 (4 adultos y 2 niños) · Reserva n.º 37265270', hours: 'Entradas: 3 días, 2 parques (Disneyland Park y Disney Adventure World)',
+    q: 'Villages Nature Paris', taxi: { phrase: 'Bonjour, pouvez-vous nous emmener à cette adresse, s’il vous plaît ? Merci.', lines: ['Center Parcs Villages Nature Paris', 'Route de Villeneuve', '77700 Bailly-Romainvilliers'] } },
+  { from: '2026-12-29', to: '2026-12-31', place: 'París', city: 'Centro de París', dates: '29 al 31 dic', nights: '2 noches', name: 'Apartments Du Louvre - Le Marais', addr: '4 Rue Etienne Marcel, 2º distrito, 75002 París', tel: '+33 1 88 40 13 85', hours: 'Entrada de 15:00 a 18:00 · salida antes de las 10:00',
+    q: '4 Rue Étienne Marcel, 75002 Paris', taxi: { phrase: 'Bonjour, pouvez-vous nous emmener à cette adresse, s’il vous plaît ? Merci.', lines: ['Apartments du Louvre – Le Marais', '4 rue Étienne Marcel', '75002 Paris'] } },
+  { from: '2026-12-31', to: '2027-01-01', place: 'París', city: 'París · Año Nuevo', dates: '31 dic al 1 ene', nights: '1 noche', name: 'Champs Elysée Arc de Triomphe 2 Bedroom Apartment', addr: '5 Rue de Courcelles, 8º distrito, 75008 París', hours: 'Entrada de 15:00 a 22:00 · salida antes de las 11:00',
+    q: '5 Rue de Courcelles, 75008 Paris', taxi: { phrase: 'Bonjour, pouvez-vous nous emmener à cette adresse, s’il vous plaît ? Merci.', lines: ['5 rue de Courcelles', '75008 Paris', '(près des Champs-Élysées)'] } },
+  { from: '2027-01-01', to: '2027-01-03', place: 'Praga', city: 'Praga', dates: '31 dic al 3 ene', nights: 'llegamos el 1 ene', name: 'Mamaison Residence Downtown Prague', addr: 'Na Rybníčku 5, 120 00 Praga', tel: '+420 221 022 102', hours: 'Entrada desde las 15:00 · salida antes de las 12:00',
+    q: 'Mamaison Residence Downtown Prague, Na Rybníčku 5, Praha', taxi: { phrase: 'Dobrý den, prosím, odvezte nás na tuto adresu. Děkujeme.', lines: ['Mamaison Residence Downtown Prague', 'Na Rybníčku 1329/5', '120 00 Praha 2'] } },
+  { from: '2027-01-03', to: '2027-01-07', place: 'Madrid', city: 'Madrid', dates: '3 al 7 ene', nights: '4 noches · regreso a casa', pending: 'Hotel por reservar' }
 ];
 
 const recs = [
@@ -243,6 +248,123 @@ const recs = [
   }
 ];
 
+// ---------- Fechas del viaje y modo "Hoy" ----------
+const TRIP_FIRST = '2026-12-21';
+const TRIP_LAST = '2027-01-07';
+const dayPlace = { '★': 'Londres', 2: 'Disneyland Paris', 3: 'Disneyland Paris', 4: 'Disneyland Paris', 5: 'París', 6: 'París', 7: 'París', 8: 'Praga', 9: 'Praga', 10: 'Praga', 11: 'Madrid', 12: 'Madrid', 13: 'Madrid', 14: 'Madrid' };
+
+function isoOf(date) {
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+// El día 1 es el 25 de diciembre de 2026.
+function dayIso(day) {
+  return isoOf(new Date(2026, 11, 25 + (day - 1)));
+}
+
+// Para probar cómo se verá un día del viaje: agregar ?hoy=2026-12-30 al enlace.
+function todayIso() {
+  const q = new URLSearchParams(window.location.search).get('hoy');
+  return q && /^\d{4}-\d{2}-\d{2}$/.test(q) ? q : isoOf(new Date());
+}
+
+const slug = (text) => text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-');
+
+// ---------- Guardado en este celular ----------
+const store = {
+  get(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch (err) { return fallback; }
+  },
+  set(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (err) { /* sin espacio o modo privado */ }
+  }
+};
+
+// ---------- Listas con casillas ----------
+// done: true = ya está hecho para todos (se cambia aquí en el código).
+const pendientes = [
+  { id: 'p-eta', title: 'Permiso ETA del Reino Unido para Christofer y Fabián', text: 'Con pasaporte guatemalteco se necesita un permiso electrónico (ETA) para entrar al Reino Unido. Se pide en la app «UK ETA» o en gov.uk, antes de volar el 21.', href: 'https://www.gov.uk/eta', link: 'Pedir el ETA' },
+  { id: 'p-eurostar', title: 'Boletos Londres → París de Christofer y Fabián', text: 'Tren Eurostar del sábado 26 de diciembre, desde St Pancras.', href: 'https://www.eurostar.com', link: 'Eurostar' },
+  { id: 'p-christofer', title: 'Cambiar el vuelo de regreso de Christofer', text: 'Hoy regresa el 1 de enero; hay que pasarlo al jueves 7 con todos.', href: 'tel:+50222024949', link: 'Llamar a la agencia' },
+  { id: 'p-cdg-prg', title: 'Vuelo París CDG → Praga', text: 'Viernes 1 de enero, después de las 11:00 · 6 boletos (4 adultos y 2 niños).' },
+  { id: 'p-prg-mad', title: 'Vuelo Praga → Madrid', text: 'Domingo 3 de enero en la tarde · 6 boletos (4 adultos y 2 niños).' },
+  { id: 'p-madrid', title: 'Hotel de Madrid', text: 'Del 3 al 7 de enero, 4 noches. Entre Sol, Gran Vía, Ópera y el Retiro todo queda a pie.' },
+  { id: 'p-mamaison', title: 'Avisar al Mamaison de Praga que llegamos el 1 de enero', text: 'La reserva empieza el 31: que no la cancelen por no llegar esa noche.', href: 'tel:+420221022102', link: 'Llamar al hotel' }
+];
+
+const entradas = [
+  { group: 'Londres · Christofer y Fabián', items: [
+    { id: 'e-wonderland', title: 'Winter Wonderland (Hyde Park)', text: 'Entrada con horario. Cierra el 25.', href: 'https://hydeparkwinterwonderland.com', link: 'Comprar' },
+    { id: 'e-skygarden', title: 'Sky Garden', text: 'Gratis, pero solo con reserva.', href: 'https://skygarden.london', link: 'Reservar' },
+    { id: 'e-tower', title: 'Torre de Londres', text: 'Para el 24 de diciembre.', href: 'https://www.hrp.org.uk/tower-of-london/', link: 'Comprar' },
+    { id: 'e-xmas-dinner', title: 'Cena de Navidad del 25', text: 'Casi todo cierra: reservar en el hotel o en un restaurante cercano.' }
+  ] },
+  { group: 'Disneyland Paris', items: [
+    { id: 'e-disney-food', title: 'Comida con personajes y restaurantes', text: 'Se reservan en la app de Disneyland Paris; en estas fechas se llenan.' }
+  ] },
+  { group: 'París', items: [
+    { id: 'e-eiffel', title: 'Torre Eiffel', text: 'Martes 29 al atardecer. Se agotan con semanas de anticipación.', href: 'https://www.toureiffel.paris', link: 'Comprar' },
+    { id: 'e-louvre', title: 'Museo del Louvre', text: 'Miércoles 30 en la mañana, entrada con horario. Menores de 18 gratis, pero también reservan.', href: 'https://www.louvre.fr', link: 'Comprar' },
+    { id: 'e-notredame', title: 'Notre-Dame', text: 'Gratis; con reserva se evita la fila.', href: 'https://www.notredamedeparis.fr', link: 'Reservar' },
+    { id: 'e-chapelle', title: 'Sainte-Chapelle', text: 'Miércoles 30, junto con Notre-Dame.', href: 'https://www.sainte-chapelle.fr', link: 'Comprar' },
+    { id: 'e-sena', title: 'Barco por el Sena', text: 'Miércoles 30 en la noche.', href: 'https://www.vedettesdupontneuf.com', link: 'Comprar' },
+    { id: 'e-nye-dinner', title: 'Cena del 31 de diciembre', text: 'Temprano y cerca del apartamento de los Campos Elíseos; esa noche casi todo es menú especial.' }
+  ] },
+  { group: 'Praga', items: [
+    { id: 'e-castillo', title: 'Castillo de Praga', text: 'Sábado 2 de enero. Se puede comprar ahí mismo, pero en línea se ahorra la fila.', href: 'https://www.hrad.cz', link: 'Comprar' }
+  ] },
+  { group: 'Madrid', items: [
+    { id: 'e-bernabeu', title: 'Tour del Bernabéu', text: 'Miércoles 6 de enero.', href: 'https://www.realmadrid.com/tour-bernabeu', link: 'Comprar' },
+    { id: 'e-palacio', title: 'Palacio Real', text: 'Martes 5 de enero en la mañana.', href: 'https://www.patrimonionacional.es', link: 'Comprar' },
+    { id: 'e-prado', title: 'Museo del Prado', text: 'Miércoles 6 en la tarde; revisar el horario del feriado.', href: 'https://www.museodelprado.es', link: 'Comprar' }
+  ] }
+];
+
+const clima = [
+  { place: 'Londres', temp: '3° a 8 °C', text: 'Lluvia frecuente y viento. Oscurece antes de las 16:00.' },
+  { place: 'Disney y París', temp: '2° a 7 °C', text: 'Frío húmedo y llovizna; en Disney se pasa muchas horas afuera. Oscurece a las 17:00.' },
+  { place: 'Praga', temp: '−3° a 2 °C', text: 'El lugar más frío del viaje, puede nevar. Oscurece a las 16:10.' },
+  { place: 'Madrid', temp: '1° a 10 °C', text: 'Seco y con sol, pero helado en la mañana y en la noche. Oscurece a las 18:00.' }
+];
+
+const equipaje = [
+  { id: 'q-pasaportes', title: 'Pasaportes de los 6', text: 'Vigentes al menos hasta abril de 2027, y una foto de cada uno en el celular.' },
+  { id: 'q-abrigo', title: 'Abrigo grueso e impermeable', text: 'Llévenlo puesto en el avión, igual que las botas: no ocupa maleta.' },
+  { id: 'q-termica', title: 'Ropa térmica', text: 'Camisa y pantalón térmicos para Praga y para las noches de Disney.' },
+  { id: 'q-gorro', title: 'Gorro, guantes y bufanda', text: 'Para todos, sobre todo los niños.' },
+  { id: 'q-zapatos', title: 'Zapatos cómodos e impermeables', text: 'Se camina mucho y llueve; calcetines gruesos.' },
+  { id: 'q-bano', title: 'Trajes de baño', text: 'Para el Aqualagon del hotel de Disney.' },
+  { id: 'q-adaptador', title: 'Adaptadores de enchufe', text: 'Europa usa clavija redonda de 2 patas (tipo C) y 230 V. Londres usa otra, de 3 patas (tipo G). Los cargadores de celular sirven; las secadoras de pelo de Guatemala no.' },
+  { id: 'q-bateria', title: 'Batería portátil y cables', text: 'La batería va siempre en el equipaje de mano.' },
+  { id: 'q-liquidos', title: 'Líquidos de menos de 100 ml', text: 'En una bolsa transparente; todo va en cabina.' },
+  { id: 'q-medicinas', title: 'Medicinas', text: 'Las de siempre, algo para fiebre, gripe y estómago, y las recetas.' },
+  { id: 'q-tarjetas', title: 'Tarjetas y efectivo', text: 'Avisar al banco del viaje. Algo de euros; en Praga se usan coronas y en Londres libras.' },
+  { id: 'q-paraguas', title: 'Paraguas pequeño y mochila para el día', text: '' },
+  { id: 'q-apps', title: 'Apps descargadas', text: 'Disneyland Paris, Iberia, Google Maps con los mapas sin conexión y esta app en la pantalla de inicio.' }
+];
+
+// Quetzales por cada unidad. Referencia de diciembre de 2026; se actualiza sola con internet.
+const rateFallback = { GTQ: 1, EUR: 8.7, GBP: 10.1, CZK: 0.36 };
+const currencies = [
+  { code: 'EUR', name: 'Euros', sign: '€' },
+  { code: 'GBP', name: 'Libras', sign: '£' },
+  { code: 'CZK', name: 'Coronas checas', sign: 'Kč' },
+  { code: 'GTQ', name: 'Quetzales', sign: 'Q' }
+];
+
+const ayuda = [
+  { label: 'Emergencias en toda Europa', value: '112 · policía, ambulancia y bomberos. Gratis y desde cualquier celular. En Londres también sirve el 999.', href: 'tel:112', action: 'Llamar al 112' },
+  { label: 'Embajada de Guatemala en Londres', value: '13A Fawcett Street, SW10 9HN.', href: 'tel:+442073513042', action: '+44 20 7351 3042' },
+  { label: 'Embajada de Guatemala en París', value: '7 Avenue Niel, 75017. Confirmar la dirección por teléfono antes de ir.', href: 'tel:+33142277863', action: '+33 1 42 27 78 63' },
+  { label: 'Embajada de Guatemala en Madrid', value: 'Llamar antes de ir: la dirección cambia según dónde se busque.', href: 'tel:+34913441417', action: '+34 913 441 417' },
+  { label: 'En Praga', value: 'No aparece una embajada de Guatemala en Praga. En una emergencia, llamar al 112 y a la embajada de París o de Madrid.' },
+  { label: 'Si se pierde un pasaporte', value: 'Poner la denuncia en la policía local y llamar a la embajada: ahí emiten un pase especial para regresar. Por eso sirve tener la foto del pasaporte en el celular.' },
+  { label: 'Entrada a Europa (España, Francia y Praga)', value: 'Con pasaporte guatemalteco no se necesita visa para turismo. En Madrid, al llegar, toman foto y huellas (sistema EES): la conexión del 26 es corta, vayan directo al control de pasaportes. El permiso ETIAS todavía no se pide.' },
+  { label: 'Entrada al Reino Unido', value: 'Con pasaporte guatemalteco, Christofer y Fabián necesitan el permiso electrónico ETA antes de volar. Dura 2 años.', href: 'https://www.gov.uk/eta', action: 'Pedir el ETA' },
+  { label: 'Seguro de viaje', value: 'Mándenme el número de póliza y el teléfono de asistencia y los agrego aquí.' },
+  { label: 'Tarjeta robada o perdida', value: 'Bloquearla de inmediato desde la app del banco y usar la de otro adulto.' }
+];
+
 // Mapas de cada lugar: hoteles (H) y lugares numerados.
 // q = lo que se busca en Google Maps para la ruta (si no hay, se usa nombre + ciudad).
 const maps = {
@@ -368,38 +490,92 @@ const maps = {
 
 const directionsUrl = (p, city) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p.q || `${p.name}, ${city}`)}`;
 
-function mapListHtml(m) {
-  const row = (p, label, cls) => `<li><span class="map-num${cls}">${label}</span><span class="map-name">${p.name}</span><a href="${directionsUrl(p, m.city)}" target="_blank" rel="noopener">Cómo llegar</a></li>`;
+// ---------- Lugares visitados y favoritos (se guardan en este celular) ----------
+const marks = store.get('nv-marks', {});
+const markKey = (place, p) => `${place}|${p.name}`;
+const mapEntries = {};
+
+function visitedText(place) {
+  const m = maps[place];
+  const n = m.places.filter((p) => (marks[markKey(place, p)] || {}).v).length;
+  return `${n} de ${m.places.length} visitados`;
+}
+
+function mapListHtml(place) {
+  const m = maps[place];
+  const go = (p) => `<a href="${directionsUrl(p, m.city)}" target="_blank" rel="noopener">Cómo llegar</a>`;
   return [
-    ...m.hotels.map((h) => row(h, 'H', ' hotel')),
-    ...m.places.map((p, i) => row(p, i + 1, ''))
+    ...m.hotels.map((h) => `<li><span class="map-num hotel">H</span><span class="map-name">${h.name}</span><span class="map-actions">${go(h)}</span></li>`),
+    ...m.places.map((p, i) => {
+      const k = markKey(place, p);
+      const st = marks[k] || {};
+      return `<li data-key="${k}" data-place="${place}" data-index="${i}" class="${st.v ? 'visited' : ''}"><span class="map-num">${i + 1}</span><span class="map-name">${p.name}</span><span class="map-actions">
+        <button type="button" class="mark-btn fav${st.f ? ' on' : ''}" data-mark="f" aria-pressed="${!!st.f}" aria-label="Favorito: ${p.name}">★</button>
+        <button type="button" class="mark-btn${st.v ? ' on' : ''}" data-mark="v" aria-pressed="${!!st.v}" aria-label="Ya fuimos: ${p.name}">✓</button>
+        ${go(p)}</span></li>`;
+    })
   ].join('');
 }
 
-function initMaps() {
-  const els = document.querySelectorAll('.rec-map');
-  if (!window.L) {
-    els.forEach((el) => { el.hidden = true; });
+function placeIcon(place, i) {
+  const st = marks[markKey(place, maps[place].places[i])] || {};
+  return L.divIcon({ className: `map-pin${st.v ? ' visited' : ''}${st.f ? ' fav' : ''}`, html: st.v ? '✓' : `${i + 1}`, iconSize: [26, 26], iconAnchor: [13, 13] });
+}
+
+function toggleMark(btn) {
+  const li = btn.closest('li');
+  const { key, place, index } = li.dataset;
+  const st = marks[key] || {};
+  st[btn.dataset.mark] = !st[btn.dataset.mark];
+  if (st.v || st.f) marks[key] = st; else delete marks[key];
+  store.set('nv-marks', marks);
+  btn.classList.toggle('on', !!st[btn.dataset.mark]);
+  btn.setAttribute('aria-pressed', !!st[btn.dataset.mark]);
+  li.classList.toggle('visited', !!st.v);
+  const card = li.closest('.rec-card');
+  card.querySelector('.map-count').textContent = visitedText(place);
+  const entry = mapEntries[place];
+  if (entry) entry.markers[index].setIcon(placeIcon(place, Number(index)));
+}
+
+// El mapa se crea la primera vez que se abre la tarjeta de la ciudad.
+function initMap(el) {
+  if (!el) return;
+  const place = el.dataset.place;
+  const m = maps[place];
+  if (!window.L || !m) {
+    el.hidden = true;
     return;
   }
-  els.forEach((el) => {
-    const m = maps[el.dataset.place];
-    if (!m) return;
-    const map = L.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-    }).addTo(map);
-    const pin = (p, label, cls) => L.marker([p.lat, p.lng], {
-      icon: L.divIcon({ className: `map-pin${cls}`, html: `${label}`, iconSize: [26, 26], iconAnchor: [13, 13] }),
-      zIndexOffset: cls ? 1000 : 0
-    }).bindPopup(`<b>${label}. ${p.name}</b><br /><a href="${directionsUrl(p, m.city)}" target="_blank" rel="noopener">Cómo llegar ↗</a>`).addTo(map);
-    const points = [];
-    m.hotels.forEach((h) => { pin(h, 'H', ' hotel'); points.push([h.lat, h.lng]); });
-    m.places.forEach((p, i) => { pin(p, i + 1, ''); points.push([p.lat, p.lng]); });
-    map.fitBounds(points, { padding: [18, 18] });
-    addGpsButton(map, el, m, L.latLngBounds(points));
+  if (mapEntries[place]) {
+    mapEntries[place].map.invalidateSize();
+    return;
+  }
+  const map = L.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(map);
+  const popup = (p, label) => `<b>${label}. ${p.name}</b><br /><a href="${directionsUrl(p, m.city)}" target="_blank" rel="noopener">Cómo llegar ↗</a>`;
+  const points = [];
+  m.hotels.forEach((h) => {
+    L.marker([h.lat, h.lng], { icon: L.divIcon({ className: 'map-pin hotel', html: 'H', iconSize: [26, 26], iconAnchor: [13, 13] }), zIndexOffset: 1000 }).bindPopup(popup(h, 'H')).addTo(map);
+    points.push([h.lat, h.lng]);
   });
+  const markers = m.places.map((p, i) => {
+    points.push([p.lat, p.lng]);
+    return L.marker([p.lat, p.lng], { icon: placeIcon(place, i) }).bindPopup(popup(p, i + 1)).addTo(map);
+  });
+  map.fitBounds(points, { padding: [18, 18] });
+  mapEntries[place] = { map, markers };
+  addGpsButton(map, el, m, L.latLngBounds(points));
+}
+
+function openPlace(place, scroll) {
+  const card = document.getElementById(`lugar-${slug(place)}`);
+  if (!card) return;
+  card.open = true;
+  if (scroll) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 // GPS: punto azul con la ubicación de quien tiene el celular, en todos los mapas.
@@ -496,9 +672,220 @@ const info = [
   { label: 'Viajeros', value: '6 en total, 4 adultos y 2 niños. Adultos: Miguel, Krystel, Christofer y Fabián. Niños: Santiago y José Joaquín. Christofer y Fabián se adelantan a Londres el 21 de diciembre.' },
   { label: 'Check-in', value: 'En línea en iberia.com, se abre 24 h antes de cada vuelo', href: 'https://www.iberia.com' },
   { label: 'Equipaje', value: 'Ida 25 dic: sin maleta facturada (0PC). Vuelta 7 ene: 1 maleta facturada por persona (1PC)' },
-  { label: 'Pendiente', value: 'Boletos de Londres a París de Christofer y Fabián (26 dic), cambiar el vuelo de regreso de Christofer (1 ene), hotel de Madrid, vuelo París CDG → Praga (ahora el 1 ene), avisar al Mamaison de Praga que llegamos el 1 de enero (la reserva empieza el 31: que no la cancelen por no llegar esa noche) y vuelo Praga → Madrid (3 ene en la tarde)' },
   { label: 'Agencia', value: 'Town Tkt Office · Av. La Reforma 8-60 zona 9, Edificio Galerías Reforma · Tel. 2202-4949', href: 'tel:+50222024949' }
 ];
+
+const telHref = (tel) => `tel:${tel.replace(/[^+\d]/g, '')}`;
+
+function stayActionsHtml(h) {
+  if (!h.q) return '';
+  const i = stays.indexOf(h);
+  return `<div class="hotel-actions"><a class="chip-btn" href="${directionsUrl(h, '')}" target="_blank" rel="noopener">Cómo llegar</a><button type="button" class="chip-btn" data-taxi="${i}">Mostrar al taxista</button></div>`;
+}
+
+// ---------- Modo "Hoy": durante el viaje, el plan del día va arriba ----------
+function renderToday() {
+  const section = document.getElementById('hoy');
+  const t = todayIso();
+  const onTrip = t >= TRIP_FIRST && t <= TRIP_LAST;
+  document.body.classList.toggle('on-trip', onTrip);
+  section.hidden = !onTrip;
+  if (!onTrip) return null;
+
+  const [y, mo, d] = t.split('-').map(Number);
+  const longDate = new Date(y, mo - 1, d).toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' });
+  const todays = itinerary.filter((it) => (it.day === '★' ? t <= '2026-12-26' : dayIso(it.day) === t));
+  const tomorrowIso = isoOf(new Date(y, mo - 1, d + 1));
+  const tomorrow = itinerary.find((it) => it.day !== '★' && dayIso(it.day) === tomorrowIso);
+  const tonight = stays.filter((h) => h.from <= t && t < h.to);
+  const place = todays.map((it) => dayPlace[it.day]).filter(Boolean).pop() || null;
+
+  const dayHtml = (it) => {
+    // La tarjeta de Londres trae una línea por día ("23 dic: ..."): mostrar solo la de hoy.
+    let plan = it.plan || [];
+    if (it.day === '★') plan = plan.filter((line) => line.startsWith(`${d} dic:`)).map((line) => line.replace(/^\d+ dic:\s*/, ''));
+    return `<article class="day-card${it.free ? ' free' : ''}" data-day="${it.day}">
+      <span class="day-date">${it.date}</span>
+      <span class="day-title">${it.title}</span>
+      ${it.day === '★' && plan.length ? '' : `<p class="day-text">${it.text}</p>`}
+      ${plan.length ? `<ul class="day-plan">${plan.map((line) => `<li>${line}</li>`).join('')}</ul>` : ''}
+    </article>`;
+  };
+
+  section.innerHTML = `
+    <p class="section-label">Hoy · ${longDate}</p>
+    <h2>${todays.length ? todays[todays.length - 1].title : 'Día de viaje'}</h2>
+    <div class="day-list">${todays.map(dayHtml).join('')}</div>
+    ${tonight.length ? `<p class="rec-sub">Esta noche dormimos en</p>
+    <div class="hotel-list">${tonight.map((h) => `<article class="hotel-card${h.pending ? ' pending' : ''}">
+      <span class="hotel-city">${h.city}</span>
+      <span class="hotel-name">${h.name || h.pending}</span>
+      ${h.addr && h.q ? `<p>${h.q}${h.tel ? `<br />Tel: <a href="${telHref(h.tel)}">${h.tel}</a>` : ''}</p>` : ''}
+      ${stayActionsHtml(h)}
+    </article>`).join('')}</div>` : ''}
+    <div class="today-actions">
+      ${place ? `<button type="button" class="main-btn" data-open-place="${place}">Mapa y lugares de ${place === 'Disneyland Paris' ? 'Disney' : place}</button>` : ''}
+      ${tomorrow ? `<p class="today-next"><b>Mañana:</b> ${tomorrow.title} · ${tomorrow.date}</p>` : ''}
+    </div>`;
+  return place;
+}
+
+// ---------- Menú fijo para saltar entre secciones ----------
+function renderNav(onTrip) {
+  const nav = document.getElementById('quickNav');
+  const items = [
+    ...(onTrip ? [{ id: 'hoy', label: 'Hoy' }] : []),
+    { id: 'dias', label: 'Día a día' },
+    { id: 'hoteles', label: 'Hoteles' },
+    { id: 'vuelos', label: 'Vuelos' },
+    ...recs.map((r) => ({ place: r.place, label: r.place === 'Disneyland Paris' ? 'Disney' : r.place })),
+    { id: 'entradas', label: 'Entradas' },
+    { id: 'pendientes', label: 'Pendientes' },
+    { id: 'clima', label: 'Clima y maleta' },
+    { id: 'moneda', label: 'Moneda' },
+    { id: 'ayuda', label: 'Emergencias' }
+  ];
+  nav.innerHTML = items.map((it) => `<button type="button" ${it.place ? `data-open-place="${it.place}"` : `data-goto="${it.id}"`}>${it.label}</button>`).join('');
+}
+
+// ---------- Listas con casillas ----------
+const checks = store.get('nv-checks', {});
+const isChecked = (it) => !!(it.done || checks[it.id]);
+
+function checkListHtml(items) {
+  return `<ul class="check-list">${items.map((it) => `
+    <li class="check-item${isChecked(it) ? ' on' : ''}">
+      <label><input type="checkbox" data-check="${it.id}"${isChecked(it) ? ' checked' : ''}${it.done ? ' disabled' : ''} /><span><b>${it.title}</b>${it.text ? `<br />${it.text}` : ''}</span></label>
+      ${it.href ? `<a href="${it.href}"${it.href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${it.link}</a>` : ''}
+    </li>`).join('')}</ul>`;
+}
+
+const checkGroups = {
+  pendientes: () => pendientes,
+  entradas: () => entradas.flatMap((g) => g.items),
+  equipaje: () => equipaje
+};
+
+function updateCheckCounts() {
+  Object.entries(checkGroups).forEach(([name, items]) => {
+    const el = document.querySelector(`[data-count="${name}"]`);
+    if (!el) return;
+    const all = items();
+    el.textContent = `${all.filter(isChecked).length} de ${all.length} listos`;
+  });
+}
+
+function renderLists() {
+  document.getElementById('pendientesList').innerHTML = checkListHtml(pendientes);
+  document.getElementById('entradasList').innerHTML = entradas.map((g) => `<p class="rec-sub">${g.group}</p>${checkListHtml(g.items)}`).join('');
+  document.getElementById('equipajeList').innerHTML = checkListHtml(equipaje);
+  document.getElementById('climaList').innerHTML = clima.map((c) => `
+    <div class="info-row clima-row">
+      <span class="info-label">${c.place}</span>
+      <span class="info-value">${c.temp}</span>
+      <span class="clima-text">${c.text}</span>
+    </div>`).join('');
+  document.getElementById('ayudaList').innerHTML = ayuda.map((i) => `
+    <div class="info-row">
+      <span class="info-label">${i.label}</span>
+      <span class="info-value">${i.value}</span>
+      ${i.href ? `<a class="chip-btn" href="${i.href}"${i.href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${i.href.startsWith('tel:') ? '📞 ' : ''}${i.action}</a>` : ''}
+    </div>`).join('');
+  updateCheckCounts();
+}
+
+// ---------- Convertidor de moneda ----------
+let rates = rateFallback;
+let ratesDate = null;
+
+function renderFx() {
+  const amount = parseFloat(document.getElementById('fxAmount').value);
+  const from = document.getElementById('fxFrom').value;
+  const out = document.getElementById('fxOut');
+  const fmt = (n) => n.toLocaleString('es-GT', { minimumFractionDigits: n < 100 ? 2 : 0, maximumFractionDigits: n < 100 ? 2 : 0 });
+  if (!(amount >= 0)) {
+    out.innerHTML = '<p class="muted">Escribe una cantidad.</p>';
+  } else {
+    const inQ = amount * rates[from];
+    out.innerHTML = currencies.filter((c) => c.code !== from).map((c) => `
+      <div class="fx-row${c.code === 'GTQ' ? ' main' : ''}"><span>${c.name}</span><strong>${c.sign} ${fmt(inQ / rates[c.code])}</strong></div>`).join('');
+  }
+  document.getElementById('fxNote').textContent = `Cambio aproximado${ratesDate ? `, actualizado el ${ratesDate.split('-').reverse().join('/')}` : ' (referencia de diciembre de 2026)'}: €1 ≈ Q${fmt(rates.EUR)} · £1 ≈ Q${fmt(rates.GBP)} · 100 Kč ≈ Q${fmt(rates.CZK * 100)}. El banco cobra un poco más por comisión.`;
+}
+
+async function refreshRates() {
+  const saved = store.get('nv-rates', null);
+  if (saved && saved.r && saved.at) {
+    rates = saved.r;
+    ratesDate = saved.at;
+    renderFx();
+    if (saved.at === isoOf(new Date())) return;
+  }
+  try {
+    const res = await fetch('https://open.er-api.com/v6/latest/GTQ');
+    const data = await res.json();
+    if (data.result !== 'success') return;
+    const fresh = { GTQ: 1 };
+    for (const code of ['EUR', 'GBP', 'CZK']) {
+      if (!(data.rates[code] > 0)) return;
+      fresh[code] = 1 / data.rates[code];
+    }
+    rates = fresh;
+    ratesDate = isoOf(new Date());
+    store.set('nv-rates', { r: rates, at: ratesDate });
+    renderFx();
+  } catch (err) { /* sin internet: se queda el cambio guardado */ }
+}
+
+function initFx(place) {
+  const select = document.getElementById('fxFrom');
+  select.innerHTML = currencies.map((c) => `<option value="${c.code}">${c.name} (${c.sign})</option>`).join('');
+  select.value = place === 'Londres' ? 'GBP' : place === 'Praga' ? 'CZK' : 'EUR';
+  select.addEventListener('change', renderFx);
+  document.getElementById('fxAmount').addEventListener('input', renderFx);
+  renderFx();
+  refreshRates();
+}
+
+// ---------- Tarjeta para el taxista ----------
+function showTaxi(h) {
+  const dialog = document.getElementById('taxiDialog');
+  dialog.querySelector('.taxi-phrase').textContent = h.taxi.phrase;
+  dialog.querySelector('.taxi-lines').innerHTML = h.taxi.lines.map((line, i) => `<span class="${i === 0 ? 'first' : ''}">${line}</span>`).join('');
+  const tel = dialog.querySelector('.taxi-tel');
+  tel.hidden = !h.tel;
+  if (h.tel) { tel.href = telHref(h.tel); tel.textContent = h.tel; }
+  if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', '');
+}
+
+// ---------- Clave de acceso ----------
+// Es una cortina contra curiosos, no seguridad fuerte. Para cambiar la clave, cambiar PIN_HASH.
+const PIN_HASH = 2617186019;
+const pinHash = (text) => {
+  let x = 2166136261;
+  for (const ch of text) { x ^= ch.charCodeAt(0); x = Math.imul(x, 16777619) >>> 0; }
+  return x;
+};
+
+function initLock() {
+  const root = document.documentElement;
+  if (!root.classList.contains('locked')) return;
+  const form = document.getElementById('lockForm');
+  const input = document.getElementById('lockInput');
+  const error = document.getElementById('lockError');
+  form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    if (pinHash(input.value.trim()) === PIN_HASH) {
+      try { localStorage.setItem('nv-ok', '1'); } catch (err) { /* modo privado: se pedirá de nuevo */ }
+      root.classList.remove('locked');
+      window.scrollTo(0, 0);
+    } else {
+      error.hidden = false;
+      input.value = '';
+      input.focus();
+    }
+  });
+}
 
 function renderTrip() {
   const dayList = document.getElementById('dayList');
@@ -506,41 +893,56 @@ function renderTrip() {
   const stayList = document.getElementById('stayList');
   if (!dayList || !infoList || !stayList) return;
 
-  const telHref = (tel) => `tel:${tel.replace(/[^+\d]/g, '')}`;
+  const today = todayIso();
+  const todayPlace = renderToday();
+  renderNav(todayPlace !== null || document.body.classList.contains('on-trip'));
+
   stayList.innerHTML = stays.map((h) => `
     <article class="hotel-card${h.pending ? ' pending' : ''}">
       <span class="hotel-city">${h.city} · ${h.dates} · ${h.nights}</span>
       <span class="hotel-name">${h.name || h.pending}</span>
       ${h.addr ? `<p>${h.addr}${h.tel ? `<br />Tel: <a href="${telHref(h.tel)}">${h.tel}</a>` : ''}<br />${h.hours}</p>` : ''}
+      ${stayActionsHtml(h)}
     </article>`).join('');
 
-  dayList.innerHTML = itinerary.map((d) => `
-    <article class="day-card${d.free ? ' free' : ''}" data-day="${d.day}">
-      <span class="day-date">${d.date}</span>
+  dayList.innerHTML = itinerary.map((d) => {
+    const isToday = d.day !== '★' && dayIso(d.day) === today;
+    return `
+    <article class="day-card${d.free ? ' free' : ''}${isToday ? ' today' : ''}" data-day="${d.day}">
+      <span class="day-date">${d.date}${isToday ? ' <b class="today-badge">Hoy</b>' : ''}</span>
       <span class="day-title">${d.title}</span>
       <p class="day-text">${d.text}</p>
       ${d.plan ? `<ul class="day-plan">${d.plan.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''}
-    </article>`).join('');
+    </article>`;
+  }).join('');
 
   const recList = document.getElementById('recList');
   if (recList) {
     recList.innerHTML = recs.map((r) => `
-      <article class="rec-card">
-        ${r.photo ? `<img class="rec-photo" src="${r.photo}" alt="${r.place}" />` : ''}
-        <span class="hotel-city">${r.who}</span>
-        <span class="hotel-name">${r.place}</span>
+      <details class="rec-card" id="lugar-${slug(r.place)}" data-place="${r.place}">
+        <summary class="rec-head">
+          ${r.photo ? `<img class="rec-photo" src="${r.photo}" alt="" />` : ''}
+          <span class="hotel-city">${r.who}</span>
+          <span class="hotel-name">${r.place}</span>
+          <span class="rec-toggle"><span class="when-closed">Ver mapa y recomendaciones</span><span class="when-open">Ocultar</span></span>
+        </summary>
         ${maps[r.place] ? `<p class="rec-sub">Mapa · toca un número para ver cómo llegar, o 📍 para ver dónde estás</p>
         <div class="rec-map" data-place="${r.place}"></div>
         <p class="map-gps-note" data-place="${r.place}" hidden></p>
         ${maps[r.place].note ? `<p class="map-note">${maps[r.place].note}</p>` : ''}
-        <details class="map-details"><summary>Lista de lugares del mapa</summary><ul class="map-list">${mapListHtml(maps[r.place])}</ul></details>` : ''}
+        <details class="map-details"><summary>Lista de lugares del mapa · <span class="map-count">${visitedText(r.place)}</span></summary>
+        <p class="map-help">★ favorito · ✓ ya fuimos. Se guarda solo en este celular.</p>
+        <ul class="map-list">${mapListHtml(r.place)}</ul></details>` : ''}
         ${r.nearby ? `<p class="rec-sub">Desde nuestro hotel · ${r.hotel}</p><ul class="rec-nearby">${r.nearby.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''}
         ${r.nearby2 ? `<p class="rec-sub">Desde nuestro hotel · ${r.hotel2}</p><ul class="rec-nearby">${r.nearby2.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''}
         ${r.xmas ? `<p class="rec-sub rec-sub-xmas">🎄 Villas navideñas y qué hacer en estas fechas</p><ul class="rec-xmas">${r.xmas.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''}
         <p class="rec-sub">Qué ver y hacer</p>
         <ul>${r.items.map((it) => `<li>${it}</li>`).join('')}</ul>
         <p class="rec-tip"><b>Ojo:</b> ${r.tip}</p>
-      </article>`).join('');
+      </details>`).join('');
+    recList.querySelectorAll('details.rec-card').forEach((card) => {
+      card.addEventListener('toggle', () => { if (card.open) initMap(card.querySelector('.rec-map')); });
+    });
   }
 
   infoList.innerHTML = info.map((i) => `
@@ -548,7 +950,38 @@ function renderTrip() {
       <span class="info-label">${i.label}</span>
       <span class="info-value">${i.href ? `<a href="${i.href}">${i.value}</a>` : i.value}</span>
     </div>`).join('');
+
+  renderLists();
+  initFx(todayPlace);
+  // Durante el viaje, la ciudad de hoy queda abierta.
+  if (todayPlace) openPlace(todayPlace, false);
 }
+
+// Toques en botones de toda la página.
+document.addEventListener('click', (ev) => {
+  const goto = ev.target.closest('[data-goto]');
+  if (goto) {
+    const target = document.getElementById(goto.dataset.goto);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+  const place = ev.target.closest('[data-open-place]');
+  if (place) { openPlace(place.dataset.openPlace, true); return; }
+  const taxi = ev.target.closest('[data-taxi]');
+  if (taxi) { showTaxi(stays[Number(taxi.dataset.taxi)]); return; }
+  const mark = ev.target.closest('.mark-btn');
+  if (mark) { toggleMark(mark); return; }
+  if (ev.target.closest('[data-close-dialog]')) ev.target.closest('dialog').close();
+});
+
+document.addEventListener('change', (ev) => {
+  const box = ev.target.closest('[data-check]');
+  if (!box) return;
+  if (box.checked) checks[box.dataset.check] = true; else delete checks[box.dataset.check];
+  store.set('nv-checks', checks);
+  box.closest('.check-item').classList.toggle('on', box.checked);
+  updateCheckCounts();
+});
 
 shareButton.addEventListener('click', async () => {
   const data = {
@@ -567,8 +1000,8 @@ shareButton.addEventListener('click', async () => {
   setTimeout(() => { shareButton.textContent = 'Compartir'; }, 1800);
 });
 
+initLock();
 renderTrip();
-initMaps();
 updateCountdown();
 setInterval(updateCountdown, 1000);
 

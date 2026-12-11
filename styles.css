@@ -115,3 +115,102 @@ h2 { margin: 6px 0 14px; font-size: 1.45rem; line-height: 1.1; }
 .leaflet-popup-content a { color: var(--teal); font-weight: 800; }
 .map-gps-btn { width: 36px; height: 36px; border: 2px solid rgba(0, 0, 0, 0.2); border-radius: 6px; background: white; font-size: 1.1rem; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0; }
 .map-gps-note { margin: 0 0 6px; padding: 8px 10px; border-radius: 6px; background: rgba(42, 125, 225, 0.1); color: var(--ink); font-size: 0.85rem; font-weight: 700; line-height: 1.4; }
+
+/* ---------- Menú fijo ---------- */
+.quick-nav { position: sticky; top: 0; z-index: 900; display: flex; gap: 8px; overflow-x: auto; padding: calc(8px + env(safe-area-inset-top)) 14px 8px; margin-top: calc(-1 * env(safe-area-inset-top)); background: rgba(247, 239, 227, 0.96); border-bottom: 1px solid var(--line); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.quick-nav::-webkit-scrollbar { display: none; }
+.quick-nav button { flex: 0 0 auto; min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: white; color: var(--teal); font-size: 0.85rem; font-weight: 800; white-space: nowrap; cursor: pointer; }
+.quick-nav button[data-goto="hoy"] { background: var(--coral); border-color: var(--coral); color: white; }
+section[id], .rec-card { scroll-margin-top: calc(60px + env(safe-area-inset-top)); }
+
+/* ---------- Secciones nuevas ---------- */
+.panel { margin: 14px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255, 250, 241, 0.92); box-shadow: var(--shadow); padding: 20px; }
+.panel[hidden] { display: none; }
+.main-btn { min-height: 46px; width: 100%; border: 0; border-radius: 8px; background: var(--teal); color: white; font-weight: 900; cursor: pointer; }
+.chip-btn { display: inline-flex; align-items: center; min-height: 34px; padding: 0 12px; border: 1px solid var(--teal); border-radius: 999px; background: white; color: var(--teal); font-size: 0.82rem; font-weight: 800; text-decoration: none; cursor: pointer; }
+.hotel-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+/* ---------- Hoy ---------- */
+.today { border-color: var(--coral); border-width: 2px; }
+.today .rec-sub { margin-top: 14px; }
+.today-actions { display: grid; gap: 10px; margin-top: 14px; }
+.today-next { margin: 0; color: var(--muted); font-size: 0.9rem; font-weight: 700; }
+.on-trip .hero { min-height: 56svh; }
+.day-card.today { border: 2px solid var(--coral); }
+.today-badge { margin-left: 6px; padding: 2px 7px; border-radius: 999px; background: var(--coral); color: white; font-size: 0.7rem; letter-spacing: 0.04em; }
+
+/* ---------- Tarjetas de ciudad plegables ---------- */
+.rec-head { display: block; cursor: pointer; list-style: none; }
+.rec-head::-webkit-details-marker { display: none; }
+.rec-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border-radius: 999px; background: var(--teal); color: white; font-size: 0.82rem; font-weight: 800; }
+.rec-toggle::after { content: '▾'; }
+.rec-card[open] > .rec-head .rec-toggle { background: white; color: var(--teal); border: 1px solid var(--teal); }
+.rec-card[open] > .rec-head .rec-toggle::after { content: '▴'; }
+.rec-card .when-open, .rec-card[open] > .rec-head .when-closed { display: none; }
+.rec-card[open] > .rec-head .when-open { display: inline; }
+
+/* ---------- Visitados y favoritos ---------- */
+.map-help { margin: 2px 0 8px; color: var(--muted); font-size: 0.8rem; font-weight: 700; }
+.map-count { color: var(--muted); font-weight: 700; }
+.map-actions { display: inline-flex; align-items: center; gap: 6px; }
+.mark-btn { width: 30px; height: 30px; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: white; color: #9aa9ab; font-size: 0.9rem; font-weight: 900; line-height: 1; cursor: pointer; }
+.mark-btn.on { background: #2f7d5b; border-color: #2f7d5b; color: white; }
+.mark-btn.fav.on { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.map-list li.visited .map-name { color: var(--muted); text-decoration: line-through; }
+.map-list li.visited .map-num { background: #2f7d5b; }
+.map-pin.visited { background: #2f7d5b; }
+.map-pin.fav { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold), 0 2px 6px rgba(0, 0, 0, 0.35); }
+
+/* ---------- Listas con casillas ---------- */
+.check-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.check-item { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 8px; background: white; padding: 10px 12px; }
+.check-item label { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; font-size: 0.9rem; line-height: 1.4; font-weight: 600; color: var(--muted); cursor: pointer; }
+.check-item label b { color: var(--ink); font-size: 0.95rem; }
+.check-item input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: #2f7d5b; }
+.check-item a { color: var(--teal); font-size: 0.82rem; font-weight: 800; white-space: nowrap; }
+.check-item.on { background: rgba(47, 125, 91, 0.08); }
+.check-item.on label b { text-decoration: line-through; color: var(--muted); }
+
+/* ---------- Clima ---------- */
+.clima-row { grid-template-columns: 1fr auto; align-items: baseline; }
+.clima-row .info-value { color: var(--coral); white-space: nowrap; }
+.clima-text { grid-column: 1 / -1; color: var(--muted); font-size: 0.88rem; font-weight: 600; line-height: 1.4; }
+#clima .rec-tip { margin-bottom: 4px; }
+
+/* ---------- Convertidor ---------- */
+.fx { display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px; }
+.fx input, .fx select { min-height: 48px; width: 100%; border: 1px solid var(--line); border-radius: 8px; background: white; color: var(--ink); font: inherit; font-size: 1.1rem; font-weight: 800; padding: 0 12px; }
+.fx-out { display: grid; gap: 6px; margin-top: 10px; }
+.fx-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border: 1px solid var(--line); border-radius: 8px; background: white; padding: 10px 12px; color: var(--muted); font-size: 0.9rem; font-weight: 700; }
+.fx-row strong { color: var(--ink); font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.fx-row.main { border-color: var(--teal); }
+.fx-row.main strong { color: var(--teal); font-size: 1.3rem; }
+.fx-note { margin: 10px 0 0; color: var(--muted); font-size: 0.82rem; font-weight: 600; line-height: 1.4; }
+
+/* ---------- Tarjeta para el taxista ---------- */
+.taxi-dialog { width: min(92vw, 520px); border: 0; border-radius: 12px; padding: 22px; background: white; color: #111; text-align: center; }
+.taxi-dialog::backdrop { background: rgba(6, 28, 32, 0.75); }
+.taxi-hint { margin: 0 0 14px; color: var(--muted); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+.taxi-phrase { margin: 0 0 16px; font-size: 1.15rem; font-weight: 600; line-height: 1.35; }
+.taxi-lines { display: grid; gap: 4px; margin-bottom: 16px; padding: 16px 10px; border: 3px solid #111; border-radius: 10px; }
+.taxi-lines span { font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
+.taxi-lines span.first { font-size: 1.25rem; }
+.taxi-tel { display: block; margin-bottom: 16px; color: var(--teal); font-size: 1.2rem; font-weight: 800; }
+.taxi-tel[hidden] { display: none; }
+
+/* ---------- Clave de acceso ---------- */
+.lock { display: none; }
+.locked .app-shell { display: none; }
+.locked .lock { display: grid; place-items: center; min-height: 100svh; padding: 24px; background: linear-gradient(180deg, #163f46 0%, #0c262b 100%); }
+.lock-box { width: min(360px, 100%); display: grid; gap: 12px; padding: 24px; border-radius: 12px; background: var(--paper); text-align: center; }
+.lock-box h2 { margin: 0; }
+.lock-box input { min-height: 52px; border: 1px solid var(--line); border-radius: 8px; background: white; color: var(--ink); font: inherit; font-size: 1.4rem; font-weight: 800; text-align: center; letter-spacing: 0.3em; }
+.lock-error { margin: 0; color: var(--coral); font-size: 0.9rem; font-weight: 800; }
+.lock-hint { margin: 0; font-size: 0.85rem; }
+.locked .lock { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.lock-box input { width: 100%; min-width: 0; }
+.lock-box input::placeholder { letter-spacing: 0; font-size: 1rem; font-weight: 700; }
+#ayudaList .info-value { font-size: 0.92rem; font-weight: 700; line-height: 1.45; }
+#ayudaList .chip-btn { justify-self: start; margin-top: 6px; }
+.check-item { grid-template-columns: 1fr; gap: 8px; }
+.check-item a { justify-self: start; margin-left: 34px; display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border: 1px solid var(--teal); border-radius: 999px; text-decoration: none; }

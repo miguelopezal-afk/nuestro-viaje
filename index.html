@@ -9,12 +9,26 @@
     <meta name="apple-mobile-web-app-title" content="Nuestro Viaje" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>Nuestro Viaje</title>
+    <script>
+      // Clave de acceso: la pagina queda oculta hasta escribirla (una sola vez por celular).
+      try { if (localStorage.getItem('nv-ok') !== '1') throw 0; } catch (e) { document.documentElement.classList.add('locked'); }
+    </script>
     <link rel="manifest" href="manifest.json" />
     <link rel="apple-touch-icon" href="assets/icon-192.png" />
     <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <div class="lock" id="lock">
+      <form id="lockForm" class="lock-box">
+        <p class="section-label">Nuestro Viaje</p>
+        <h2>Escribe la clave de la familia</h2>
+        <input id="lockInput" type="password" inputmode="numeric" autocomplete="off" aria-label="Clave" placeholder="Clave" />
+        <p id="lockError" class="lock-error" hidden>Clave incorrecta. Intenta otra vez.</p>
+        <button type="submit" class="main-btn">Entrar</button>
+        <p class="muted lock-hint">Si no la tienes, pídesela a la familia.</p>
+      </form>
+    </div>
     <main class="app-shell">
       <section class="hero" aria-label="Cuenta regresiva del viaje">
         <img class="hero-image" src="assets/portada-familia.jpg" alt="La familia en el carro, lista para el viaje" />
@@ -34,8 +48,11 @@
         </div>
       </section>
 
+      <nav class="quick-nav" id="quickNav" aria-label="Secciones"></nav>
 
-      <section class="timeline" aria-label="Vuelos de Fabián">
+      <section class="panel today" id="hoy" aria-label="Hoy" hidden></section>
+
+      <section class="timeline" id="vuelos" aria-label="Vuelos de Fabián">
         <p class="section-label">Así empieza el viaje</p>
         <h2>Christofer y Fabián a Londres</h2>
         <p class="muted trip-ref">Christofer y Fabián vuelan juntos a Londres y regresan en fechas distintas.</p>
@@ -89,26 +106,68 @@
         </div>
       </section>
 
-      <section class="hotels" aria-label="Donde nos quedamos">
+      <section class="hotels" id="hoteles" aria-label="Donde nos quedamos">
         <p class="section-label">Dónde nos quedamos</p>
         <h2>Nuestros hoteles</h2>
         <div id="stayList" class="hotel-list"></div>
       </section>
 
-      <section class="itinerary" aria-label="Itinerario dia a dia">
+      <section class="itinerary" id="dias" aria-label="Itinerario dia a dia">
         <p class="section-label">Día a día</p>
         <h2>Navidad y Año Nuevo en Europa</h2>
         <p class="muted trip-ref">25 de diciembre de 2026 al 7 de enero de 2027</p>
         <div id="dayList" class="day-list"></div>
       </section>
 
-      <section class="recs" aria-label="Recomendaciones">
+      <section class="recs" id="lugares" aria-label="Recomendaciones">
         <p class="section-label">Qué ver</p>
         <h2>Recomendaciones en cada lugar</h2>
+        <p class="muted trip-ref">Toca una ciudad para abrir su mapa y sus recomendaciones.</p>
         <div id="recList" class="hotel-list"></div>
       </section>
 
-      <section class="info-panel" aria-label="Datos utiles">
+      <section class="panel" id="entradas" aria-label="Entradas por comprar">
+        <p class="section-label">Antes de que se agoten · <span data-count="entradas"></span></p>
+        <h2>Entradas por comprar</h2>
+        <p class="muted trip-ref">Marca lo que ya esté comprado. Las marcas se guardan solo en este celular.</p>
+        <div id="entradasList"></div>
+      </section>
+
+      <section class="panel" id="pendientes" aria-label="Pendientes">
+        <p class="section-label">Lo que falta · <span data-count="pendientes"></span></p>
+        <h2>Pendientes</h2>
+        <p class="muted trip-ref">Las marcas se guardan solo en este celular.</p>
+        <div id="pendientesList"></div>
+      </section>
+
+      <section class="panel" id="clima" aria-label="Clima y maleta">
+        <p class="section-label">Qué esperar</p>
+        <h2>Clima y maleta</h2>
+        <p class="muted trip-ref">Temperaturas normales de fin de diciembre y principios de enero.</p>
+        <div id="climaList" class="info-list"></div>
+        <p class="rec-tip"><b>Ojo:</b> el vuelo de ida del 25 no incluye maleta facturada. Todo va en cabina: en Iberia, una maleta de mano de 56 × 40 × 25 cm y hasta 10 kg, más un bolso pequeño por persona. La ropa más pesada, puesta.</p>
+        <p class="rec-sub">Lista de equipaje · <span data-count="equipaje"></span></p>
+        <div id="equipajeList"></div>
+      </section>
+
+      <section class="panel" id="moneda" aria-label="Convertidor de moneda">
+        <p class="section-label">¿Cuánto es en quetzales?</p>
+        <h2>Convertidor de moneda</h2>
+        <div class="fx">
+          <input id="fxAmount" type="number" inputmode="decimal" min="0" step="any" value="10" aria-label="Cantidad" />
+          <select id="fxFrom" aria-label="Moneda"></select>
+        </div>
+        <div id="fxOut" class="fx-out"></div>
+        <p id="fxNote" class="fx-note"></p>
+      </section>
+
+      <section class="panel" id="ayuda" aria-label="Emergencias y documentos">
+        <p class="section-label">Por si acaso</p>
+        <h2>Emergencias y documentos</h2>
+        <div id="ayudaList" class="info-list"></div>
+      </section>
+
+      <section class="info-panel" id="datos" aria-label="Datos utiles">
         <p class="section-label">Para tener a mano</p>
         <h2>Datos útiles</h2>
         <div id="infoList" class="info-list"></div>
@@ -119,6 +178,14 @@
         <p>En iPhone: abrir en Safari, tocar Compartir y elegir "Agregar a pantalla de inicio".</p>
       </section>
     </main>
+
+    <dialog id="taxiDialog" class="taxi-dialog">
+      <p class="taxi-hint">Muéstrale esta pantalla al taxista</p>
+      <p class="taxi-phrase" lang="und"></p>
+      <div class="taxi-lines"></div>
+      <a class="taxi-tel" hidden></a>
+      <button type="button" class="main-btn" data-close-dialog>Cerrar</button>
+    </dialog>
 
     <script src="assets/leaflet/leaflet.js"></script>
     <script src="app.js"></script>
