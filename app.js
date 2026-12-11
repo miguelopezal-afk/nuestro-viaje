@@ -494,7 +494,7 @@ const directionsUrl = (p, city) => `https://www.google.com/maps/dir/?api=1&desti
 // Colores oficiales de cada línea: [nombre, fondo, texto].
 const LN = {
   // Londres
-  picc: ['Piccadilly', '#003688', '#fff'], dist: ['District', '#00782a', '#fff'], circ: ['Circle', '#ffd300', '#1d1642'], north: ['Northern', '#111', '#fff'],
+  picc: ['Piccadilly', '#003688', '#fff'], dist: ['District', '#00782a', '#fff'], circ: ['Circle', '#ffd300', '#1d1642'], north: ['Northern', '#111', '#fff'], euro: ['Eurostar', '#0a1e5a', '#ffd200'], b74: ['Bus 74', '#dc241f', '#fff'], b9: ['Bus 9', '#dc241f', '#fff'],
   // París
   m1: ['M 1', '#ffcd00', '#1d1642'], m2: ['M 2', '#003ca6', '#fff'], m3: ['M 3', '#837902', '#fff'], m4: ['M 4', '#cf009e', '#fff'], m9: ['M 9', '#b6bd00', '#1d1642'],
   rerA: ['RER A', '#e2231a', '#fff'], rerB: ['RER B', '#5291ce', '#fff'], busFr: ['Bus', '#4a4a6a', '#fff'],
@@ -515,6 +515,7 @@ const transit = {
       '<b>Precio por viaje:</b> en zona 1, donde está casi todo, £3.10 en hora pico (lunes a viernes de 6:30 a 9:30 y de 16:00 a 19:00) y £3.00 el resto del tiempo. Si entran a la zona 2 (Camden, Stamford Bridge), £3.60 y £3.10.',
       '<b>Tope por día:</b> por más viajes que hagan, no pagan más de £8.90 al día en zonas 1 y 2, sumando metro y bus.',
       '<b>Bus rojo:</b> unas £1.75 por viaje (revisar), con transbordos gratis durante una hora. Solo se toca al subir y no aceptan efectivo.',
+      '<b>Buses útiles desde el hotel:</b> el 74 (parada Ashburn Gardens, sobre Cromwell Road) va a South Kensington, Harrods, Hyde Park Corner y Marble Arch. El 9 (frente a la estación High Street Kensington) va al Royal Albert Hall, Hyde Park Corner, Piccadilly Circus y Trafalgar Square. Desde el segundo piso se ve la ciudad. Están marcados con una B en el mapa.',
       '<b>Tarjeta Oyster:</b> solo vale la pena si su tarjeta cobra comisión en el extranjero. Cuesta £7 y se recarga en las máquinas; las tarifas son las mismas.',
       '<b>App:</b> TfL Go o Citymapper dicen qué tren tomar y avisan si una línea está cerrada.'
     ],
@@ -719,7 +720,10 @@ const stations = {
       { name: 'Tower Hill', lat: 51.50997, lng: -0.07655, lines: ['dist', 'circ'], note: 'Torre de Londres y Tower Bridge.' },
       { name: 'King’s Cross St Pancras', lat: 51.53066, lng: -0.12319, lines: ['picc'], note: 'Eurostar a París y andén 9¾.' },
       { name: 'Camden Town', lat: 51.53929, lng: -0.14274, lines: ['north'], note: 'Camden Market.' },
-      { name: 'Fulham Broadway', lat: 51.48008, lng: -0.19542, lines: ['dist'], note: 'Stamford Bridge (Chelsea).' }
+      { name: 'Fulham Broadway', lat: 51.48008, lng: -0.19542, lines: ['dist'], note: 'Stamford Bridge (Chelsea).' },
+      { name: 'St Pancras International', lat: 51.5318, lng: -0.1262, lines: ['euro'], note: 'De aquí sale el tren Eurostar a París el 26. Está pegada al metro King’s Cross St Pancras.', kind: 'R', q: 'St Pancras International, London' },
+      { name: 'Ashburn Gardens', lat: 51.4949, lng: -0.1853, lines: ['b74'], note: 'Parada de bus sobre Cromwell Road, a unos 4 min del hotel (posición aproximada). El 74 va a South Kensington, Knightsbridge (Harrods), Hyde Park Corner, Marble Arch y Baker Street.', kind: 'B', q: 'Ashburn Gardens bus stop, Cromwell Road, London' },
+      { name: 'High Street Kensington (bus)', lat: 51.5008, lng: -0.1921, lines: ['b9'], note: 'Frente a la estación de metro. El 9 pasa por el Royal Albert Hall, Knightsbridge, Hyde Park Corner, Green Park, Piccadilly Circus y Trafalgar Square.', kind: 'B', q: 'High Street Kensington Station bus stop, London' }
   ] },
   'Disneyland Paris': { q: ' RER, France', list: [
       { name: 'Val d’Europe', lat: 48.85494, lng: 2.7728, lines: ['rerA'], note: 'Centro comercial Val d’Europe y outlet La Vallée Village.', kind: 'R' }
@@ -779,6 +783,8 @@ const stations = {
   ] }
 };
 const stationKinds = { M: 'Metro', T: 'Tranvía', R: 'Tren', B: 'Bus' };
+// Tipos de estación que hay en el mapa de un lugar, en orden fijo (para la leyenda).
+const stationKindList = (place) => Object.keys(stationKinds).filter((k) => stations[place].list.some((s) => (s.kind || 'M') === k));
 
 const linePill = (k) => { const [name, bg, fg] = LN[k]; return `<span class="line-pill${k === 'mlR' ? ' line-pill-outline' : ''}" style="background:${bg};color:${fg}">${name}</span>`; };
 
@@ -901,7 +907,7 @@ function addStations(map, place, m) {
   entry.stationLayer = layer;
   entry.stationMarkers = st.list.map((s) => {
     const kind = s.kind || 'M';
-    const html = `<b>${stationKinds[kind]} · ${s.name}</b><br />${s.lines.map(linePill).join('')}<br />${s.note}<br /><a href="${directionsUrl({ q: s.name + st.q }, m.city)}" target="_blank" rel="noopener">Cómo llegar ↗</a>`;
+    const html = `<b>${stationKinds[kind]} · ${s.name}</b><br />${s.lines.map(linePill).join('')}<br />${s.note}<br /><a href="${directionsUrl({ q: s.q || s.name + st.q }, m.city)}" target="_blank" rel="noopener">Cómo llegar ↗</a>`;
     return L.marker([s.lat, s.lng], { icon: L.divIcon({ className: 'map-pin station', html: kind, iconSize: [20, 20], iconAnchor: [10, 10] }), zIndexOffset: -500, title: s.name }).bindPopup(html, popupOpts).addTo(layer);
   });
   layer.addTo(map);
@@ -1405,7 +1411,7 @@ function renderTrip() {
         </summary>
         <div class="rec-body">
         ${maps[r.place] ? `<p class="rec-sub">Mapa · toca un número para ver cómo llegar, o 📍 para ver dónde estás</p>
-        ${stations[r.place] ? `<p class="map-legend"><span class="map-pin station">M</span> Los cuadritos son estaciones (M metro, T tranvía, R tren, B bus): toca una para ver sus líneas. El botón 🚇 las oculta.</p>` : ''}
+        ${stations[r.place] ? `<p class="map-legend"><span class="map-pin station">${stationKindList(r.place)[0]}</span> Los cuadritos son estaciones (${stationKindList(r.place).map((k) => `${k} ${stationKinds[k].toLowerCase()}`).join(', ')}): toca una para ver sus líneas. El botón 🚇 las oculta.</p>` : ''}
         <div class="rec-map" data-place="${r.place}"></div>
         <p class="map-gps-note" data-place="${r.place}" hidden></p>
         ${maps[r.place].note ? `<p class="map-note">${maps[r.place].note}</p>` : ''}
