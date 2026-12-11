@@ -248,6 +248,7 @@ const recs = [
 const maps = {
   'Londres': {
     city: 'London',
+    label: 'Londres',
     hotels: [
       { name: 'London Marriott Hotel Kensington', lat: 51.4945, lng: -0.1915, q: 'London Marriott Hotel Kensington, 147c Cromwell Road, London SW5 0TH' }
     ],
@@ -278,6 +279,7 @@ const maps = {
   },
   'Disneyland Paris': {
     city: 'Disneyland Paris',
+    label: 'Disney',
     hotels: [
       { name: 'Les Villages Nature Paris', lat: 48.8290, lng: 2.8180, q: 'Villages Nature Paris' }
     ],
@@ -292,6 +294,7 @@ const maps = {
   },
   'París': {
     city: 'Paris',
+    label: 'París',
     hotels: [
       { name: 'Apartments du Louvre Le Marais (29–31 dic)', lat: 48.8636, lng: 2.3505, q: '4 Rue Étienne Marcel, 75002 Paris' },
       { name: 'Apartamento Campos Elíseos (31 dic)', lat: 48.8737, lng: 2.3100, q: '5 Rue de Courcelles, 75008 Paris' }
@@ -318,6 +321,7 @@ const maps = {
   },
   'Praga': {
     city: 'Praha',
+    label: 'Praga',
     hotels: [
       { name: 'Mamaison Residence Downtown Prague', lat: 50.0765, lng: 14.4262, q: 'Mamaison Residence Downtown Prague, Na Rybníčku 5, Praha' }
     ],
@@ -339,6 +343,7 @@ const maps = {
   },
   'Madrid': {
     city: 'Madrid',
+    label: 'Madrid',
     hotels: [],
     note: 'El hotel de Madrid todavía no está reservado: cuando lo tengan, lo agrego al mapa.',
     places: [
@@ -393,8 +398,99 @@ function initMaps() {
     m.hotels.forEach((h) => { pin(h, 'H', ' hotel'); points.push([h.lat, h.lng]); });
     m.places.forEach((p, i) => { pin(p, i + 1, ''); points.push([p.lat, p.lng]); });
     map.fitBounds(points, { padding: [18, 18] });
+    addGpsButton(map, el, m, L.latLngBounds(points));
   });
 }
+
+// GPS: punto azul con la ubicación de quien tiene el celular, en todos los mapas.
+const gps = { watchId: null, pos: null, acc: 0, maps: [] };
+
+function gpsNote(entry, text) {
+  entry.note.textContent = text || '';
+  entry.note.hidden = !text;
+}
+
+function addGpsButton(map, el, m, bounds) {
+  const note = el.parentElement.querySelector(`.map-gps-note[data-place="${el.dataset.place}"]`);
+  const entry = { map, m, bounds, note, dot: null, ring: null, wantCenter: false };
+  gps.maps.push(entry);
+
+  const control = L.control({ position: 'topright' });
+  control.onAdd = () => {
+    const btn = L.DomUtil.create('button', 'map-gps-btn');
+    btn.type = 'button';
+    btn.title = 'Ver dónde estoy';
+    btn.setAttribute('aria-label', 'Ver dónde estoy');
+    btn.textContent = '📍';
+    L.DomEvent.disableClickPropagation(btn);
+    L.DomEvent.on(btn, 'click', () => {
+      entry.wantCenter = true;
+      if (gps.pos) {
+        showPosition();
+      } else {
+        gpsNote(entry, 'Buscando tu ubicación…');
+      }
+      startGps();
+    });
+    return btn;
+  };
+  control.addTo(map);
+}
+
+function startGps() {
+  if (gps.watchId !== null) return;
+  if (!('geolocation' in navigator)) {
+    gps.maps.forEach((e) => { if (e.wantCenter) gpsNote(e, 'Este celular no permite usar la ubicación en la página.'); });
+    return;
+  }
+  gps.watchId = navigator.geolocation.watchPosition((p) => {
+    gps.pos = [p.coords.latitude, p.coords.longitude];
+    gps.acc = p.coords.accuracy || 0;
+    showPosition();
+  }, (err) => {
+    gps.watchId !== null && navigator.geolocation.clearWatch(gps.watchId);
+    gps.watchId = null;
+    const msg = err.code === 1
+      ? 'Para ver dónde estás, permite la ubicación. En iPhone: Ajustes → Privacidad y seguridad → Localización → Safari (o Sitios web de Safari) → Mientras se usa la app. Luego toca 📍 otra vez.'
+      : 'No se pudo encontrar tu ubicación. Revisa que la localización esté encendida y toca 📍 otra vez.';
+    gps.maps.forEach((e) => { if (e.wantCenter) { gpsNote(e, msg); e.wantCenter = false; } });
+  }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
+}
+
+function showPosition() {
+  if (!gps.pos) return;
+  gps.maps.forEach((e) => {
+    if (!e.dot) {
+      e.ring = L.circle(gps.pos, { radius: gps.acc, color: '#2a7de1', weight: 1, fillColor: '#2a7de1', fillOpacity: 0.12, interactive: false }).addTo(e.map);
+      e.dot = L.circleMarker(gps.pos, { radius: 8, color: 'white', weight: 3, fillColor: '#2a7de1', fillOpacity: 1 }).bindPopup('<b>Estás aquí</b>').addTo(e.map);
+    } else {
+      e.dot.setLatLng(gps.pos);
+      e.ring.setLatLng(gps.pos).setRadius(gps.acc);
+    }
+    if (!e.wantCenter) return;
+    e.wantCenter = false;
+    const km = e.map.distance(gps.pos, e.bounds.getCenter()) / 1000;
+    if (e.bounds.pad(0.5).contains(gps.pos) || km < 30) {
+      gpsNote(e, '');
+      e.map.setView(gps.pos, Math.max(e.map.getZoom(), 15));
+    } else {
+      const lejos = km >= 100 ? Math.round(km / 100) * 100 : Math.round(km);
+      gpsNote(e, `Ahora estás a unos ${lejos.toLocaleString('es')} km de ${e.m.label || e.m.city}. Cuando estén allá, el punto azul te muestra dónde estás.`);
+    }
+  });
+}
+
+// Ahorrar batería: apagar el GPS cuando la app no está en pantalla.
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && gps.watchId !== null) {
+    navigator.geolocation.clearWatch(gps.watchId);
+    gps.watchId = null;
+    gps.resume = true;
+  } else if (!document.hidden && gps.resume) {
+    gps.resume = false;
+    startGps();
+  }
+});
 
 const info = [
   { label: 'Viajeros', value: '6 en total, 4 adultos y 2 niños. Adultos: Miguel, Krystel, Christofer y Fabián. Niños: Santiago y José Joaquín. Christofer y Fabián se adelantan a Londres el 21 de diciembre.' },
@@ -433,8 +529,9 @@ function renderTrip() {
         ${r.photo ? `<img class="rec-photo" src="${r.photo}" alt="${r.place}" />` : ''}
         <span class="hotel-city">${r.who}</span>
         <span class="hotel-name">${r.place}</span>
-        ${maps[r.place] ? `<p class="rec-sub">Mapa · toca un número para ver cómo llegar</p>
+        ${maps[r.place] ? `<p class="rec-sub">Mapa · toca un número para ver cómo llegar, o 📍 para ver dónde estás</p>
         <div class="rec-map" data-place="${r.place}"></div>
+        <p class="map-gps-note" data-place="${r.place}" hidden></p>
         ${maps[r.place].note ? `<p class="map-note">${maps[r.place].note}</p>` : ''}
         <details class="map-details"><summary>Lista de lugares del mapa</summary><ul class="map-list">${mapListHtml(maps[r.place])}</ul></details>` : ''}
         ${r.nearby ? `<p class="rec-sub">Desde nuestro hotel · ${r.hotel}</p><ul class="rec-nearby">${r.nearby.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''}
