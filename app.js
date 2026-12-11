@@ -39,10 +39,10 @@ const itinerary = [
   { day: 3, date: 'Dom 27 dic · Disneyland Paris', title: 'Día de Disney', text: 'Primer día completo en los parques.', plan: ['Llegar a la apertura y empezar por Fantasyland: Peter Pan, Dumbo e It’s a Small World.', 'Adventureland: Piratas del Caribe. Frontierland: Big Thunder Mountain.', 'En la tarde, el desfile de Navidad por Main Street.', 'En la noche, el espectáculo de fuegos artificiales frente al castillo.'] },
   { day: 4, date: 'Lun 28 dic · Disneyland Paris', title: 'Día de Disney', text: 'Segundo día en los parques.', plan: ['Mañana en el segundo parque (Walt Disney Studios): Ratatouille, Avengers y Toy Story.', 'Tarde de regreso en Disneyland Park: Discoveryland (Buzz Lightyear, Star Wars Hyperspace Mountain) y repetir las favoritas.', 'Fotos con personajes y compras de recuerdos.'] },
   { day: 5, date: 'Mar 29 dic · Disney → París', title: 'Nos mudamos al centro', text: 'Última mañana en Disney y traslado al hotel en el centro de París.', plan: ['Última mañana en Disney o una comida con personajes.', 'Traslado al centro de París (el tren RER A llega directo en unos 40 min).', 'Al atardecer, subir a la Torre Eiffel (boletos comprados antes).', 'En la noche, ver el centelleo de la torre desde Trocadero y las luces de los Campos Elíseos.', 'Ojo: el Louvre cierra los martes.'] },
-  { day: 6, date: 'Mié 30 dic · París', title: 'París en el centro', text: 'Día completo para recorrer la ciudad.', plan: ['Mañana: Louvre con entradas compradas y paseo por el Jardín de las Tullerías.', 'Mediodía: Notre-Dame, la Sainte-Chapelle y un crepe en la Île de la Cité.', 'Tarde: árbol de Navidad de las Galerías Lafayette y su terraza con vista.', 'Noche: paseo en barco por el Sena con la ciudad iluminada.', 'Dejar las maletas listas: mañana vuelo temprano.'] },
-  { day: 7, date: 'Jue 31 dic · París → Praga', title: 'Fin de año en Praga', text: 'Vuelo por la mañana de París a Praga. Recibimos el 2027 allá.', plan: ['Salir temprano a CDG para el vuelo de la mañana.', 'Llegando, dejar maletas en el hotel y caminar a la Plaza de la Ciudad Vieja.', 'Ver el Reloj Astronómico a la hora en punto y recorrer el mercado de Navidad.', 'Cena temprano y ver los fuegos de medianoche desde un mirador, lejos de las multitudes.'] },
-  { day: 8, date: 'Vie 1 ene · Praga', title: '¡Feliz Año Nuevo!', text: 'Primer día del año en Praga. El regreso de Christofer (1 ene) está pendiente de cambio.', plan: ['Mañana tranquila: muchos lugares abren tarde el 1 de enero.', 'Cruzar el Puente de Carlos y pasear por Malá Strana.', 'Probar el trdelník y un chocolate caliente en el mercado.', 'Revisar el cambio del vuelo de Christofer.'] },
-  { day: 9, date: 'Sáb 2 ene · Praga', title: 'Praga', text: 'Día en Praga.', plan: ['Castillo de Praga: Catedral de San Vito y el Callejón del Oro.', 'Cambio de guardia en la entrada del castillo al mediodía.', 'Bajar caminando por Malá Strana y subir en funicular al mirador de Petřín.', 'Cena checa: goulash o svíčková.'] },
+  { day: 6, date: 'Mié 30 dic · París', title: 'París en el centro', text: 'Día completo para recorrer la ciudad.', plan: ['Mañana: Louvre con entradas compradas y paseo por el Jardín de las Tullerías.', 'Mediodía: Notre-Dame, la Sainte-Chapelle y un crepe en la Île de la Cité.', 'Tarde: árbol de Navidad de las Galerías Lafayette y su terraza con vista.', 'Noche: paseo en barco por el Sena con la ciudad iluminada.', 'Dejar las maletas listas: mañana nos cambiamos al apartamento de los Campos Elíseos.'] },
+  { day: 7, date: 'Jue 31 dic · París', title: 'Fin de año en París', text: 'Nos cambiamos al apartamento de los Campos Elíseos y recibimos el 2027 en París, junto al Arco del Triunfo.', plan: ['Salir del apartamento del Louvre antes de las 10:00; pedir que nos guarden las maletas hasta la tarde.', 'Entrada al apartamento de los Campos Elíseos entre las 15:00 y las 22:00.', 'Tarde: Arco del Triunfo y paseo por los Campos Elíseos con las luces de Navidad.', 'Cena temprano cerca del apartamento (reservar: esa noche muchos restaurantes tienen menú especial).', 'Medianoche: espectáculo de luces y fuegos en el Arco del Triunfo. Con los niños, mejor verlo desde una calle lateral, no en plena avenida.'] },
+  { day: 8, date: 'Vie 1 ene · París → Praga', title: '¡Feliz Año Nuevo!', text: 'Primer día del 2027. Salida del apartamento antes de las 11:00 y vuelo de París a Praga. El regreso de Christofer (1 ene) está pendiente de cambio.', plan: ['Mañana tranquila y maletas listas antes de las 11:00.', 'Al aeropuerto CDG para el vuelo a Praga (por comprar).', 'Llegando, entrar al Mamaison y caminar a la Plaza de la Ciudad Vieja: Reloj Astronómico y mercado de Navidad.', 'Probar el trdelník y un chocolate caliente en el mercado.', 'Revisar el cambio del vuelo de Christofer.'] },
+  { day: 9, date: 'Sáb 2 ene · Praga', title: 'Praga', text: 'Día en Praga.', plan: ['Castillo de Praga: Catedral de San Vito y el Callejón del Oro.', 'Cambio de guardia en la entrada del castillo al mediodía.', 'Bajar caminando por Malá Strana, cruzar el Puente de Carlos y subir en funicular al mirador de Petřín.', 'Cena checa: goulash o svíčková.'] },
   { day: 10, date: 'Dom 3 ene · Praga → Madrid', title: 'Último día en Praga', text: 'Mañana en Praga y vuelo en la tarde a Madrid.', plan: ['Puente de Carlos muy temprano, casi vacío, para las fotos.', 'Último paseo por el mercado de Navidad y compras de recuerdos.', 'En la tarde, al aeropuerto para el vuelo a Madrid.'] },
   { day: 11, date: 'Lun 4 ene · Madrid', title: 'Madrid', text: 'Primer día completo en Madrid.', plan: ['Parque del Retiro: botes en el lago y el Palacio de Cristal.', 'Puerta de Alcalá y la Plaza de Cibeles.', 'Tarde: Puerta del Sol, el oso y el madroño, y la Plaza Mayor.', 'Chocolate con churros en San Ginés.'] },
   { day: 12, date: 'Mar 5 ene · Madrid', title: 'Cabalgata de Reyes', text: 'Día en Madrid y, por la tarde, la Cabalgata de Reyes.', plan: ['Mañana: Palacio Real y la Catedral de la Almudena.', 'Mediodía: Mercado de San Miguel para comer de todo un poco.', 'Tarde: Cabalgata de Reyes; llegar temprano para encontrar buen lugar para los niños.'] },
@@ -53,8 +53,9 @@ const itinerary = [
 const stays = [
   { city: 'Londres · Christofer y Fabián', dates: '22 al 26 dic', nights: '4 noches', name: 'London Marriott Hotel Kensington', addr: '147c Cromwell Road, Kensington y Chelsea, Londres SW5 0TH', tel: '+44 20 7973 1000', hours: 'Entrada desde las 15:00 · salida antes de las 12:00' },
   { city: 'Disneyland Paris', dates: '26 al 29 dic', nights: '3 noches', name: 'Les Villages Nature Paris', addr: 'Paquete hotel + entradas · 1 habitación para 6 (4 adultos y 2 niños)', hours: 'Entradas: 3 días, 2 parques (Disneyland Park y Walt Disney Studios)' },
-  { city: 'Centro de París', dates: '29 al 31 dic', nights: '2 noches', name: 'Apartments Du Louvre - Le Marais', addr: '4 Rue Etienne Marcel, 2º distrito, 75002 París', tel: '+33 1 88 40 13 85', hours: 'Entrada desde las 15:00 · salida antes de las 10:00' },
-  { city: 'Praga', dates: '31 dic al 3 ene', nights: '3 noches · Año Nuevo', name: 'Mamaison Residence Downtown Prague', addr: 'Na Rybníčku 5, 120 00 Praga', tel: '+420 221 022 102', hours: 'Entrada desde las 15:00 · salida antes de las 12:00' },
+  { city: 'Centro de París', dates: '29 al 31 dic', nights: '2 noches', name: 'Apartments Du Louvre - Le Marais', addr: '4 Rue Etienne Marcel, 2º distrito, 75002 París', tel: '+33 1 88 40 13 85', hours: 'Entrada de 15:00 a 18:00 · salida antes de las 10:00' },
+  { city: 'París · Año Nuevo', dates: '31 dic al 1 ene', nights: '1 noche', name: 'Champs Elysée Arc de Triomphe 2 Bedroom Apartment', addr: '5 Rue de Courcelles, 8º distrito, 75008 París', hours: 'Entrada de 15:00 a 22:00 · salida antes de las 11:00' },
+  { city: 'Praga', dates: '31 dic al 3 ene', nights: 'llegamos el 1 ene', name: 'Mamaison Residence Downtown Prague', addr: 'Na Rybníčku 5, 120 00 Praga', tel: '+420 221 022 102', hours: 'Entrada desde las 15:00 · salida antes de las 12:00' },
   { city: 'Madrid', dates: '3 al 7 ene', nights: '4 noches · regreso a casa', pending: 'Hotel por reservar' }
 ];
 
@@ -118,13 +119,14 @@ const recs = [
   },
   {
     photo: 'assets/foto-paris.jpg',
-    place: 'París', who: 'Todos · 29 al 31 dic',
+    place: 'París', who: 'Todos · 29 dic al 1 ene · Año Nuevo',
     items: [
       '<b>Torre Eiffel:</b> subir con boletos comprados en línea (se agotan); en la noche ver el centelleo de luces cada hora en punto desde Trocadero.',
       '<b>Louvre:</b> la Mona Lisa, la Venus de Milo y las antigüedades egipcias; entrada con horario reservada. Cierra los martes, así que el 30.',
       '<b>Jardín de las Tullerías:</b> entre el Louvre y la Plaza de la Concordia; en diciembre suele haber feria con rueda de la fortuna.',
       '<b>Île de la Cité:</b> Notre-Dame, ya reabierta (entrada gratis, mejor con reserva), y los vitrales de la Sainte-Chapelle.',
       '<b>Barco por el Sena:</b> Bateaux Mouches o Vedettes du Pont Neuf, mejor al atardecer o de noche con la ciudad iluminada.',
+      '<b>Año Nuevo en los Campos Elíseos:</b> la noche del 31 hay espectáculo de luces proyectadas en el Arco del Triunfo y fuegos artificiales a medianoche. Es gratis pero se llena muchísimo; con los niños, lleguen temprano y quédense en una orilla, cerca de la salida hacia el apartamento.',
       '<b>Campos Elíseos y Arco del Triunfo:</b> caminar con las luces de Navidad y subir al arco para ver la avenida y la Torre Eiffel.',
       '<b>Montmartre:</b> la basílica del Sacré-Cœur con vista a todo París, la Plaza del Tertre con los pintores y el funicular.',
       '<b>Galerías Lafayette:</b> el árbol de Navidad bajo la cúpula, las vitrinas animadas y la terraza gratis con vista.',
@@ -138,13 +140,21 @@ const recs = [
       '<b>Rue Montorgueil:</b> a 2 minutos, la calle de mercado más rica de París: panaderías, quesos, crepes y la pastelería Stohrer, la más antigua de la ciudad. Perfecta para el desayuno.',
       '<b>Metro:</b> Châtelet–Les Halles es la estación más conectada de París. Línea 1 a los Campos Elíseos y el Arco del Triunfo; línea 4 a Montmartre; RER C desde Saint-Michel a la Torre Eiffel.',
       '<b>Galerías Lafayette:</b> 20 minutos caminando por la Ópera, o línea 7 (metro Chaussée d’Antin).',
-      '<b>A CDG el 31:</b> el RER B sale directo de Châtelet–Les Halles al aeropuerto en 35–45 minutos. Con 6 personas y maletas, un taxi o van (unos 55–65 € tarifa fija) puede ser más cómodo a esa hora.'
+      '<b>Al apartamento de los Campos Elíseos el 31:</b> con 6 personas y maletas, lo más cómodo es un taxi o van (unos 15–20 minutos). En metro, la línea 1 va de Châtelet a Franklin D. Roosevelt y de ahí son unos 10 minutos a pie.'
     ],
-    tip: 'El metro es la forma más rápida de moverse; compren boletos en las máquinas o usen la app de RATP. Cuidado con los carteristas en el metro, en la Torre Eiffel y en Montmartre. Muchos museos son gratis para menores de 18.'
+    hotel2: 'Champs Elysée Arc de Triomphe Apartment · 5 Rue de Courcelles, 8º distrito (31 dic)',
+    nearby2: [
+      '<b>Ubicación:</b> a pocas cuadras de los Campos Elíseos, perfecto para Año Nuevo: después de los fuegos se regresa caminando.',
+      '<b>Caminando:</b> los Campos Elíseos (unos 10 min), el Arco del Triunfo (unos 20 min) y el Parque Monceau, con juegos para los niños (unos 10 min, subiendo por la misma Rue de Courcelles).',
+      '<b>Metro:</b> Saint-Philippe-du-Roule (línea 9) y Miromesnil (líneas 9 y 13) quedan a pocos minutos. La noche del 31 cierran algunas estaciones cerca de los Campos Elíseos.',
+      '<b>Galerías Lafayette:</b> unos 20 minutos caminando por el Boulevard Haussmann, por si quieren ir el 31 en la mañana.',
+      '<b>A CDG el 1 de enero:</b> con 6 personas y maletas, un taxi o van (unos 55–65 € tarifa fija, 45 minutos). Salida del apartamento antes de las 11:00.'
+    ],
+    tip: 'El metro es la forma más rápida de moverse; compren boletos en las máquinas o usen la app de RATP. Cuidado con los carteristas en el metro, en la Torre Eiffel y en Montmartre. Muchos museos son gratis para menores de 18. El 1 de enero casi todos los museos y muchas tiendas cierran.'
   },
   {
     photo: 'assets/foto-praga.jpg',
-    place: 'Praga', who: 'Todos · 31 dic al 3 ene',
+    place: 'Praga', who: 'Todos · 1 al 3 ene',
     items: [
       '<b>Plaza de la Ciudad Vieja:</b> el Reloj Astronómico (show cada hora en punto), la iglesia de Týn y el mercado de Navidad con su árbol gigante.',
       '<b>Puente de Carlos:</b> el puente de las estatuas; ir muy temprano para las fotos sin gente y tocar la estatua de San Juan Nepomuceno para la suerte.',
@@ -162,11 +172,11 @@ const recs = [
       '<b>Metro y tranvía:</b> la estación I. P. Pavlova (línea C) y la parada Karlovo náměstí están a 5 minutos. Compren boletos de 24 o 72 horas; sirven para metro, tranvía y bus.',
       '<b>Caminando:</b> Plaza de Wenceslao y su mercado de Navidad (10 min), Plaza de la Ciudad Vieja y el Reloj Astronómico (20 min), Puente de Carlos (25 min).',
       '<b>Al castillo:</b> el tranvía 22 desde Karlovo náměstí sube hasta la parada Pražský hrad; así se ahorran la cuesta y bajan caminando por Malá Strana.',
-      '<b>Fin de año con los niños:</b> la fortaleza de Vyšehrad está a 15 minutos caminando al sur del hotel. Es un mirador alto, tranquilo y lejos del tumulto del centro para ver los fuegos de medianoche sobre el río.',
+      '<b>Vyšehrad:</b> la fortaleza está a 15 minutos caminando al sur del hotel; un mirador alto y tranquilo sobre el río, con parque para los niños.',
       '<b>Para comer cerca:</b> la zona de Vinohrady, a 10 minutos, tiene muchos restaurantes y cafés buenos y menos turísticos que el centro.',
       '<b>Al aeropuerto el 3:</b> taxi o Uber, unos 30–40 minutos; con 6 personas y maletas, pidan una van. Dejen las maletas en el hotel por la mañana y paseen hasta la hora de salir.'
     ],
-    tip: 'La moneda es la corona checa, no el euro: paguen con tarjeta o cambien en casas de cambio confiables, nunca en la calle. La noche del 31 el centro se llena y hay cohetes por todos lados; con los niños, mejor un mirador como Letná o Petřín. El 1 de enero muchos lugares abren tarde o cierran. Hace mucho frío: ropa térmica.'
+    tip: 'La moneda es la corona checa, no el euro: paguen con tarjeta o cambien en casas de cambio confiables, nunca en la calle. El 1 de enero, cuando llegamos, muchos lugares abren tarde o cierran, pero los mercados de Navidad siguen abiertos. Hace mucho frío: ropa térmica.'
   },
   {
     photo: 'assets/foto-madrid.jpg',
@@ -197,7 +207,7 @@ const info = [
   { label: 'Viajeros', value: '6 en total, 4 adultos y 2 niños. Adultos: Miguel, Krystel, Christofer y Fabián. Niños: Santiago y José Joaquín. Christofer y Fabián se adelantan a Londres el 21 de diciembre.' },
   { label: 'Check-in', value: 'En línea en iberia.com, se abre 24 h antes de cada vuelo', href: 'https://www.iberia.com' },
   { label: 'Equipaje', value: 'Ida 25 dic: sin maleta facturada (0PC). Vuelta 7 ene: 1 maleta facturada por persona (1PC)' },
-  { label: 'Pendiente', value: 'Boletos de Londres a París de Christofer y Fabián (26 dic), cambiar el vuelo de regreso de Christofer (1 ene), hotel de Madrid, detalles del vuelo París CDG → Praga (31 dic en la mañana) y vuelo Praga → Madrid (3 ene en la tarde)' },
+  { label: 'Pendiente', value: 'Boletos de Londres a París de Christofer y Fabián (26 dic), cambiar el vuelo de regreso de Christofer (1 ene), hotel de Madrid, vuelo París CDG → Praga (ahora el 1 ene), avisar al Mamaison de Praga que llegamos el 1 de enero (la reserva empieza el 31: que no la cancelen por no llegar esa noche) y vuelo Praga → Madrid (3 ene en la tarde)' },
   { label: 'Agencia', value: 'Town Tkt Office · Av. La Reforma 8-60 zona 9, Edificio Galerías Reforma · Tel. 2202-4949', href: 'tel:+50222024949' }
 ];
 
@@ -231,6 +241,7 @@ function renderTrip() {
         <span class="hotel-city">${r.who}</span>
         <span class="hotel-name">${r.place}</span>
         ${r.nearby ? `<p class="rec-sub">Desde nuestro hotel · ${r.hotel}</p><ul class="rec-nearby">${r.nearby.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''}
+        ${r.nearby2 ? `<p class="rec-sub">Desde nuestro hotel · ${r.hotel2}</p><ul class="rec-nearby">${r.nearby2.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''}
         <p class="rec-sub">Qué ver y hacer</p>
         <ul>${r.items.map((it) => `<li>${it}</li>`).join('')}</ul>
         <p class="rec-tip"><b>Ojo:</b> ${r.tip}</p>
