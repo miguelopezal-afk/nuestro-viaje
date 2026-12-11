@@ -27,7 +27,7 @@ function updateCountdown() {
 
   if (distance <= 0) {
     countdownEl.hidden = true;
-    departedNote.hidden = false;
+    departedNote.hidden = !departedNote.textContent;
     kicker.textContent = 'Nuestra Navidad en Europa ya comenzó';
   }
 }
@@ -547,6 +547,7 @@ function initMap(el) {
     el.hidden = true;
     return;
   }
+  if (el.offsetParent === null) return; // pestaña oculta: se crea al mostrarla
   if (mapEntries[place]) {
     mapEntries[place].map.invalidateSize();
     return;
@@ -575,7 +576,10 @@ function openPlace(place, scroll) {
   const card = document.getElementById(`lugar-${slug(place)}`);
   if (!card) return;
   card.open = true;
-  if (scroll) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (!scroll) return;
+  setTab('lugares', true);
+  initMap(card.querySelector('.rec-map'));
+  card.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 // GPS: punto azul con la ubicación de quien tiene el celular, en todos los mapas.
@@ -683,22 +687,78 @@ function stayActionsHtml(h) {
   return `<div class="hotel-actions"><a class="chip-btn" href="${directionsUrl(h, '')}" target="_blank" rel="noopener">Cómo llegar</a><button type="button" class="chip-btn" data-taxi="${i}">Mostrar al taxista</button></div>`;
 }
 
-// ---------- Modo "Hoy": durante el viaje, el plan del día va arriba ----------
+// ---------- "Hoy": antes del viaje, cómo vamos; durante el viaje, el plan del día ----------
+function daysUntil(iso, fromIso) {
+  const [y1, m1, d1] = fromIso.split('-').map(Number);
+  const [y2, m2, d2] = iso.split('-').map(Number);
+  return Math.round((new Date(y2, m2 - 1, d2) - new Date(y1, m1 - 1, d1)) / 86400000);
+}
+
+function progressHtml() {
+  const rows = [
+    { id: 'pendientes', label: 'Pendientes', items: pendientes },
+    { id: 'entradas', label: 'Entradas por comprar', items: entradas.flatMap((g) => g.items) },
+    { id: 'clima', label: 'Maleta', items: equipaje }
+  ];
+  return `<div class="progress-list">${rows.map((r) => {
+    const done = r.items.filter(isChecked).length;
+    return `<button type="button" class="progress-row" data-goto="${r.id}">
+      <span class="progress-label">${r.label}</span><span class="progress-count">${done} de ${r.items.length}</span>
+      <span class="progress-bar"><i style="width:${Math.round((done / r.items.length) * 100)}%"></i></span>
+    </button>`;
+  }).join('')}</div>`;
+}
+
 function renderToday() {
   const section = document.getElementById('hoy');
   const t = todayIso();
   const onTrip = t >= TRIP_FIRST && t <= TRIP_LAST;
   document.body.classList.toggle('on-trip', onTrip);
-  section.hidden = !onTrip;
-  if (!onTrip) return null;
 
   const [y, mo, d] = t.split('-').map(Number);
   const longDate = new Date(y, mo - 1, d).toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' });
+  const plural = (n, one, many) => (n === 1 ? one : many);
+
+  if (t > TRIP_LAST) {
+    section.innerHTML = `
+      <p class="section-label">Hoy · ${longDate}</p>
+      <h2>¡Ya volvimos!</h2>
+      <p class="muted trip-ref">El viaje terminó el 7 de enero. Aquí queda todo guardado de recuerdo.</p>`;
+    return null;
+  }
+
+  if (!onTrip) {
+    const first = daysUntil(TRIP_FIRST, t);
+    const rest = daysUntil('2026-12-25', t);
+    const next = pendientes.filter((it) => !isChecked(it)).slice(0, 3);
+    section.innerHTML = `
+      <p class="section-label">Hoy · ${longDate}</p>
+      <h2>Preparando el viaje</h2>
+      <div class="stat-row">
+        <div class="stat"><strong>${first}</strong><span>${plural(first, 'día', 'días')} para que salgan Christofer y Fabián</span><em>Lun 21 dic · 6:15 PM</em></div>
+        <div class="stat"><strong>${rest}</strong><span>${plural(rest, 'día', 'días')} para que salgamos los demás</span><em>Vie 25 dic · 6:15 PM</em></div>
+      </div>
+      <p class="rec-sub">Cómo vamos</p>
+      ${progressHtml()}
+      ${next.length ? `<p class="rec-sub">Lo próximo por hacer</p>
+      <ul class="next-list">${next.map((it) => `<li><b>${it.title}</b><span>${it.text}</span></li>`).join('')}</ul>
+      <button type="button" class="main-btn" data-goto="pendientes">Ver todos los pendientes</button>` : '<p class="rec-tip">¡Todos los pendientes están listos!</p>'}`;
+    return null;
+  }
+
   const todays = itinerary.filter((it) => (it.day === '★' ? t <= '2026-12-26' : dayIso(it.day) === t));
   const tomorrowIso = isoOf(new Date(y, mo - 1, d + 1));
   const tomorrow = itinerary.find((it) => it.day !== '★' && dayIso(it.day) === tomorrowIso);
   const tonight = stays.filter((h) => h.from <= t && t < h.to);
   const place = todays.map((it) => dayPlace[it.day]).filter(Boolean).pop() || null;
+  const restDays = daysUntil('2026-12-25', t);
+
+  // Nota de la portada durante el viaje.
+  const note = document.getElementById('departedNote');
+  const dayNumber = daysUntil(t, '2026-12-25') + 1;
+  note.textContent = restDays > 0
+    ? `Christofer y Fabián ya están de viaje. Los demás salimos en ${restDays} ${plural(restDays, 'día', 'días')}.`
+    : `Día ${dayNumber} de 14${dayPlace[dayNumber] ? ` · ${dayPlace[dayNumber] === 'Disneyland Paris' ? 'Disney' : dayPlace[dayNumber]}` : ''}`;
 
   const dayHtml = (it) => {
     // La tarjeta de Londres trae una línea por día ("23 dic: ..."): mostrar solo la de hoy.
@@ -715,7 +775,7 @@ function renderToday() {
   section.innerHTML = `
     <p class="section-label">Hoy · ${longDate}</p>
     <h2>${todays.length ? todays[todays.length - 1].title : 'Día de viaje'}</h2>
-    <div class="day-list">${todays.map(dayHtml).join('')}</div>
+    <div class="day-list plain">${todays.map(dayHtml).join('')}</div>
     ${tonight.length ? `<p class="rec-sub">Esta noche dormimos en</p>
     <div class="hotel-list">${tonight.map((h) => `<article class="hotel-card${h.pending ? ' pending' : ''}">
       <span class="hotel-city">${h.city}</span>
@@ -726,26 +786,66 @@ function renderToday() {
     <div class="today-actions">
       ${place ? `<button type="button" class="main-btn" data-open-place="${place}">Mapa y lugares de ${place === 'Disneyland Paris' ? 'Disney' : place}</button>` : ''}
       ${tomorrow ? `<p class="today-next"><b>Mañana:</b> ${tomorrow.title} · ${tomorrow.date}</p>` : ''}
+      ${restDays > 0 ? `<p class="today-next"><b>Los demás:</b> salimos en ${restDays} ${plural(restDays, 'día', 'días')}, el viernes 25.</p>` : ''}
     </div>`;
   return place;
 }
 
-// ---------- Menú fijo para saltar entre secciones ----------
-function renderNav(onTrip) {
+// ---------- Pestañas ----------
+const icon = (paths) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+const tabs = [
+  { id: 'hoy', label: 'Hoy', icon: icon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'), chips: [] },
+  { id: 'viaje', label: 'Viaje', icon: icon('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'), chips: [{ id: 'dias', label: 'Día a día' }, { id: 'hoteles', label: 'Hoteles' }, { id: 'vuelos', label: 'Vuelos' }] },
+  { id: 'lugares', label: 'Lugares', icon: icon('<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>'), chips: recs.map((r) => ({ place: r.place, label: r.place === 'Disneyland Paris' ? 'Disney' : r.place })) },
+  { id: 'listas', label: 'Listas', icon: icon('<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'), chips: [{ id: 'pendientes', label: 'Pendientes' }, { id: 'entradas', label: 'Entradas' }, { id: 'clima', label: 'Clima y maleta' }] },
+  { id: 'ayuda', label: 'Ayuda', icon: icon('<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M4.93 4.93l4.24 4.24M14.83 14.83l4.24 4.24M14.83 9.17l4.24-4.24M4.93 19.07l4.24-4.24"/>'), chips: [{ id: 'moneda', label: 'Moneda' }, { id: 'ayuda', label: 'Emergencias' }, { id: 'datos', label: 'Datos útiles' }] }
+];
+let currentTab = null;
+
+function updateBadge() {
+  const badge = document.querySelector('#tabBar [data-badge="listas"]');
+  if (!badge) return;
+  const left = pendientes.filter((it) => !isChecked(it)).length;
+  badge.textContent = left;
+  badge.hidden = left === 0;
+}
+
+function renderTabBar() {
+  document.getElementById('tabBar').innerHTML = tabs.map((tb) => `
+    <button type="button" data-tab-btn="${tb.id}">${tb.icon}<span>${tb.label}</span>${tb.id === 'listas' ? '<b class="tab-badge" data-badge="listas" hidden></b>' : ''}</button>`).join('');
+  updateBadge();
+}
+
+function setTab(id, keepScroll) {
+  const tb = tabs.find((x) => x.id === id) || tabs[0];
+  if (tb.id === currentTab) return;
+  currentTab = tb.id;
+  document.body.dataset.tab = tb.id;
+  document.querySelectorAll('[data-tab]').forEach((el) => el.classList.toggle('tab-off', el.dataset.tab !== tb.id));
+  document.querySelectorAll('#tabBar [data-tab-btn]').forEach((btn) => {
+    if (btn.dataset.tabBtn === tb.id) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
+  });
   const nav = document.getElementById('quickNav');
-  const items = [
-    ...(onTrip ? [{ id: 'hoy', label: 'Hoy' }] : []),
-    { id: 'dias', label: 'Día a día' },
-    { id: 'hoteles', label: 'Hoteles' },
-    { id: 'vuelos', label: 'Vuelos' },
-    ...recs.map((r) => ({ place: r.place, label: r.place === 'Disneyland Paris' ? 'Disney' : r.place })),
-    { id: 'entradas', label: 'Entradas' },
-    { id: 'pendientes', label: 'Pendientes' },
-    { id: 'clima', label: 'Clima y maleta' },
-    { id: 'moneda', label: 'Moneda' },
-    { id: 'ayuda', label: 'Emergencias' }
-  ];
-  nav.innerHTML = items.map((it) => `<button type="button" ${it.place ? `data-open-place="${it.place}"` : `data-goto="${it.id}"`}>${it.label}</button>`).join('');
+  nav.hidden = tb.chips.length === 0;
+  nav.innerHTML = tb.chips.map((c) => `<button type="button" ${c.place ? `data-open-place="${c.place}"` : `data-goto="${c.id}"`}>${c.label}</button>`).join('');
+  if (window.location.hash !== `#${tb.id}`) window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#${tb.id}`);
+  if (!keepScroll) window.scrollTo(0, 0);
+  // Los mapas de tarjetas ya abiertas se crean al mostrarse la pestaña.
+  if (tb.id === 'lugares') document.querySelectorAll('details.rec-card[open] .rec-map').forEach(initMap);
+}
+
+function goTo(sectionId) {
+  const target = document.getElementById(sectionId);
+  if (!target) return;
+  setTab(target.dataset.tab, true);
+  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function initTabs() {
+  renderTabBar();
+  const fromHash = () => window.location.hash.slice(1);
+  setTab(tabs.some((x) => x.id === fromHash()) ? fromHash() : 'hoy');
+  window.addEventListener('hashchange', () => setTab(fromHash()));
 }
 
 // ---------- Listas con casillas ----------
@@ -895,7 +995,6 @@ function renderTrip() {
 
   const today = todayIso();
   const todayPlace = renderToday();
-  renderNav(todayPlace !== null || document.body.classList.contains('on-trip'));
 
   stayList.innerHTML = stays.map((h) => `
     <article class="hotel-card${h.pending ? ' pending' : ''}">
@@ -907,8 +1006,9 @@ function renderTrip() {
 
   dayList.innerHTML = itinerary.map((d) => {
     const isToday = d.day !== '★' && dayIso(d.day) === today;
+    const isPast = today <= TRIP_LAST && (d.day === '★' ? today > '2026-12-26' : dayIso(d.day) < today);
     return `
-    <article class="day-card${d.free ? ' free' : ''}${isToday ? ' today' : ''}" data-day="${d.day}">
+    <article class="day-card${d.free ? ' free' : ''}${isToday ? ' today' : ''}${isPast ? ' past' : ''}" data-day="${d.day}">
       <span class="day-date">${d.date}${isToday ? ' <b class="today-badge">Hoy</b>' : ''}</span>
       <span class="day-title">${d.title}</span>
       <p class="day-text">${d.text}</p>
@@ -926,6 +1026,7 @@ function renderTrip() {
           <span class="hotel-name">${r.place}</span>
           <span class="rec-toggle"><span class="when-closed">Ver mapa y recomendaciones</span><span class="when-open">Ocultar</span></span>
         </summary>
+        <div class="rec-body">
         ${maps[r.place] ? `<p class="rec-sub">Mapa · toca un número para ver cómo llegar, o 📍 para ver dónde estás</p>
         <div class="rec-map" data-place="${r.place}"></div>
         <p class="map-gps-note" data-place="${r.place}" hidden></p>
@@ -939,6 +1040,7 @@ function renderTrip() {
         <p class="rec-sub">Qué ver y hacer</p>
         <ul>${r.items.map((it) => `<li>${it}</li>`).join('')}</ul>
         <p class="rec-tip"><b>Ojo:</b> ${r.tip}</p>
+        </div>
       </details>`).join('');
     recList.querySelectorAll('details.rec-card').forEach((card) => {
       card.addEventListener('toggle', () => { if (card.open) initMap(card.querySelector('.rec-map')); });
@@ -955,16 +1057,19 @@ function renderTrip() {
   initFx(todayPlace);
   // Durante el viaje, la ciudad de hoy queda abierta.
   if (todayPlace) openPlace(todayPlace, false);
+  initTabs();
 }
 
 // Toques en botones de toda la página.
 document.addEventListener('click', (ev) => {
-  const goto = ev.target.closest('[data-goto]');
-  if (goto) {
-    const target = document.getElementById(goto.dataset.goto);
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const tabBtn = ev.target.closest('[data-tab-btn]');
+  if (tabBtn) {
+    // Tocar la pestaña en la que ya se está sube al inicio.
+    if (tabBtn.dataset.tabBtn === currentTab) window.scrollTo({ top: 0, behavior: 'smooth' }); else setTab(tabBtn.dataset.tabBtn);
     return;
   }
+  const goto = ev.target.closest('[data-goto]');
+  if (goto) { goTo(goto.dataset.goto); return; }
   const place = ev.target.closest('[data-open-place]');
   if (place) { openPlace(place.dataset.openPlace, true); return; }
   const taxi = ev.target.closest('[data-taxi]');
@@ -981,6 +1086,8 @@ document.addEventListener('change', (ev) => {
   store.set('nv-checks', checks);
   box.closest('.check-item').classList.toggle('on', box.checked);
   updateCheckCounts();
+  updateBadge();
+  renderToday();
 });
 
 shareButton.addEventListener('click', async () => {

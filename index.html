@@ -30,7 +30,7 @@
       </form>
     </div>
     <main class="app-shell">
-      <section class="hero" aria-label="Cuenta regresiva del viaje">
+      <section class="hero" aria-label="Cuenta regresiva del viaje" data-tab="hoy">
         <img class="hero-image" src="assets/portada-familia.jpg" alt="La familia en el carro, lista para el viaje" />
         <div class="hero-shade"></div>
         <div class="hero-content">
@@ -41,7 +41,7 @@
             <article><strong id="minutes">--</strong><span>Min</span></article>
             <article><strong id="seconds">--</strong><span>Seg</span></article>
           </div>
-          <p class="departed" id="departedNote" hidden>✈️ ¡Ya vamos en el aire! Feliz Navidad, familia: Europa nos espera.</p>
+          <p class="departed" id="departedNote" hidden></p>
           <h1>Londres, París, Praga y Madrid</h1>
           <p class="date-line">Lunes 21 de diciembre de 2026 - 6:15 PM</p>
           <p class="date-sub">Christofer y Fabián abren el viaje · el resto salimos el viernes 25</p>
@@ -50,9 +50,22 @@
 
       <nav class="quick-nav" id="quickNav" aria-label="Secciones"></nav>
 
-      <section class="panel today" id="hoy" aria-label="Hoy" hidden></section>
+      <section class="panel today" id="hoy" aria-label="Hoy" data-tab="hoy"></section>
 
-      <section class="timeline" id="vuelos" aria-label="Vuelos de Fabián">
+      <section class="itinerary" id="dias" aria-label="Itinerario dia a dia" data-tab="viaje">
+        <p class="section-label">Día a día</p>
+        <h2>Navidad y Año Nuevo en Europa</h2>
+        <p class="muted trip-ref">25 de diciembre de 2026 al 7 de enero de 2027</p>
+        <div id="dayList" class="day-list"></div>
+      </section>
+
+      <section class="hotels" id="hoteles" aria-label="Donde nos quedamos" data-tab="viaje">
+        <p class="section-label">Dónde nos quedamos</p>
+        <h2>Nuestros hoteles</h2>
+        <div id="stayList" class="hotel-list"></div>
+      </section>
+
+      <section class="timeline" id="vuelos" aria-label="Vuelos de Fabián" data-tab="viaje">
         <p class="section-label">Así empieza el viaje</p>
         <h2>Christofer y Fabián a Londres</h2>
         <p class="muted trip-ref">Christofer y Fabián vuelan juntos a Londres. Christofer regresa el 1 de enero desde París, vía Madrid; Fabián, el 7 con la familia.</p>
@@ -80,7 +93,7 @@
         </div>
       </section>
 
-      <section class="timeline" aria-label="Itinerario de vuelos">
+      <section class="timeline" aria-label="Itinerario de vuelos" data-tab="viaje">
         <p class="section-label">El resto de la familia</p>
         <h2>Ida y vuelta</h2>
         <div class="flight-list">
@@ -109,41 +122,28 @@
         </div>
       </section>
 
-      <section class="hotels" id="hoteles" aria-label="Donde nos quedamos">
-        <p class="section-label">Dónde nos quedamos</p>
-        <h2>Nuestros hoteles</h2>
-        <div id="stayList" class="hotel-list"></div>
-      </section>
-
-      <section class="itinerary" id="dias" aria-label="Itinerario dia a dia">
-        <p class="section-label">Día a día</p>
-        <h2>Navidad y Año Nuevo en Europa</h2>
-        <p class="muted trip-ref">25 de diciembre de 2026 al 7 de enero de 2027</p>
-        <div id="dayList" class="day-list"></div>
-      </section>
-
-      <section class="recs" id="lugares" aria-label="Recomendaciones">
+      <section class="recs" id="lugares" aria-label="Recomendaciones" data-tab="lugares">
         <p class="section-label">Qué ver</p>
         <h2>Recomendaciones en cada lugar</h2>
         <p class="muted trip-ref">Toca una ciudad para abrir su mapa y sus recomendaciones.</p>
         <div id="recList" class="hotel-list"></div>
       </section>
 
-      <section class="panel" id="entradas" aria-label="Entradas por comprar">
-        <p class="section-label">Antes de que se agoten · <span data-count="entradas"></span></p>
-        <h2>Entradas por comprar</h2>
-        <p class="muted trip-ref">Marca lo que ya esté comprado. Las marcas se guardan solo en este celular.</p>
-        <div id="entradasList"></div>
-      </section>
-
-      <section class="panel" id="pendientes" aria-label="Pendientes">
+      <section class="panel" id="pendientes" aria-label="Pendientes" data-tab="listas">
         <p class="section-label">Lo que falta · <span data-count="pendientes"></span></p>
         <h2>Pendientes</h2>
         <p class="muted trip-ref">Las marcas se guardan solo en este celular.</p>
         <div id="pendientesList"></div>
       </section>
 
-      <section class="panel" id="clima" aria-label="Clima y maleta">
+      <section class="panel" id="entradas" aria-label="Entradas por comprar" data-tab="listas">
+        <p class="section-label">Antes de que se agoten · <span data-count="entradas"></span></p>
+        <h2>Entradas por comprar</h2>
+        <p class="muted trip-ref">Marca lo que ya esté comprado. Las marcas se guardan solo en este celular.</p>
+        <div id="entradasList"></div>
+      </section>
+
+      <section class="panel" id="clima" aria-label="Clima y maleta" data-tab="listas">
         <p class="section-label">Qué esperar</p>
         <h2>Clima y maleta</h2>
         <p class="muted trip-ref">Temperaturas normales de fin de diciembre y principios de enero.</p>
@@ -153,7 +153,7 @@
         <div id="equipajeList"></div>
       </section>
 
-      <section class="panel" id="moneda" aria-label="Convertidor de moneda">
+      <section class="panel" id="moneda" aria-label="Convertidor de moneda" data-tab="ayuda">
         <p class="section-label">¿Cuánto es en quetzales?</p>
         <h2>Convertidor de moneda</h2>
         <div class="fx">
@@ -164,23 +164,25 @@
         <p id="fxNote" class="fx-note"></p>
       </section>
 
-      <section class="panel" id="ayuda" aria-label="Emergencias y documentos">
+      <section class="panel" id="ayuda" aria-label="Emergencias y documentos" data-tab="ayuda">
         <p class="section-label">Por si acaso</p>
         <h2>Emergencias y documentos</h2>
         <div id="ayudaList" class="info-list"></div>
       </section>
 
-      <section class="info-panel" id="datos" aria-label="Datos utiles">
+      <section class="info-panel" id="datos" aria-label="Datos utiles" data-tab="ayuda">
         <p class="section-label">Para tener a mano</p>
         <h2>Datos útiles</h2>
         <div id="infoList" class="info-list"></div>
       </section>
 
-      <section class="actions" aria-label="Acciones">
+      <section class="actions" aria-label="Acciones" data-tab="ayuda">
         <button id="shareButton" type="button">Compartir</button>
         <p>En iPhone: abrir en Safari, tocar Compartir y elegir "Agregar a pantalla de inicio".</p>
       </section>
     </main>
+
+    <nav class="tab-bar" id="tabBar" aria-label="Pestañas"></nav>
 
     <dialog id="taxiDialog" class="taxi-dialog">
       <p class="taxi-hint">Muéstrale esta pantalla al taxista</p>
