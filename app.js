@@ -1242,7 +1242,7 @@ function toursHtml(place) {
 
 // ---------- Warning para Christofer y Fabián: carteristas (pickpockets) ----------
 const warning = {
-  intro: 'Londres y París son seguras, pero a los turistas les sacan el celular y la billetera sin que se den cuenta. No es para asustarse: es para ir atentos. Casi nunca hay violencia.',
+  intro: 'Londres, París, Praga y Madrid son seguras, pero a los turistas les sacan el celular y la billetera sin que se den cuenta. No es para asustarse: es para ir atentos. Casi nunca hay violencia. Las reglas sirven para todo el viaje y para toda la familia.',
   rules: [
     '<b>El celular, nunca en la mano junto a la calle.</b> Pasan ladrones en bicicleta eléctrica o en moto y lo arrancan. Para ver el mapa, párense pegados a una pared o entren a una tienda.',
     '<b>Nada en los bolsillos de atrás.</b> Celular y billetera van en un bolsillo delantero o en uno interior con zíper.',
@@ -1289,12 +1289,31 @@ const warning = {
       '<b>Si se pierde el pasaporte:</b> denuncia y llamar a la Embajada de Guatemala en Londres, <a href="tel:+442073513042">+44 20 7351 3042</a>. Los demás teléfonos están en la pestaña Ayuda.',
       '<b>Avisar a la familia</b> desde el celular del otro.'
     ] },
-    { title: 'En París también · 26 dic y del 29 dic al 1 ene', items: [
+    { id: 'paris', title: 'En París · 26 dic y del 29 dic al 1 ene', items: [
       '<b>Gare du Nord</b>, donde llega el Eurostar el 26: no acepten ayuda con las maletas ni en las máquinas de boletos.',
       '<b>Metro y RER:</b> mochila al frente. En los torniquetes, uno estorba adelante y otro roba por detrás.',
       '<b>Torre Eiffel, Trocadero, Louvre y Sacré-Cœur:</b> las firmas con tabla, la pulsera que amarran a la fuerza y el «anillo de oro» encontrado en el suelo son trucos. Digan «non, merci» y sigan.',
       '<b>Emergencias en Francia:</b> <a href="tel:112">112</a>.',
       '<b>Christofer, madrugada del 1 de enero:</b> al aeropuerto en taxi de puerta a puerta (hay que reservarlo antes). Nada de metro a esa hora con la maleta.'
+    ] },
+    { id: 'praga', title: 'En Praga · del 1 al 3 de enero', items: [
+      '<b>Tranvía 22</b>, el que sube al Castillo: es el más famoso por los carteristas. Mochila al frente y nada en los bolsillos de atrás, sobre todo al subir y al bajar.',
+      '<b>Puente de Carlos:</b> es angosto y va lleno. Ojo cuando se paren a ver a los músicos o a tomar fotos.',
+      '<b>Reloj Astronómico:</b> cuando da la hora, todos miran hacia arriba y ahí es cuando roban. Mano en el bolsillo.',
+      '<b>Plaza de la Ciudad Vieja, Plaza de Wenceslao y los mercados de Navidad</b>, por el gentío.',
+      '<b>Nunca cambien dinero en la calle:</b> los que ofrecen «buen cambio» dan billetes que no valen. Saquen coronas en el cajero de un banco o paguen con tarjeta.',
+      '<b>Taxis:</b> no tomen los que esperan en la calle junto a los lugares turísticos. Pidan Bolt o Uber desde el celular.',
+      '<b>Si les roban:</b> emergencias <a href="tel:112">112</a> (atienden en inglés); policía <a href="tel:158">158</a>. La denuncia se pone en una estación de policía; pidan una copia para el seguro.'
+    ] },
+    { id: 'madrid', title: 'En Madrid · del 3 al 7 de enero', items: [
+      '<b>Puerta del Sol, Plaza Mayor, Gran Vía y Callao:</b> son las zonas con más carteristas, y en estas fechas van llenas por las luces y el mercado de Navidad.',
+      '<b>Cabalgata de Reyes, 5 de enero:</b> es el gentío más grande de todo el viaje. Celular y billetera en un bolsillo delantero con zíper, mochila al frente y los niños siempre de la mano.',
+      '<b>Metro:</b> estaciones de Sol, Callao, Gran Vía y Atocha. Roban al entrar y salir del vagón y en las escaleras eléctricas.',
+      '<b>El Rastro</b> (el mercado de los domingos) y los alrededores del Palacio Real.',
+      '<b>La ramita de romero «de regalo»</b> o la pulsera: después exigen dinero y, mientras tanto, otro saca la billetera. No la reciban.',
+      '<b>Firmas con tabla</b> «para una asociación»: tapan el bolsillo o el celular con la tabla. Digan «no, gracias» y sigan.',
+      '<b>Terrazas y restaurantes:</b> el celular no va sobre la mesa ni el bolso colgado en la silla.',
+      '<b>Si les roban:</b> emergencias <a href="tel:112">112</a>; Policía Nacional <a href="tel:091">091</a>. La denuncia se pone en una comisaría; la del centro está en la calle Leganitos 19, junto a la Plaza de España. Si se pierde un pasaporte, la Embajada de Guatemala en Madrid está en la pestaña Ayuda.'
     ] }
   ]
 };
@@ -1306,21 +1325,23 @@ function warningHtml() {
     <p class="warn-intro">${warning.intro}</p>
     <p class="warn-sub">Las 6 reglas</p>
     <ol class="warn-rules">${warning.rules.map((r) => `<li>${r}</li>`).join('')}</ol>
-    ${warning.groups.map((g) => `<details class="warn-group"><summary>${g.title}</summary><ul>${g.items.map((it) => `<li>${it}</li>`).join('')}</ul></details>`).join('')}
+    ${warning.groups.map((g) => `<details class="warn-group"${g.id ? ` id="warn-${g.id}"` : ''}><summary>${g.title}</summary><ul>${g.items.map((it) => `<li>${it}</li>`).join('')}</ul></details>`).join('')}
   </section>`;
 }
 
-const warnBanner = (text) => `<button type="button" class="warn-banner" data-warning><span>⚠️ WARNING</span>${text}<i>Ver ›</i></button>`;
+const warnBanner = (text, key = '') => `<button type="button" class="warn-banner" data-warning="${key}"><span>⚠️ WARNING</span>${text}<i>Ver ›</i></button>`;
 
 // Abre la tarjeta de Londres y baja hasta el warning.
-function goToWarning() {
+function goToWarning(key) {
   const box = document.getElementById('warning');
   if (!box) return;
+  const group = key ? document.getElementById(`warn-${key}`) : null;
+  if (group) group.open = true;
   const card = box.closest('.rec-card');
   card.open = true;
   setTab('lugares', true);
   initMap(card.querySelector('.rec-map'));
-  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  (group || box).scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 // Explicación del mapa: qué significa cada icono. Solo lista lo que esa ciudad tiene.
@@ -1614,7 +1635,7 @@ function renderToday() {
     <p class="section-label">Hoy · ${longDate}</p>
     <h2>${todays.length ? todays[todays.length - 1].title : 'Día de viaje'}</h2>
     <div class="day-list plain">${todays.map(dayHtml).join('')}</div>
-    ${t <= '2027-01-01' ? warnBanner(t <= '2026-12-26' ? 'Christofer y Fabián: ojo con los carteristas. Repasen las 6 reglas.' : 'Ojo con los carteristas en el metro y en los lugares turísticos.') : ''}
+    ${t <= '2026-12-26' ? warnBanner('Christofer y Fabián: ojo con los carteristas. Repasen las 6 reglas.') : t <= '2027-01-01' ? warnBanner('Ojo con los carteristas en París: metro y lugares turísticos.', 'paris') : t <= '2027-01-03' ? warnBanner('Ojo con los carteristas en Praga: tranvía 22, Puente de Carlos y el Reloj.', 'praga') : warnBanner(t === '2027-01-05' ? 'Hoy es la Cabalgata: el gentío más grande del viaje. Ojo con los carteristas.' : 'Ojo con los carteristas en Madrid: Sol, Gran Vía y el metro.', 'madrid')}
     ${tonight.length ? `<p class="rec-sub">Esta noche dormimos en</p>
     <div class="hotel-list">${tonight.map((h) => `<article class="hotel-card${h.pending ? ' pending' : ''}">
       <span class="hotel-city">${h.city}</span>
@@ -1868,7 +1889,9 @@ function renderTrip() {
         </summary>
         <div class="rec-body">
         ${r.place === 'Londres' ? warningHtml() : ''}
-        ${r.place === 'París' ? warnBanner('Carteristas en París: repasen las reglas.') : ''}
+        ${r.place === 'París' ? warnBanner('Carteristas en París: repasen las reglas.', 'paris') : ''}
+        ${r.place === 'Praga' ? warnBanner('Carteristas en Praga: tranvía 22, Puente de Carlos y el Reloj.', 'praga') : ''}
+        ${r.place === 'Madrid' ? warnBanner('Carteristas en Madrid: Sol, Gran Vía, el metro y la Cabalgata.', 'madrid') : ''}
         ${maps[r.place] ? `<p class="rec-sub">Mapa · toca un número para ver cómo llegar, o 📍 para ver dónde estás</p>
         ${mapKeyHtml(r.place)}
         <div class="rec-map" data-place="${r.place}"></div>
@@ -1929,7 +1952,8 @@ document.addEventListener('click', (ev) => {
   if (taxi) { showTaxi(stays[Number(taxi.dataset.taxi)]); return; }
   const stBtn = ev.target.closest('[data-station]');
   if (stBtn) { showStation(stBtn.dataset.station, Number(stBtn.dataset.i)); return; }
-  if (ev.target.closest('[data-warning]')) { goToWarning(); return; }
+  const warnBtn = ev.target.closest('[data-warning]');
+  if (warnBtn) { goToWarning(warnBtn.dataset.warning); return; }
   const tourMap = ev.target.closest('[data-tour-map]');
   if (tourMap) { showTourOnMap(tourMap.dataset.tourMap, Number(tourMap.dataset.i)); return; }
   const tourGo = ev.target.closest('[data-tour-go]');
