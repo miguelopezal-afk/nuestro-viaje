@@ -1646,9 +1646,11 @@ function daysUntil(iso, fromIso) {
 // Mensaje para la familia: abre la pestaña Hoy antes del viaje y la cierra durante el viaje.
 const familyHtml = `<article class="family-note">
     <p class="family-title">Familia querida:</p>
-    <p>Gracias, Dios, por la vida, la salud y el trabajo que hacen posible este viaje, y sobre todo por dejarnos vivirlo juntos.</p>
-    <p>Vamos a conocer ciudades hermosas, pero lo más valioso va sentado a nuestro lado. Que en estos días tengamos paciencia para esperarnos, ganas de reírnos y tiempo para escucharnos.</p>
-    <p>Que no se nos olvide que todo lo que tenemos es un regalo. Cuídanos en cada camino, Señor, y tráenos de vuelta a casa más unidos que cuando salimos.</p>
+    <p>Gracias, Dios, por la vida, por la salud y por el trabajo que hacen posible este viaje. Y gracias, sobre todo, por ellos: por dejarme vivirlo al lado de las personas que más amo.</p>
+    <p>Vamos a conocer ciudades hermosas, pero ninguna se compara con verlos sonreír. Con los años quizá se nos olviden los nombres de las calles; lo que no se nos va a olvidar es que estuvimos juntos.</p>
+    <p>Que en estos días nos sobren los abrazos, la paciencia para esperarnos y el tiempo para escucharnos. El tiempo pasa rápido, y tenerlos cerca es el regalo más grande que Dios me ha dado.</p>
+    <p>Cuídanos en cada camino, Señor. Acompaña a los que salen primero y a los que vamos detrás, y tráenos de vuelta a casa más unidos que nunca, con el corazón lleno.</p>
+    <p>Los amo con toda mi alma.</p>
     <p class="family-amen">Amén.</p>
   </article>`;
 
