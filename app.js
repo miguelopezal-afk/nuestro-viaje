@@ -1620,20 +1620,14 @@ function daysUntil(iso, fromIso) {
   return Math.round((new Date(y2, m2 - 1, d2) - new Date(y1, m1 - 1, d1)) / 86400000);
 }
 
-function progressHtml() {
-  const rows = [
-    { id: 'pendientes', label: 'Pendientes', items: pendientes },
-    { id: 'entradas', label: 'Entradas por comprar', items: entradas.flatMap((g) => g.items) },
-    { id: 'clima', label: 'Maleta', items: equipaje }
-  ];
-  return `<div class="progress-list">${rows.map((r) => {
-    const done = r.items.filter(isChecked).length;
-    return `<button type="button" class="progress-row" data-goto="${r.id}">
-      <span class="progress-label">${r.label}</span><span class="progress-count">${done} de ${r.items.length}</span>
-      <span class="progress-bar"><i style="width:${Math.round((done / r.items.length) * 100)}%"></i></span>
-    </button>`;
-  }).join('')}</div>`;
-}
+// Mensaje para la familia: abre la pestaña Hoy antes del viaje y la cierra durante el viaje.
+const familyHtml = `<article class="family-note">
+    <p class="family-title">Para nuestra familia</p>
+    <p>Gracias, Dios, por la vida, la salud y el trabajo que hacen posible este viaje, y sobre todo por dejarnos vivirlo juntos.</p>
+    <p>Vamos a conocer ciudades hermosas, pero lo más valioso va sentado a nuestro lado. Que en estos días tengamos paciencia para esperarnos, ganas de reírnos y tiempo para escucharnos.</p>
+    <p>Que no se nos olvide que todo lo que tenemos es un regalo. Cuídanos en cada camino, Señor, y tráenos de vuelta a casa más unidos que cuando salimos.</p>
+    <p class="family-amen">Amén.</p>
+  </article>`;
 
 function renderToday() {
   const section = document.getElementById('hoy');
@@ -1656,8 +1650,9 @@ function renderToday() {
   if (!onTrip) {
     const first = daysUntil(TRIP_FIRST, t);
     const rest = daysUntil('2026-12-25', t);
-    const next = pendientes.filter((it) => !isChecked(it)).slice(0, 3);
+    const left = pendientes.filter((it) => !isChecked(it)).length;
     section.innerHTML = `
+      ${familyHtml}
       <p class="section-label">Hoy · ${longDate}</p>
       <h2>Preparando el viaje</h2>
       <div class="stat-row">
@@ -1665,11 +1660,7 @@ function renderToday() {
         <div class="stat"><strong>${rest}</strong><span>${plural(rest, 'día', 'días')} para que salgamos los demás</span><em>Vie 25 dic · 6:15 PM</em></div>
       </div>
       ${warnBanner('Christofer y Fabián: lean esto sobre los carteristas antes de salir.')}
-      <p class="rec-sub">Cómo vamos</p>
-      ${progressHtml()}
-      ${next.length ? `<p class="rec-sub">Lo próximo por hacer</p>
-      <ul class="next-list">${next.map((it) => `<li><b>${it.title}</b><span>${it.text}</span></li>`).join('')}</ul>
-      <button type="button" class="main-btn" data-goto="pendientes">Ver todos los pendientes</button>` : '<p class="rec-tip">¡Todos los pendientes están listos!</p>'}
+      <button type="button" class="main-btn pend-btn" data-goto="pendientes">${left ? `Ver los pendientes · ${plural(left, 'falta', 'faltan')} ${left}` : 'Pendientes listos · ver listas'}</button>
       ${howHtml}`;
     return null;
   }
@@ -1716,6 +1707,7 @@ function renderToday() {
       ${tomorrow.map((it) => `<p class="today-next"><b>Mañana:</b> ${it.title} · ${it.date}</p>`).join('')}
       ${restDays > 0 ? `<p class="today-next"><b>Los demás:</b> salimos en ${restDays} ${plural(restDays, 'día', 'días')}, el viernes 25.</p>` : ''}
     </div>
+    ${familyHtml}
     ${howHtml}`;
   return place;
 }
@@ -2109,3 +2101,8 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   });
 }
+
+// Franja detrás de la hora y la batería al bajar (ver body.scrolled en styles.css).
+const markScrolled = () => document.body.classList.toggle('scrolled', window.scrollY > 24);
+window.addEventListener('scroll', markScrolled, { passive: true });
+markScrolled();
