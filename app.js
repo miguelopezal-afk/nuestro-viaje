@@ -33,8 +33,13 @@ function updateCountdown() {
 }
 
 const itinerary = [
-  { day: '★', date: '21 al 26 dic · Londres', title: 'Christofer y Fabián se adelantan', text: 'Salen el 21 de diciembre (IB222 y IB721) y llegan a Londres el 22. Pasan la Navidad ahí y el 26 nos alcanzan en París.', free: true, plan: ['22 dic: llegan a Heathrow 17:15; hotel y cena tranquila.', '23 dic: Torre de Londres y Tower Bridge (la Torre cierra del 24 al 26); en la noche, luces de Regent Street y Covent Garden.', '24 dic: Westminster, Big Ben, London Eye y cambio de guardia en Buckingham. Ojo: es Nochebuena y varios lugares cierran temprano.', '25 dic: Navidad sin metro; caminar por Hyde Park y la zona del hotel.', '26 dic: viajan de Londres a París y nos juntamos todos (el Eurostar sí opera ese día; el 25 no).'] },
+  { day: '★', iso: '2026-12-21', free: true, date: 'Lun 21 dic · Guatemala → Madrid', title: 'Christofer y Fabián salen primero', text: 'Vuelo IB222 desde La Aurora a las 18:15, con escala en San Salvador. Noche a bordo rumbo a Madrid.', plan: ['Tener aprobado el permiso ETA del Reino Unido antes de salir.', 'Llegar a La Aurora unas 3 horas antes.'] },
+  { day: '★', iso: '2026-12-22', free: true, date: 'Mar 22 dic · Madrid → Londres', title: 'Christofer y Fabián llegan a Londres', text: 'Llegada a Madrid (T4S) a las 14:05 y conexión IB721 a las 15:50. Llegada a Heathrow (T5) a las 17:15.', plan: ['Conexión en Madrid de 1 h 45 min: ir directo a la puerta del IB721.', 'De Heathrow al hotel: línea Piccadilly directa de la T5 a Gloucester Road, unos 45 minutos.', 'Entrada al London Marriott Kensington y cena tranquila.'] },
+  { day: '★', iso: '2026-12-23', free: true, date: 'Mié 23 dic · Londres', title: 'Christofer y Fabián: Torre de Londres', text: 'Primer día completo en Londres.', plan: ['Torre de Londres (cierra del 24 al 26) y Tower Bridge.', 'En la noche, luces de Regent Street y Covent Garden.'] },
+  { day: '★', iso: '2026-12-24', free: true, date: 'Jue 24 dic · Londres', title: 'Christofer y Fabián: Nochebuena', text: 'Nochebuena en Londres. Varios lugares cierran temprano.', plan: ['Westminster, Big Ben y London Eye.', 'Cambio de guardia en Buckingham (revisar el horario).', 'Villancicos o misa de medianoche en la Abadía de Westminster o en St Paul’s: gratis, llegar con tiempo.'] },
+  { day: '★', iso: '2026-12-25', free: true, date: 'Vie 25 dic · Londres', title: 'Christofer y Fabián: Navidad', text: 'Navidad en Londres. No hay metro y casi todo cierra.', plan: ['Caminar por Hyde Park y la zona del hotel.', 'Cena de Navidad en el hotel o en un restaurante cercano, con reserva.', 'Dejar las maletas listas: mañana viajan a París.'] },
   { day: 1, date: 'Vie 25 dic · Guatemala → Madrid', title: 'Navidad en el aire', text: 'Vuelo IB222 desde La Aurora a las 18:15, con escala en San Salvador. Noche a bordo rumbo a Madrid.', plan: ['Comer bien antes de salir y llegar a La Aurora unas 3 horas antes.', 'Ropa cómoda y una muda en la mochila de mano; tratar de dormir en el vuelo.'] },
+  { day: '★', iso: '2026-12-26', free: true, date: 'Sáb 26 dic · Londres → París', title: 'Christofer y Fabián nos alcanzan', text: 'Viajan de Londres a París y por fin nos juntamos los seis.', plan: ['Salir del hotel antes de las 12:00.', 'Tren Eurostar desde St Pancras (el 26 sí opera; el 25 no).', 'De Gare du Nord a Disney: RER B o D hasta Châtelet–Les Halles y RER A hasta Marne-la-Vallée Chessy, unos 55 minutos.', 'Nos encontramos en Les Villages Nature Paris.'] },
   { day: 2, date: 'Sáb 26 dic · Madrid → París', title: 'Llegamos a Europa', text: 'Llegada a Madrid (T4S) a las 14:05 y conexión IB589 a las 15:45. Llegada a París Charles de Gaulle (T2D) a las 17:55 y traslado a Les Villages Nature Paris, nuestro hotel de Disney. Christofer y Fabián también llegan a París este día: nos juntamos todos.', plan: ['Conexión corta en Madrid (1 h 40 min): ir directo a la puerta del IB589.', 'Llegando a CDG, traslado a Disney (unos 40 min en auto o el autobús Magical Shuttle).', 'Si llegan con energía, un rato en el Aqualagon del hotel; cena y a descansar: mañana empieza la magia.'] },
   { day: 3, date: 'Dom 27 dic · Disneyland Paris', title: 'Día de Disney', text: 'Primer día completo en los parques.', plan: ['Llegar a la apertura y empezar por Fantasyland: Peter Pan, Dumbo e It’s a Small World.', 'Adventureland: Piratas del Caribe. Frontierland: Big Thunder Mountain.', 'En la tarde, el desfile de Navidad por Main Street.', 'En la noche, el espectáculo de fuegos artificiales frente al castillo.'] },
   { day: 4, date: 'Lun 28 dic · Disneyland Paris', title: 'Día de Disney', text: 'Segundo día en los parques.', plan: ['Mañana en el segundo parque (Disney Adventure World, antes Walt Disney Studios): World of Frozen, Ratatouille, Avengers y Toy Story.', 'Tarde de regreso en Disneyland Park: Discoveryland (Buzz Lightyear, Star Wars Hyperspace Mountain) y repetir las favoritas.', 'Fotos con personajes y compras de recuerdos.'] },
@@ -285,6 +290,9 @@ function todayIso() {
   const q = new URLSearchParams(window.location.search).get('hoy');
   return q && /^\d{4}-\d{2}-\d{2}$/.test(q) ? q : isoOf(new Date());
 }
+
+// Fecha de una tarjeta: las de Christofer y Fabián en Londres (★) traen la suya.
+const itemIso = (it) => it.iso || dayIso(it.day);
 
 const slug = (text) => text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-');
 
@@ -1667,9 +1675,9 @@ function renderToday() {
     return null;
   }
 
-  const todays = itinerary.filter((it) => (it.day === '★' ? t <= '2026-12-26' : dayIso(it.day) === t));
+  const todays = itinerary.filter((it) => itemIso(it) === t);
   const tomorrowIso = isoOf(new Date(y, mo - 1, d + 1));
-  const tomorrow = itinerary.find((it) => it.day !== '★' && dayIso(it.day) === tomorrowIso);
+  const tomorrow = itinerary.filter((it) => itemIso(it) === tomorrowIso);
   const tonight = stays.filter((h) => h.from <= t && t < h.to);
   const place = todays.map((it) => dayPlace[it.day]).filter(Boolean).pop() || null;
   const restDays = daysUntil('2026-12-25', t);
@@ -1682,13 +1690,11 @@ function renderToday() {
     : `Día ${dayNumber} de 14${dayPlace[dayNumber] ? ` · ${dayPlace[dayNumber] === 'Disneyland Paris' ? 'Disney' : dayPlace[dayNumber]}` : ''}`;
 
   const dayHtml = (it) => {
-    // La tarjeta de Londres trae una línea por día ("23 dic: ..."): mostrar solo la de hoy.
-    let plan = it.plan || [];
-    if (it.day === '★') plan = plan.filter((line) => line.startsWith(`${d} dic:`)).map((line) => line.replace(/^\d+ dic:\s*/, ''));
+    const plan = it.plan || [];
     return `<article class="day-card${it.free ? ' free' : ''}" data-day="${it.day}">
       <span class="day-date">${it.date}</span>
       <span class="day-title">${it.title}</span>
-      ${it.day === '★' && plan.length ? '' : `<p class="day-text">${it.text}</p>`}
+      <p class="day-text">${it.text}</p>
       ${plan.length ? `<ul class="day-plan">${plan.map((line) => `<li>${line}</li>`).join('')}</ul>` : ''}
       ${tourChipsHtml(toursOn(t).filter((x) => (x.place === 'Londres') === (it.day === '★')))}
     </article>`;
@@ -1708,7 +1714,7 @@ function renderToday() {
     </article>`).join('')}</div>` : ''}
     <div class="today-actions">
       ${place ? `<button type="button" class="main-btn" data-open-place="${place}">Mapa y lugares de ${place === 'Disneyland Paris' ? 'Disney' : place}</button>` : ''}
-      ${tomorrow ? `<p class="today-next"><b>Mañana:</b> ${tomorrow.title} · ${tomorrow.date}</p>` : ''}
+      ${tomorrow.map((it) => `<p class="today-next"><b>Mañana:</b> ${it.title} · ${it.date}</p>`).join('')}
       ${restDays > 0 ? `<p class="today-next"><b>Los demás:</b> salimos en ${restDays} ${plural(restDays, 'día', 'días')}, el viernes 25.</p>` : ''}
     </div>
     ${howHtml}`;
@@ -1930,8 +1936,8 @@ function renderTrip() {
     </article>`).join('');
 
   dayList.innerHTML = itinerary.map((d) => {
-    const isToday = d.day !== '★' && dayIso(d.day) === today;
-    const isPast = today <= TRIP_LAST && (d.day === '★' ? today > '2026-12-26' : dayIso(d.day) < today);
+    const isToday = itemIso(d) === today;
+    const isPast = today <= TRIP_LAST && itemIso(d) < today;
     return `
     <article class="day-card${d.free ? ' free' : ''}${isToday ? ' today' : ''}${isPast ? ' past' : ''}" data-day="${d.day}">
       <span class="day-date">${d.date}${isToday ? ' <b class="today-badge">Hoy</b>' : ''}</span>
@@ -1939,7 +1945,7 @@ function renderTrip() {
       <p class="day-text">${d.text}</p>
       ${d.plan ? `<details class="day-more"${isToday ? ' open' : ''}><summary>el plan del día</summary>
       <ul class="day-plan">${d.plan.map((it) => `<li>${it}</li>`).join('')}</ul>
-      ${tourChipsHtml(d.day === '★' ? tourList.filter((t) => t.place === 'Londres' && t.date) : toursOn(dayIso(d.day)), d.day === '★')}
+      ${tourChipsHtml(toursOn(itemIso(d)).filter((x) => (x.place === 'Londres') === (d.day === '★')))}
       </details>` : ''}
     </article>`;
   }).join('');
