@@ -500,3 +500,9 @@ body.scrolled .app-shell::before { opacity: 1; }
 .family-note .family-amen { margin: 0; font-weight: 800; color: var(--gold); }
 .today-actions + .family-note { margin: 22px 0 0; }
 .pend-btn { margin-top: 16px; font-size: 1rem; }
+
+/* Mensaje de Navidad dentro de la tarjeta del 25. */
+.day-letter { margin: 8px 0 12px; padding: 14px 14px 12px; border-left: 4px solid var(--gold); border-radius: 10px; background: #fff1c9; color: var(--ink); }
+.day-letter p { margin: 0 0 8px; font-size: 0.95rem; line-height: 1.5; font-weight: 500; }
+.day-letter p:first-child { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; }
+.day-letter .day-letter-sign { margin: 0; font-weight: 800; }
