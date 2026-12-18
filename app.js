@@ -32,8 +32,8 @@ function updateCountdown() {
   }
 }
 
-// letter: mensaje de su mamá y Miguel que sale dentro de la tarjeta de ese día.
-const letterHtml = (it) => (it.letter ? `<div class="day-letter">${it.letter.map((p) => `<p>${p}</p>`).join('')}<p class="day-letter-sign">Los amamos,<br />su mamá y yo</p></div>` : '');
+// letter: mensaje de su mamá y Miguel. Es sorpresa: no aparece hasta que llega ese día en el celular.
+const letterHtml = (it) => (it.letter && todayIso() >= dayIso(it.day) ? `<div class="day-letter">${it.letter.map((p) => `<p>${p}</p>`).join('')}<p class="day-letter-sign">Los amamos,<br />su mamá y yo</p></div>` : '');
 
 const itinerary = [
   { day: 1, free: true, date: 'Lun 21 dic · Guatemala → Madrid', title: 'Christofer y Fabián, ustedes salen primero', text: 'Ustedes dos abren el viaje. Salen de La Aurora a las 18:15 en el IB222, con escala en San Salvador, y pasan la noche a bordo rumbo a Madrid.', plan: ['Lleven el mismo pasaporte con el que sacaron el ETA del Reino Unido, que ya está aprobado.', 'Lleguen a La Aurora unas 3 horas antes.', 'Avísennos cuando estén por despegar.'] },
@@ -2095,3 +2095,9 @@ if ('serviceWorker' in navigator) {
 const markScrolled = () => document.body.classList.toggle('scrolled', window.scrollY > 24);
 window.addEventListener('scroll', markScrolled, { passive: true });
 markScrolled();
+
+// Si la app quedó abierta de un día para otro, se recarga al volver para mostrar el día correcto.
+const openedOn = isoOf(new Date());
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && isoOf(new Date()) !== openedOn) window.location.reload();
+});
