@@ -22,11 +22,11 @@
     <div class="lock" id="lock">
       <form id="lockForm" class="lock-box">
         <p class="section-label">Nuestro Viaje</p>
-        <h2>Escribe la clave de la familia</h2>
+        <h2>Escriban la clave de la familia</h2>
         <input id="lockInput" type="password" inputmode="numeric" autocomplete="off" aria-label="Clave" placeholder="Clave" />
-        <p id="lockError" class="lock-error" hidden>Clave incorrecta. Intenta otra vez.</p>
+        <p id="lockError" class="lock-error" hidden>Clave incorrecta. Intenten otra vez.</p>
         <button type="submit" class="main-btn">Entrar</button>
-        <p class="muted lock-hint">Si no la tienes, pídesela a la familia.</p>
+        <p class="muted lock-hint">Si no la tienen, pídanmela.</p>
       </form>
     </div>
     <main class="app-shell">
@@ -44,7 +44,7 @@
           <p class="departed" id="departedNote" hidden></p>
           <h1>Londres, París, Praga y Madrid</h1>
           <p class="date-line">Lunes 21 de diciembre de 2026 - 6:15 PM</p>
-          <p class="date-sub">Christofer y Fabián abren el viaje · el resto salimos el viernes 25</p>
+          <p class="date-sub">Christofer y Fabián, ustedes abren el viaje · los demás salimos el viernes 25</p>
         </div>
       </section>
 
@@ -54,11 +54,11 @@
 
       <section class="itinerary" id="dias" aria-label="Itinerario dia a dia" data-tab="viaje">
         <p class="section-label">Día a día</p>
-        <h2>Navidad y Año Nuevo en Europa</h2>
-        <p class="muted trip-ref">25 de diciembre de 2026 al 7 de enero de 2027</p>
-        <p class="rec-sub">El viaje de un vistazo · toca una ciudad</p>
+        <h2>Nuestra Navidad y Año Nuevo en Europa</h2>
+        <p class="muted trip-ref">21 de diciembre de 2026 al 7 de enero de 2027</p>
+        <p class="rec-sub">Nuestro viaje de un vistazo · toquen una ciudad</p>
         <div id="tripGlance" class="glance"></div>
-        <p class="rec-sub">Cada día · toca «Ver el plan del día»</p>
+        <p class="rec-sub">Cada día · en dorado, los de ustedes, Christofer y Fabián</p>
         <div id="dayList" class="day-list"></div>
       </section>
 
@@ -69,9 +69,9 @@
       </section>
 
       <section class="timeline" id="vuelos" aria-label="Vuelos de Fabián" data-tab="viaje">
-        <p class="section-label">Así empieza el viaje</p>
-        <h2>Christofer y Fabián a Londres</h2>
-        <p class="muted trip-ref">Christofer y Fabián vuelan juntos a Londres y el 26 van en tren a París. Christofer regresa el 1 de enero desde París, vía Madrid; Fabián, el 7 con la familia.</p>
+        <p class="section-label">Así empieza nuestro viaje</p>
+        <h2>Christofer y Fabián, sus vuelos</h2>
+        <p class="muted trip-ref">Vuelan juntos a Londres y el 26 van en tren a París. Christofer, tú regresas el 1 de enero desde París, vía Madrid. Fabián, tú vuelves el 7 con nosotros.</p>
         <div class="flight-list">
           <article class="flight-card">
             <span>IB222 - Lun 21 Dic · escala en San Salvador</span>
@@ -86,23 +86,23 @@
             <div><strong>LON</strong><em>3:31 PM</em><b></b><strong>PAR</strong><em>6:49 PM</em></div>
           </article>
           <article class="flight-card return">
-            <span>IB592 - Vie 1 Ene 2027 · Christofer · llega a la T4</span>
+            <span>IB592 - Vie 1 Ene 2027 · Christofer, llegas a la T4</span>
             <div><strong>CDG</strong><em>6:50 AM</em><b></b><strong>MAD</strong><em>9:05 AM</em></div>
           </article>
           <article class="flight-card return">
-            <span>IB221 - Vie 1 Ene 2027 · regreso de Christofer · T4S</span>
+            <span>IB221 - Vie 1 Ene 2027 · Christofer, tu regreso · T4S</span>
             <div><strong>MAD</strong><em>11:50 AM</em><b></b><strong>GUA</strong><em>4:45 PM</em></div>
           </article>
           <article class="flight-card return">
-            <span>IB221 - Jue 7 Ene 2027 · Fabián regresa con la familia</span>
+            <span>IB221 - Jue 7 Ene 2027 · Fabián, regresas con nosotros</span>
             <div><strong>MAD</strong><em>11:50 AM</em><b></b><strong>GUA</strong><em>4:45 PM</em></div>
           </article>
         </div>
       </section>
 
       <section class="timeline" aria-label="Itinerario de vuelos" data-tab="viaje">
-        <p class="section-label">El resto de la familia</p>
-        <h2>Ida y vuelta</h2>
+        <p class="section-label">Los demás</p>
+        <h2>Nuestra ida y vuelta</h2>
         <p class="muted trip-ref">Las letras grandes son el código del aeropuerto; abajo va la ciudad y la hora de allá. T4, T4S y T2F son terminales: los edificios del aeropuerto.</p>
         <div class="flight-list">
           <article class="flight-card">
@@ -133,38 +133,45 @@
       </section>
 
       <section class="recs" id="lugares" aria-label="Recomendaciones" data-tab="lugares">
-        <p class="section-label">Qué ver</p>
-        <h2>Recomendaciones en cada lugar</h2>
-        <p class="muted trip-ref">Toca una ciudad para abrir su mapa y sus recomendaciones.</p>
+        <p class="section-label">Qué vamos a ver</p>
+        <h2>Lo que les recomiendo en cada lugar</h2>
+        <p class="muted trip-ref">Toquen una ciudad para abrir su mapa y lo que les preparé.</p>
         <div id="recList" class="hotel-list"></div>
       </section>
 
       <section class="panel" id="pendientes" aria-label="Pendientes" data-tab="listas">
-        <p class="section-label">Lo que falta · <span data-count="pendientes"></span></p>
-        <h2>Pendientes</h2>
-        <p class="muted trip-ref">Las marcas se guardan solo en este celular.</p>
+        <p class="section-label">Lo que nos falta · <span data-count="pendientes"></span></p>
+        <h2>Nuestros pendientes</h2>
+        <p class="muted trip-ref">Ayúdenme a ir tachando lo que ya esté. Las marcas se guardan solo en su celular.</p>
         <div id="pendientesList"></div>
+      </section>
+
+      <section class="panel" id="traslados" aria-label="Traslados en taxi" data-tab="listas">
+        <p class="section-label">De puerta a puerta · <span data-count="traslados"></span></p>
+        <h2>Nuestros traslados en taxi</h2>
+        <p class="muted trip-ref">Marquen cada uno cuando ya esté arreglado. Al pedir el carro, preguntemos por un asiento para Joaquín.</p>
+        <div id="trasladosList"></div>
       </section>
 
       <section class="panel" id="entradas" aria-label="Entradas por comprar" data-tab="listas">
         <p class="section-label">Antes de que se agoten · <span data-count="entradas"></span></p>
-        <h2>Entradas por comprar</h2>
-        <p class="muted trip-ref">Marca lo que ya esté comprado. Las marcas se guardan solo en este celular.</p>
+        <h2>Entradas que nos faltan</h2>
+        <p class="muted trip-ref">Marquen lo que ya compramos. Las marcas se guardan solo en su celular.</p>
         <div id="entradasList"></div>
       </section>
 
       <section class="panel" id="clima" aria-label="Clima y maleta" data-tab="listas">
-        <p class="section-label">Qué esperar</p>
+        <p class="section-label">Qué nos espera</p>
         <h2>Clima y maleta</h2>
-        <p class="muted trip-ref">Temperaturas normales de fin de diciembre y principios de enero.</p>
+        <p class="muted trip-ref">Estas son las temperaturas normales para las fechas en que vamos.</p>
         <div id="climaList" class="info-list"></div>
-        <p class="rec-tip"><b>Ojo:</b> el vuelo de ida del 25 no incluye maleta facturada. Todo va en cabina: en Iberia, una maleta de mano de 56 × 40 × 25 cm y hasta 10 kg, más un bolso pequeño por persona. La ropa más pesada, puesta.</p>
-        <p class="rec-sub">Lista de equipaje · <span data-count="equipaje"></span></p>
+        <p class="rec-tip"><b>Ojo:</b> nuestro vuelo de ida del 25 no incluye maleta facturada. Llevamos todo en cabina: en Iberia, una maleta de mano de 56 × 40 × 25 cm y hasta 10 kg, más un bolso pequeño por persona. Váyanse con la ropa más pesada puesta.</p>
+        <p class="rec-sub">Lo que tienen que llevar · <span data-count="equipaje"></span></p>
         <div id="equipajeList"></div>
       </section>
 
       <section class="panel" id="moneda" aria-label="Convertidor de moneda" data-tab="ayuda">
-        <p class="section-label">¿Cuánto es en quetzales?</p>
+        <p class="section-label">¿Cuánto nos cuesta en quetzales?</p>
         <h2>Convertidor de moneda</h2>
         <div class="fx">
           <input id="fxAmount" type="number" inputmode="decimal" min="0" step="any" value="10" aria-label="Cantidad" />
@@ -188,14 +195,14 @@
 
       <section class="actions" aria-label="Acciones" data-tab="ayuda">
         <button id="shareButton" type="button">Compartir</button>
-        <p>En iPhone: abrir en Safari, tocar Compartir y elegir "Agregar a pantalla de inicio".</p>
+        <p>En iPhone: ábranla en Safari, toquen Compartir y elijan "Agregar a pantalla de inicio".</p>
       </section>
     </main>
 
     <nav class="tab-bar" id="tabBar" aria-label="Pestañas"></nav>
 
     <dialog id="taxiDialog" class="taxi-dialog">
-      <p class="taxi-hint">Muéstrale esta pantalla al taxista</p>
+      <p class="taxi-hint">Muéstrenle esta pantalla al taxista</p>
       <p class="taxi-phrase" lang="und"></p>
       <div class="taxi-lines"></div>
       <a class="taxi-tel" hidden></a>
