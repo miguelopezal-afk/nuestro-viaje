@@ -33,9 +33,9 @@ function updateCountdown() {
 }
 
 const itinerary = [
-  { day: '★', date: '21 al 26 dic · Londres', title: 'Christofer y Fabián se adelantan', text: 'Salen el 21 de diciembre (IB222 y IB721) y llegan a Londres el 22. Pasan la Navidad ahí y el 26 nos alcanzan en París.', free: true, plan: ['22 dic: llegan a Heathrow 17:15; hotel y cena tranquila.', '23 dic: Torre de Londres y Tower Bridge (la Torre cierra del 24 al 26); en la noche, luces de Regent Street y Covent Garden.', '24 dic: Westminster, Big Ben, London Eye y cambio de guardia en Buckingham. Ojo: es Nochebuena y varios lugares cierran temprano.', '25 dic: Navidad sin metro; caminar por Hyde Park y la zona del hotel.', '26 dic: viajan de Londres a París y nos juntamos todos (el Eurostar sí opera ese día; el 25 no).'] },
+  { day: '★', date: '21 al 26 dic · Londres', title: 'Christofer y Fabián se adelantan', text: 'Salen el 21 de diciembre (IB222 y IB721) y llegan a Londres el 22. Pasan la Navidad ahí y el 26 nos alcanzan en Disney, en el tren Eurostar de las 15:31.', free: true, plan: ['22 dic: llegan a Heathrow 17:15; hotel y cena tranquila.', '23 dic: Torre de Londres y Tower Bridge (la Torre cierra del 24 al 26); en la noche, luces de Regent Street y Covent Garden.', '24 dic: Westminster, Big Ben, London Eye y cambio de guardia en Buckingham. Ojo: es Nochebuena y varios lugares cierran temprano.', '25 dic: Navidad sin metro; caminar por Hyde Park y la zona del hotel.', '26 dic: salir del hotel antes de las 12:00 y estar en la estación St Pancras a las 14:00. El tren Eurostar sale a las 15:31 y llega a París (Gare du Nord) a las 18:49; de ahí, tren a Disney, donde nos juntamos todos.'] },
   { day: 1, date: 'Vie 25 dic · Guatemala → Madrid', title: 'Navidad en el aire', text: 'Vuelo IB222 desde La Aurora a las 18:15, con escala en San Salvador. Noche a bordo rumbo a Madrid.', plan: ['Comer bien antes de salir y llegar a La Aurora unas 3 horas antes.', 'Ropa cómoda y una muda en la mochila de mano; tratar de dormir en el vuelo.'] },
-  { day: 2, date: 'Sáb 26 dic · Madrid → París', title: 'Llegamos a Europa', text: 'Llegada a Madrid (T4S) a las 14:05 y conexión IB589 a las 15:45. Llegada a París Charles de Gaulle (T2D) a las 17:55 y traslado a Les Villages Nature Paris, nuestro hotel de Disney. Christofer y Fabián también llegan a París este día: nos juntamos todos.', plan: ['Conexión corta en Madrid (1 h 40 min): ir directo a la puerta del IB589.', 'Llegando a CDG, traslado a Disney (unos 40 min en auto o el autobús Magical Shuttle).', 'Si llegan con energía, un rato en el Aqualagon del hotel; cena y a descansar: mañana empieza la magia.'] },
+  { day: 2, date: 'Sáb 26 dic · Madrid → París', title: 'Llegamos a Europa', text: 'Llegada a Madrid (T4S) a las 14:05 y conexión IB589 a las 15:45. Llegada a París Charles de Gaulle (T2D) a las 17:55 y traslado a Les Villages Nature Paris, nuestro hotel de Disney. Christofer y Fabián también llegan a París este día: nos juntamos todos.', plan: ['Conexión corta en Madrid (1 h 40 min): ir directo a la puerta del IB589.', 'Llegando a CDG, traslado a Disney (unos 40 min en auto o el autobús Magical Shuttle).', 'Christofer y Fabián: su tren llega a París a las 18:49; con el tren a Disney, estarán en el hotel hacia las 20:30.', 'Si llegan con energía, un rato en el Aqualagon del hotel; cena y a descansar: mañana empieza la magia.'] },
   { day: 3, date: 'Dom 27 dic · Disneyland Paris', title: 'Día de Disney', text: 'Primer día completo en los parques.', plan: ['Llegar a la apertura y empezar por Fantasyland: Peter Pan, Dumbo e It’s a Small World.', 'Adventureland: Piratas del Caribe. Frontierland: Big Thunder Mountain.', 'En la tarde, el desfile de Navidad por Main Street.', 'En la noche, el espectáculo de fuegos artificiales frente al castillo.'] },
   { day: 4, date: 'Lun 28 dic · Disneyland Paris', title: 'Día de Disney', text: 'Segundo día en los parques.', plan: ['Mañana en el segundo parque (Disney Adventure World, antes Walt Disney Studios): World of Frozen, Ratatouille, Avengers y Toy Story.', 'Tarde de regreso en Disneyland Park: Discoveryland (Buzz Lightyear, Star Wars Hyperspace Mountain) y repetir las favoritas.', 'Fotos con personajes y compras de recuerdos.'] },
   { day: 5, date: 'Mar 29 dic · Disney → París', title: 'Nos mudamos al centro', text: 'Última mañana en Disney y traslado al hotel en el centro de París.', plan: ['Última mañana en Disney o una comida con personajes.', 'Traslado al centro de París (el tren RER A llega directo en unos 40 min).', 'Al atardecer, subir a la Torre Eiffel (boletos comprados antes).', 'En la noche, ver el centelleo de la torre desde Trocadero y las luces de los Campos Elíseos.', 'Ojo: el Louvre cierra los martes.'] },
@@ -100,7 +100,7 @@ const recs = [
       '<b>Caminando (15–20 min):</b> Hyde Park y Kensington Gardens, el Palacio de Kensington y el Royal Albert Hall. Harrods está a 20 minutos o a una parada de metro (Knightsbridge).',
       '<b>Al centro:</b> la Piccadilly llega directo a Piccadilly Circus, Leicester Square y Covent Garden en 15 minutos; la District va a Westminster (Big Ben) en 10.',
       '<b>Día de Navidad sin metro:</b> todo lo de arriba (museos cerrados, pero parques y palacio sí) se hace caminando desde el hotel.',
-      '<b>Al Eurostar el 26:</b> la Piccadilly va directo a King’s Cross St Pancras en unos 25 minutos. Lleguen a la estación al menos 1 hora antes por el control de pasaportes.'
+      '<b>Al Eurostar el 26:</b> el tren sale a las 15:31. La línea Piccadilly va directo a King’s Cross St Pancras en unos 25 minutos; salgan del hotel a las 12:45 y estén en la estación a las 14:00, por el control de pasaportes.'
     ],
     tip: 'El 25 de diciembre no hay metro, trenes ni autobuses en Londres y casi todo cierra, incluidos museos y restaurantes: reserven la cena de Navidad con tiempo y planeen ese día caminando cerca del hotel. El 26 (Boxing Day) hay transporte limitado y es día de rebajas en las tiendas. Compren una tarjeta Oyster o paguen con tarjeta sin contacto en el metro.'
   },
@@ -265,7 +265,7 @@ const legs = [
   { day: 8, icon: '🇨🇿', place: 'Praga', dates: '1 al 3 ene', who: 'Cinco: Christofer regresa a Guatemala' },
   { day: 11, icon: '🇪🇸', place: 'Madrid', dates: '3 al 7 ene', who: 'Cinco · el 7 volvemos a casa' }
 ];
-const airports = { GUA: 'Guatemala', MAD: 'Madrid', LHR: 'Londres', CDG: 'París', PRG: 'Praga', PMI: 'Palma' };
+const airports = { GUA: 'Guatemala', MAD: 'Madrid', LHR: 'Londres', CDG: 'París', PRG: 'Praga', PMI: 'Palma', LON: 'St Pancras', PAR: 'Gare du Nord' };
 
 const TRIP_FIRST = '2026-12-21';
 const TRIP_LAST = '2027-01-07';
@@ -302,7 +302,6 @@ const store = {
 // done: true = ya está hecho para todos (se cambia aquí en el código).
 const pendientes = [
   { id: 'p-eta', title: 'Permiso ETA del Reino Unido para Christofer y Fabián', text: 'Con pasaporte guatemalteco se necesita un permiso electrónico (ETA) para entrar al Reino Unido. Se pide en la app «UK ETA» o en gov.uk, antes de volar el 21.', href: 'https://www.gov.uk/eta', link: 'Pedir el ETA' },
-  { id: 'p-eurostar', title: 'Boletos Londres → París de Christofer y Fabián', text: 'Tren Eurostar del sábado 26 de diciembre, desde St Pancras.', href: 'https://www.eurostar.com', link: 'Eurostar' },
   { id: 'p-van-cdg', title: 'Reservar la van al aeropuerto para el 1 de enero a las 4:00', text: 'Para los seis con maletas, del apartamento de los Campos Elíseos a CDG terminal 2. Christofer vuela a las 06:50 y los demás a las 07:10. Reservar con días de anticipación: en la madrugada de Año Nuevo casi no hay taxis.' },
   { id: 'p-mamaison', title: 'Avisar al Mamaison de Praga que llegamos el 1 de enero', text: 'La reserva empieza el 31 y no es reembolsable: que no la cancelen por no llegar esa noche. Llegamos el 1 hacia las 10:30 de la mañana; pedir que la habitación esté lista. Avisar también que seremos 5 y no 6.', href: 'tel:+420221022102', link: 'Llamar al hotel' },
   { id: 'p-kiwi-equipaje', title: 'Revisar el equipaje del vuelo Praga → Madrid', text: 'La reserva de Kiwi.com dice «trasbordo propio: solo puedes llevar un accesorio personal». Revisar en Kiwi qué maletas incluye cada vuelo (Smartwings e Iberia Express) y cómo pasan en Palma: la escala es de solo 1 h 20 min.', href: 'https://www.kiwi.com/es/manage', link: 'Mi reserva en Kiwi' },
@@ -618,7 +617,7 @@ const transit = {
     }],
     trips: [
       '<b>De Heathrow al hotel (22 dic):</b> la línea Piccadilly sale de la misma terminal 5 y llega directo a Gloucester Road, sin cambios, en unos 45 minutos. Cuesta £5.90 por persona; un taxi cuesta bastante más (unas £60–90).',
-      '<b>Del hotel al Eurostar (26 dic):</b> Piccadilly directo a King’s Cross St Pancras, 25 minutos, £3.00. Eurostar pide llegar entre 60 y 90 minutos antes por el control de pasaportes; revisen la hora límite en su boleto.'
+      '<b>Del hotel al Eurostar (26 dic):</b> el tren sale a las 15:31 de St Pancras y llega a París a las 18:49. Piccadilly directo a King’s Cross St Pancras, 25 minutos, £3.00. Salgan del hotel a las 12:45 para estar en la estación a las 14:00: Eurostar pide llegar entre 60 y 90 minutos antes por el control de pasaportes. Revisen la hora límite en su boleto.'
     ],
     notes: [
       '<b>24 de diciembre:</b> el metro empieza a reducirse desde las 18:00 y termina más temprano de lo normal. Si van a la misa de medianoche, el regreso es en taxi o Uber.',
@@ -647,7 +646,7 @@ const transit = {
       '<b>CDG · tren TGV:</b> 10 minutos de la terminal 2 a Marne-la-Vallée Chessy, entre 17 y 35 € por persona. Hay pocos al día y el boleto es para una hora fija (SNCF Connect), así que es arriesgado si el vuelo se atrasa. De la estación al hotel, bus o taxi.',
       '<b>CDG · Magical Shuttle:</b> bus directo a Disney, 24 € por adulto y 11 € por niño de 3 a 11 años, cerca de una hora. Solo con tarjeta. Según los horarios de junio, deja en la estación de Chessy y en los hoteles Disney, no en Villages Nature: de la estación al hotel, bus 2231 o taxi. El último salía del aeropuerto a las 19:45.',
       '<b>CDG · trenes RER:</b> RER B hasta Châtelet–Les Halles y ahí RER A hasta Marne-la-Vallée Chessy. Es lo más barato (boleto de aeropuerto, 14 € por adulto), pero toma 1 h 20 y es pesado con maletas.',
-      '<b>Christofer y Fabián desde el Eurostar (26 dic):</b> llegan a Gare du Nord. Ahí RER B o D, 1 parada hasta Châtelet–Les Halles, y RER A (dirección Marne-la-Vallée Chessy) hasta el final. Unos 55 minutos, 2,55 € cada uno.',
+      '<b>Christofer y Fabián desde el Eurostar (26 dic):</b> llegan a Gare du Nord a las 18:49. Ahí RER B o D, 1 parada hasta Châtelet–Les Halles, y RER A (dirección Marne-la-Vallée Chessy) hasta el final. Unos 55 minutos, 2,55 € cada uno.',
       '<b>A París (29 dic):</b> RER A directo a Châtelet–Les Halles, 40 minutos, 2,55 € por adulto. La estación es enorme: sigan los letreros «Sortie» hacia Forum des Halles; de ahí el apartamento está a 7 minutos a pie. Con 6 personas y maletas, comparen con una van (unos 45–60 minutos).'
     ]
   },
@@ -797,7 +796,7 @@ const stations = {
       { name: 'King’s Cross St Pancras', lat: 51.53066, lng: -0.12319, lines: ['picc'], note: 'Eurostar a París y andén 9¾.' },
       { name: 'Camden Town', lat: 51.53929, lng: -0.14274, lines: ['north'], note: 'Camden Market.' },
       { name: 'Fulham Broadway', lat: 51.48008, lng: -0.19542, lines: ['dist'], note: 'Stamford Bridge (Chelsea).' },
-      { name: 'St Pancras International', lat: 51.5318, lng: -0.1262, lines: ['euro'], note: 'De aquí sale el tren Eurostar a París el 26. Está pegada al metro King’s Cross St Pancras.', kind: 'R', q: 'St Pancras International, London' },
+      { name: 'St Pancras International', lat: 51.5318, lng: -0.1262, lines: ['euro'], note: 'De aquí sale el tren Eurostar a París el 26, a las 15:31. Está pegada al metro King’s Cross St Pancras.', kind: 'R', q: 'St Pancras International, London' },
       { name: 'Ashburn Gardens', lat: 51.4949, lng: -0.1853, lines: ['b74'], note: 'Parada de bus sobre Cromwell Road, a unos 4 min del hotel (posición aproximada). El 74 va a South Kensington, Knightsbridge (Harrods), Hyde Park Corner, Marble Arch y Baker Street.', kind: 'B', q: 'Ashburn Gardens bus stop, Cromwell Road, London' },
       { name: 'High Street Kensington (bus)', lat: 51.5008, lng: -0.1921, lines: ['b9'], note: 'Frente a la estación de metro. El 9 pasa por el Royal Albert Hall, Knightsbridge, Hyde Park Corner, Green Park, Piccadilly Circus y Trafalgar Square.', kind: 'B', q: 'High Street Kensington Station bus stop, London' }
   ] },
@@ -828,7 +827,7 @@ const stations = {
       { name: 'Odéon', lat: 48.85208, lng: 2.33999, lines: ['m4'], note: 'Jardín de Luxemburgo, a 6 min a pie.' },
       { name: 'Tuileries', lat: 48.86458, lng: 2.32966, lines: ['m1'], note: 'Mercado de Navidad de las Tullerías y Angelina.' },
       { name: 'Palais Royal–Musée du Louvre', lat: 48.86258, lng: 2.33647, lines: ['m1'], note: 'Museo del Louvre.' },
-      { name: 'Gare du Nord', lat: 48.88075, lng: 2.35719, lines: ['rerB', 'm4'], note: 'Llegada del Eurostar. RER B al aeropuerto.', kind: 'R' },
+      { name: 'Gare du Nord', lat: 48.88075, lng: 2.35719, lines: ['rerB', 'm4'], note: 'Aquí llega el Eurostar de Christofer y Fabián el 26, a las 18:49. RER B al aeropuerto.', kind: 'R' },
       { name: 'Sébastopol–Étienne Marcel (bus)', lat: 48.86356, lng: 2.35061, lines: ['p29'], note: 'A la vuelta del apartamento del Louvre. El 29 va al Centro Pompidou, el Marais, la Plaza de los Vosges y Bastille; en sentido contrario, a la Ópera y las Galerías Lafayette (parada Havre–Haussmann).', kind: 'B', q: '48.86356,2.35061' },
       { name: 'Grenier Saint-Lazare (bus)', lat: 48.86287, lng: 2.35421, lines: ['p38'], note: 'A 4 min del apartamento. El 38 (dirección Porte d’Orléans) va a Châtelet, la Isla de la Cité (Notre-Dame y Sainte-Chapelle) y el Jardín de Luxemburgo.', kind: 'B', q: '48.86287,2.35421' },
       { name: 'Châtelet (bus)', lat: 48.85841, lng: 2.34884, lines: ['p72', 'p69'], note: 'El 72 va por la orilla del Sena: Louvre, Concorde, Grand Palais y Pont d’Iéna, al pie de la Torre Eiffel. El 69 pasa por el Louvre y el Museo de Orsay y termina en el Campo de Marte, detrás de la torre.', kind: 'B', q: '48.85841,2.34884' },
@@ -1684,7 +1683,7 @@ function renderToday() {
   const dayHtml = (it) => {
     // La tarjeta de Londres trae una línea por día ("23 dic: ..."): mostrar solo la de hoy.
     let plan = it.plan || [];
-    if (it.day === '★') plan = plan.filter((line) => line.startsWith(`${d} dic:`)).map((line) => line.replace(/^\d+ dic:\s*/, ''));
+    if (it.day === '★') plan = plan.filter((line) => line.startsWith(`${d} dic:`)).map((line) => line.replace(/^\d+ dic:\s*/, '')).map((line) => line[0].toUpperCase() + line.slice(1));
     return `<article class="day-card${it.free ? ' free' : ''}" data-day="${it.day}">
       <span class="day-date">${it.date}</span>
       <span class="day-title">${it.title}</span>

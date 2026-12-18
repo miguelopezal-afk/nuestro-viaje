@@ -494,3 +494,6 @@ section[id], .rec-card { scroll-margin-top: calc(58px + env(safe-area-inset-top)
 .how-box li { margin-bottom: 5px; }
 .info-list { margin: 4px 0 0; padding-left: 18px; color: var(--ink); font-size: 0.92rem; line-height: 1.5; font-weight: 500; }
 .info-list li { margin-bottom: 5px; }
+
+/* Tarjeta del tren Eurostar */
+.flight-card.train b::after { content: '🚆'; }
