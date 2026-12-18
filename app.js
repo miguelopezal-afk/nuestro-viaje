@@ -338,10 +338,9 @@ const traslados = [
     { id: 't-prg-hotel', title: '1 ene · Del aeropuerto al Mamaison', text: 'Llegamos a las 09:05 a la terminal 2. Somos cinco: van por Uber o Bolt, 30–40 minutos y unos 600–900 Kč.' },
     { id: 't-hotel-prg', title: '3 ene, 15:00 · Del Mamaison al aeropuerto', text: 'Van por Uber o Bolt, 30–40 minutos y unos 600–900 Kč. Volamos a las 18:00.' }
   ] },
-  { group: 'Madrid y regreso', items: [
+  { group: 'Madrid', items: [
     { id: 't-mad-hotel', title: '3 ene, 23:20 · Del aeropuerto al Mola Suites', text: 'Llegamos a la T4. Tarifa fija de 33 € por carro, unos 30 minutos. Somos cinco con maletas: dos taxis o una van.' },
-    { id: 't-hotel-mad', title: '7 ene, 8:00 · Del Mola Suites a la T4', text: 'Tarifa fija de 33 € por carro, unos 30 minutos. Pidamos en recepción, la noche anterior, dos taxis o una van.' },
-    { id: 't-aurora-casa', title: '7 ene · De La Aurora a la casa', text: 'Llegamos a las 16:45, los cinco con maletas. Dejemos arreglado quién nos recoge.' }
+    { id: 't-hotel-mad', title: '7 ene, 8:00 · Del Mola Suites a la T4', text: 'Tarifa fija de 33 € por carro, unos 30 minutos. Pidamos en recepción, la noche anterior, dos taxis o una van.' }
   ] }
 ];
 
