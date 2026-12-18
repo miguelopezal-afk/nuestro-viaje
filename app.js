@@ -33,26 +33,26 @@ function updateCountdown() {
 }
 
 const itinerary = [
-  { day: '★', iso: '2026-12-21', free: true, date: 'Lun 21 dic · Guatemala → Madrid', title: 'Christofer y Fabián salen primero', text: 'Vuelo IB222 desde La Aurora a las 18:15, con escala en San Salvador. Noche a bordo rumbo a Madrid.', plan: ['Tener aprobado el permiso ETA del Reino Unido antes de salir.', 'Llegar a La Aurora unas 3 horas antes.'] },
-  { day: '★', iso: '2026-12-22', free: true, date: 'Mar 22 dic · Madrid → Londres', title: 'Christofer y Fabián llegan a Londres', text: 'Llegada a Madrid (T4S) a las 14:05 y conexión IB721 a las 15:50. Llegada a Heathrow (T5) a las 17:15.', plan: ['Conexión en Madrid de 1 h 45 min: ir directo a la puerta del IB721.', 'De Heathrow al hotel: línea Piccadilly directa de la T5 a Gloucester Road, unos 45 minutos.', 'Entrada al London Marriott Kensington y cena tranquila.'] },
-  { day: '★', iso: '2026-12-23', free: true, date: 'Mié 23 dic · Londres', title: 'Christofer y Fabián: Torre de Londres', text: 'Primer día completo en Londres.', plan: ['Torre de Londres (cierra del 24 al 26) y Tower Bridge.', 'En la noche, luces de Regent Street y Covent Garden.'] },
-  { day: '★', iso: '2026-12-24', free: true, date: 'Jue 24 dic · Londres', title: 'Christofer y Fabián: Nochebuena', text: 'Nochebuena en Londres. Varios lugares cierran temprano.', plan: ['Westminster, Big Ben y London Eye.', 'Cambio de guardia en Buckingham (revisar el horario).', 'Villancicos o misa de medianoche en la Abadía de Westminster o en St Paul’s: gratis, llegar con tiempo.'] },
-  { day: '★', iso: '2026-12-25', free: true, date: 'Vie 25 dic · Londres', title: 'Christofer y Fabián: Navidad', text: 'Navidad en Londres. No hay metro y casi todo cierra.', plan: ['Caminar por Hyde Park y la zona del hotel.', 'Cena de Navidad en el hotel o en un restaurante cercano, con reserva.', 'Dejar las maletas listas: mañana viajan a París.'] },
-  { day: 1, date: 'Vie 25 dic · Guatemala → Madrid', title: 'Navidad en el aire', text: 'Vuelo IB222 desde La Aurora a las 18:15, con escala en San Salvador. Noche a bordo rumbo a Madrid.', plan: ['Comer bien antes de salir y llegar a La Aurora unas 3 horas antes.', 'Ropa cómoda y una muda en la mochila de mano; tratar de dormir en el vuelo.'] },
-  { day: '★', iso: '2026-12-26', free: true, date: 'Sáb 26 dic · Londres → París', title: 'Christofer y Fabián nos alcanzan', text: 'Viajan de Londres a París y por fin nos juntamos los seis.', plan: ['Salir del hotel antes de las 12:00.', 'Tren Eurostar desde St Pancras (el 26 sí opera; el 25 no).', 'De Gare du Nord a Disney: RER B o D hasta Châtelet–Les Halles y RER A hasta Marne-la-Vallée Chessy, unos 55 minutos.', 'Nos encontramos en Les Villages Nature Paris.'] },
-  { day: 2, date: 'Sáb 26 dic · Madrid → París', title: 'Llegamos a Europa', text: 'Llegada a Madrid (T4S) a las 14:05 y conexión IB589 a las 15:45. Llegada a París Charles de Gaulle (T2D) a las 17:55 y traslado a Les Villages Nature Paris, nuestro hotel de Disney. Christofer y Fabián también llegan a París este día: nos juntamos todos.', plan: ['Conexión corta en Madrid (1 h 40 min): ir directo a la puerta del IB589.', 'Llegando a CDG, traslado a Disney (unos 40 min en auto o el autobús Magical Shuttle).', 'Si llegan con energía, un rato en el Aqualagon del hotel; cena y a descansar: mañana empieza la magia.'] },
-  { day: 3, date: 'Dom 27 dic · Disneyland Paris', title: 'Día de Disney', text: 'Primer día completo en los parques.', plan: ['Llegar a la apertura y empezar por Fantasyland: Peter Pan, Dumbo e It’s a Small World.', 'Adventureland: Piratas del Caribe. Frontierland: Big Thunder Mountain.', 'En la tarde, el desfile de Navidad por Main Street.', 'En la noche, el espectáculo de fuegos artificiales frente al castillo.'] },
-  { day: 4, date: 'Lun 28 dic · Disneyland Paris', title: 'Día de Disney', text: 'Segundo día en los parques.', plan: ['Mañana en el segundo parque (Disney Adventure World, antes Walt Disney Studios): World of Frozen, Ratatouille, Avengers y Toy Story.', 'Tarde de regreso en Disneyland Park: Discoveryland (Buzz Lightyear, Star Wars Hyperspace Mountain) y repetir las favoritas.', 'Fotos con personajes y compras de recuerdos.'] },
-  { day: 5, date: 'Mar 29 dic · Disney → París', title: 'Nos mudamos al centro', text: 'Última mañana en Disney y traslado al hotel en el centro de París.', plan: ['Última mañana en Disney o una comida con personajes.', 'Traslado al centro de París (el tren RER A llega directo en unos 40 min).', 'Al atardecer, subir a la Torre Eiffel (boletos comprados antes).', 'En la noche, ver el centelleo de la torre desde Trocadero y las luces de los Campos Elíseos.', 'Ojo: el Louvre cierra los martes.'] },
-  { day: 6, date: 'Mié 30 dic · París', title: 'París en el centro', text: 'Día completo para recorrer la ciudad.', plan: ['Mañana: Louvre con entradas compradas y paseo por el Jardín de las Tullerías.', 'Mediodía: Notre-Dame, la Sainte-Chapelle y un crepe en la Île de la Cité.', 'Tarde: árbol de Navidad de las Galerías Lafayette y su terraza con vista.', 'Noche: paseo en barco por el Sena con la ciudad iluminada.', 'Dejar las maletas listas: mañana nos cambiamos al apartamento de los Campos Elíseos.'] },
-  { day: 7, date: 'Jue 31 dic · París', title: 'Fin de año en París', text: 'Nos cambiamos al apartamento de los Campos Elíseos y recibimos el 2027 en París, junto al Arco del Triunfo.', plan: ['Salir del apartamento del Louvre antes de las 10:00; pedir que nos guarden las maletas hasta la tarde.', 'Entrada al apartamento de los Campos Elíseos entre las 15:00 y las 22:00.', 'Tarde: Arco del Triunfo y paseo por los Campos Elíseos con las luces de Navidad.', 'Cena temprano cerca del apartamento (reservar: esa noche muchos restaurantes tienen menú especial).', 'Medianoche: espectáculo de luces y fuegos en el Arco del Triunfo. Con los niños, mejor verlo desde una calle lateral, no en plena avenida.', 'Todos: maletas listas antes de salir a ver los fuegos y la van reservada para las 4:00. Mañana salimos todos juntos al aeropuerto: Christofer vuela a las 06:50 y los demás a las 07:10.', 'Una siesta en la tarde ayuda: esta noche se duerme muy poco.'] },
-  { day: 8, date: 'Vie 1 ene · París → Praga', title: '¡Feliz Año Nuevo!', text: 'Primer día del 2027 y madrugón: salimos todos juntos del apartamento hacia las 4:00. Christofer vuela de París a Madrid (IB592, 06:50) y de ahí regresa a Guatemala (IB221, 11:50). Los demás volamos a Praga con Air France (AF1182, 07:10) y llegamos a las 09:05.', plan: ['4:00 · Van reservada al aeropuerto CDG para los seis. Los dos vuelos salen de la terminal 2: el de Air France, de la 2F; el de Iberia, revisarlo en la tarjeta de embarque.', 'Christofer: vuelo IB592 a las 06:50. Llega a Madrid T4 a las 09:05 y pasa a la T4S para el IB221 de las 11:50; llega a Guatemala a las 16:45.', 'Los demás: vuelo AF1182 a las 07:10 desde la terminal 2F. Estar en el aeropuerto a las 5:00 con el check-in en línea ya hecho.', '09:05 · Llegada a Praga, terminal 2. Al Mamaison en Bolt, Uber o taxi (pedir una van).', 'La habitación del Mamaison está pagada desde el 31: podemos entrar al llegar y descansar un rato.', 'Tarde: caminar a la Plaza de la Ciudad Vieja: Reloj Astronómico y mercado de Navidad.', 'Probar el trdelník y un chocolate caliente en el mercado.'] },
-  { day: 9, date: 'Sáb 2 ene · Praga', title: 'Praga', text: 'Día en Praga.', plan: ['Castillo de Praga: Catedral de San Vito y el Callejón del Oro.', 'Cambio de guardia en la entrada del castillo al mediodía.', 'Bajar caminando por Malá Strana, cruzar el Puente de Carlos y subir en funicular al mirador de Petřín.', 'Cena checa: goulash o svíčková.'] },
-  { day: 10, date: 'Dom 3 ene · Praga → Madrid', title: 'Último día en Praga', text: 'Mañana en Praga y vuelo a Madrid a las 18:00, con escala en Palma de Mallorca. Llegamos a Madrid a las 23:20 y al hotel pasada la medianoche.', plan: ['Puente de Carlos muy temprano, casi vacío, para las fotos.', 'Salir del Mamaison antes de las 12:00 y pedir que nos guarden las maletas.', 'Último paseo por el mercado de Navidad, compras de recuerdos y almuerzo.', '15:00 · Salir al aeropuerto de Praga. Llevar las tarjetas de embarque de los dos vuelos en el celular.', '18:00 · Vuelo de Smartwings (QS1164) a Palma de Mallorca; llega a las 20:35. Cenar en el aeropuerto de Praga o llevar algo: en la escala no hay tiempo.', 'Escala en Palma de 1 h 20 min con trasbordo propio: ir directo a la puerta del siguiente vuelo, sin detenerse. Si el primer vuelo se atrasa, avisar de inmediato a Kiwi.com: la conexión está cubierta por su garantía.', '21:55 · Vuelo de Iberia Express (IB1672) a Madrid; llega a las 23:20 a la terminal 4.', 'Taxi al Mola Suites (33 € por carro; para 5 con maletas, dos taxis o una van). Llegamos hacia las 00:30.'] },
-  { day: 11, date: 'Lun 4 ene · Madrid', title: 'Madrid', text: 'Primer día completo en Madrid. Anoche llegamos tarde: hoy se empieza sin prisa.', plan: ['Desayuno tranquilo cerca del hotel.', 'Parque del Retiro: botes en el lago y el Palacio de Cristal.', 'Puerta de Alcalá y la Plaza de Cibeles.', 'Tarde: Puerta del Sol, el oso y el madroño, y la Plaza Mayor.', 'Chocolate con churros en San Ginés.'] },
-  { day: 12, date: 'Mar 5 ene · Madrid', title: 'Cabalgata de Reyes', text: 'Día en Madrid y, por la tarde, la Cabalgata de Reyes.', plan: ['Mañana: Palacio Real y la Catedral de la Almudena.', 'Mediodía: Mercado de San Miguel para comer de todo un poco.', 'Tarde: Cabalgata de Reyes; llegar temprano para encontrar buen lugar para los niños.'] },
-  { day: 13, date: 'Mié 6 ene · Madrid', title: 'Día de Reyes', text: 'Día de Reyes en Madrid, con roscón. Es feriado y muchas tiendas cierran.', plan: ['Desayuno con roscón de Reyes.', 'Tour del estadio Santiago Bernabéu.', 'Tarde: Museo del Prado (revisar horario del feriado) o Templo de Debod al atardecer.', 'Muchas tiendas cierran: dejar las compras para el 4 o el 5.', 'En la noche, hacer las maletas.'] },
-  { day: 14, date: 'Jue 7 ene · Madrid → Guatemala', title: 'De vuelta a casa', text: 'Regresamos desde Madrid (Christofer ya volvió el 1 de enero): vuelo IB221 desde la T4S a las 11:50, directo a Guatemala. Llegada a las 16:45.', plan: ['Salir del Mola Suites a las 8:00 en taxi a la terminal 4 (33 € por carro, unos 30 minutos).', 'Estar en el aeropuerto unas 3 horas antes del vuelo de las 11:50.', '¡Llegada a Guatemala a las 16:45!'] }
+  { day: 1, free: true, date: 'Lun 21 dic · Guatemala → Madrid', title: 'Christofer y Fabián salen primero', text: 'Vuelo IB222 desde La Aurora a las 18:15, con escala en San Salvador. Noche a bordo rumbo a Madrid.', plan: ['Tener aprobado el permiso ETA del Reino Unido antes de salir.', 'Llegar a La Aurora unas 3 horas antes.'] },
+  { day: 2, free: true, date: 'Mar 22 dic · Madrid → Londres', title: 'Christofer y Fabián llegan a Londres', text: 'Llegada a Madrid (T4S) a las 14:05 y conexión IB721 a las 15:50. Llegada a Heathrow (T5) a las 17:15.', plan: ['Conexión en Madrid de 1 h 45 min: ir directo a la puerta del IB721.', 'De Heathrow al hotel: línea Piccadilly directa de la T5 a Gloucester Road, unos 45 minutos.', 'Entrada al London Marriott Kensington y cena tranquila.'] },
+  { day: 3, free: true, date: 'Mié 23 dic · Londres', title: 'Christofer y Fabián: Torre de Londres', text: 'Primer día completo en Londres.', plan: ['Torre de Londres (cierra del 24 al 26) y Tower Bridge.', 'En la noche, luces de Regent Street y Covent Garden.'] },
+  { day: 4, free: true, date: 'Jue 24 dic · Londres', title: 'Christofer y Fabián: Nochebuena', text: 'Nochebuena en Londres. Varios lugares cierran temprano.', plan: ['Westminster, Big Ben y London Eye.', 'Cambio de guardia en Buckingham (revisar el horario).', 'Villancicos o misa de medianoche en la Abadía de Westminster o en St Paul’s: gratis, llegar con tiempo.'] },
+  { day: 5, free: true, date: 'Vie 25 dic · Londres', title: 'Christofer y Fabián: Navidad', text: 'Navidad en Londres. No hay metro y casi todo cierra.', plan: ['Caminar por Hyde Park y la zona del hotel.', 'Cena de Navidad en el hotel o en un restaurante cercano, con reserva.', 'Dejar las maletas listas: mañana viajan a París.'] },
+  { day: 5, date: 'Vie 25 dic · Guatemala → Madrid', title: 'Navidad en el aire', text: 'Vuelo IB222 desde La Aurora a las 18:15, con escala en San Salvador. Noche a bordo rumbo a Madrid.', plan: ['Comer bien antes de salir y llegar a La Aurora unas 3 horas antes.', 'Ropa cómoda y una muda en la mochila de mano; tratar de dormir en el vuelo.'] },
+  { day: 6, free: true, date: 'Sáb 26 dic · Londres → París', title: 'Christofer y Fabián nos alcanzan', text: 'Viajan de Londres a París y por fin nos juntamos los seis.', plan: ['Salir del hotel antes de las 12:00.', 'Tren Eurostar desde St Pancras (el 26 sí opera; el 25 no).', 'De Gare du Nord a Disney: RER B o D hasta Châtelet–Les Halles y RER A hasta Marne-la-Vallée Chessy, unos 55 minutos.', 'Nos encontramos en Les Villages Nature Paris.'] },
+  { day: 6, date: 'Sáb 26 dic · Madrid → París', title: 'Llegamos a Europa', text: 'Llegada a Madrid (T4S) a las 14:05 y conexión IB589 a las 15:45. Llegada a París Charles de Gaulle (T2D) a las 17:55 y traslado a Les Villages Nature Paris, nuestro hotel de Disney. Christofer y Fabián también llegan a París este día: nos juntamos todos.', plan: ['Conexión corta en Madrid (1 h 40 min): ir directo a la puerta del IB589.', 'Llegando a CDG, traslado a Disney (unos 40 min en auto o el autobús Magical Shuttle).', 'Si llegan con energía, un rato en el Aqualagon del hotel; cena y a descansar: mañana empieza la magia.'] },
+  { day: 7, date: 'Dom 27 dic · Disneyland Paris', title: 'Día de Disney', text: 'Primer día completo en los parques.', plan: ['Llegar a la apertura y empezar por Fantasyland: Peter Pan, Dumbo e It’s a Small World.', 'Adventureland: Piratas del Caribe. Frontierland: Big Thunder Mountain.', 'En la tarde, el desfile de Navidad por Main Street.', 'En la noche, el espectáculo de fuegos artificiales frente al castillo.'] },
+  { day: 8, date: 'Lun 28 dic · Disneyland Paris', title: 'Día de Disney', text: 'Segundo día en los parques.', plan: ['Mañana en el segundo parque (Disney Adventure World, antes Walt Disney Studios): World of Frozen, Ratatouille, Avengers y Toy Story.', 'Tarde de regreso en Disneyland Park: Discoveryland (Buzz Lightyear, Star Wars Hyperspace Mountain) y repetir las favoritas.', 'Fotos con personajes y compras de recuerdos.'] },
+  { day: 9, date: 'Mar 29 dic · Disney → París', title: 'Nos mudamos al centro', text: 'Última mañana en Disney y traslado al hotel en el centro de París.', plan: ['Última mañana en Disney o una comida con personajes.', 'Traslado al centro de París (el tren RER A llega directo en unos 40 min).', 'Al atardecer, subir a la Torre Eiffel (boletos comprados antes).', 'En la noche, ver el centelleo de la torre desde Trocadero y las luces de los Campos Elíseos.', 'Ojo: el Louvre cierra los martes.'] },
+  { day: 10, date: 'Mié 30 dic · París', title: 'París en el centro', text: 'Día completo para recorrer la ciudad.', plan: ['Mañana: Louvre con entradas compradas y paseo por el Jardín de las Tullerías.', 'Mediodía: Notre-Dame, la Sainte-Chapelle y un crepe en la Île de la Cité.', 'Tarde: árbol de Navidad de las Galerías Lafayette y su terraza con vista.', 'Noche: paseo en barco por el Sena con la ciudad iluminada.', 'Dejar las maletas listas: mañana nos cambiamos al apartamento de los Campos Elíseos.'] },
+  { day: 11, date: 'Jue 31 dic · París', title: 'Fin de año en París', text: 'Nos cambiamos al apartamento de los Campos Elíseos y recibimos el 2027 en París, junto al Arco del Triunfo.', plan: ['Salir del apartamento del Louvre antes de las 10:00; pedir que nos guarden las maletas hasta la tarde.', 'Entrada al apartamento de los Campos Elíseos entre las 15:00 y las 22:00.', 'Tarde: Arco del Triunfo y paseo por los Campos Elíseos con las luces de Navidad.', 'Cena temprano cerca del apartamento (reservar: esa noche muchos restaurantes tienen menú especial).', 'Medianoche: espectáculo de luces y fuegos en el Arco del Triunfo. Con los niños, mejor verlo desde una calle lateral, no en plena avenida.', 'Todos: maletas listas antes de salir a ver los fuegos y la van reservada para las 4:00. Mañana salimos todos juntos al aeropuerto: Christofer vuela a las 06:50 y los demás a las 07:10.', 'Una siesta en la tarde ayuda: esta noche se duerme muy poco.'] },
+  { day: 12, date: 'Vie 1 ene · París → Praga', title: '¡Feliz Año Nuevo!', text: 'Primer día del 2027 y madrugón: salimos todos juntos del apartamento hacia las 4:00. Christofer vuela de París a Madrid (IB592, 06:50) y de ahí regresa a Guatemala (IB221, 11:50). Los demás volamos a Praga con Air France (AF1182, 07:10) y llegamos a las 09:05.', plan: ['4:00 · Van reservada al aeropuerto CDG para los seis. Los dos vuelos salen de la terminal 2: el de Air France, de la 2F; el de Iberia, revisarlo en la tarjeta de embarque.', 'Christofer: vuelo IB592 a las 06:50. Llega a Madrid T4 a las 09:05 y pasa a la T4S para el IB221 de las 11:50; llega a Guatemala a las 16:45.', 'Los demás: vuelo AF1182 a las 07:10 desde la terminal 2F. Estar en el aeropuerto a las 5:00 con el check-in en línea ya hecho.', '09:05 · Llegada a Praga, terminal 2. Al Mamaison en Bolt, Uber o taxi (pedir una van).', 'La habitación del Mamaison está pagada desde el 31: podemos entrar al llegar y descansar un rato.', 'Tarde: caminar a la Plaza de la Ciudad Vieja: Reloj Astronómico y mercado de Navidad.', 'Probar el trdelník y un chocolate caliente en el mercado.'] },
+  { day: 13, date: 'Sáb 2 ene · Praga', title: 'Praga', text: 'Día en Praga.', plan: ['Castillo de Praga: Catedral de San Vito y el Callejón del Oro.', 'Cambio de guardia en la entrada del castillo al mediodía.', 'Bajar caminando por Malá Strana, cruzar el Puente de Carlos y subir en funicular al mirador de Petřín.', 'Cena checa: goulash o svíčková.'] },
+  { day: 14, date: 'Dom 3 ene · Praga → Madrid', title: 'Último día en Praga', text: 'Mañana en Praga y vuelo a Madrid a las 18:00, con escala en Palma de Mallorca. Llegamos a Madrid a las 23:20 y al hotel pasada la medianoche.', plan: ['Puente de Carlos muy temprano, casi vacío, para las fotos.', 'Salir del Mamaison antes de las 12:00 y pedir que nos guarden las maletas.', 'Último paseo por el mercado de Navidad, compras de recuerdos y almuerzo.', '15:00 · Salir al aeropuerto de Praga. Llevar las tarjetas de embarque de los dos vuelos en el celular.', '18:00 · Vuelo de Smartwings (QS1164) a Palma de Mallorca; llega a las 20:35. Cenar en el aeropuerto de Praga o llevar algo: en la escala no hay tiempo.', 'Escala en Palma de 1 h 20 min con trasbordo propio: ir directo a la puerta del siguiente vuelo, sin detenerse. Si el primer vuelo se atrasa, avisar de inmediato a Kiwi.com: la conexión está cubierta por su garantía.', '21:55 · Vuelo de Iberia Express (IB1672) a Madrid; llega a las 23:20 a la terminal 4.', 'Taxi al Mola Suites (33 € por carro; para 5 con maletas, dos taxis o una van). Llegamos hacia las 00:30.'] },
+  { day: 15, date: 'Lun 4 ene · Madrid', title: 'Madrid', text: 'Primer día completo en Madrid. Anoche llegamos tarde: hoy se empieza sin prisa.', plan: ['Desayuno tranquilo cerca del hotel.', 'Parque del Retiro: botes en el lago y el Palacio de Cristal.', 'Puerta de Alcalá y la Plaza de Cibeles.', 'Tarde: Puerta del Sol, el oso y el madroño, y la Plaza Mayor.', 'Chocolate con churros en San Ginés.'] },
+  { day: 16, date: 'Mar 5 ene · Madrid', title: 'Cabalgata de Reyes', text: 'Día en Madrid y, por la tarde, la Cabalgata de Reyes.', plan: ['Mañana: Palacio Real y la Catedral de la Almudena.', 'Mediodía: Mercado de San Miguel para comer de todo un poco.', 'Tarde: Cabalgata de Reyes; llegar temprano para encontrar buen lugar para los niños.'] },
+  { day: 17, date: 'Mié 6 ene · Madrid', title: 'Día de Reyes', text: 'Día de Reyes en Madrid, con roscón. Es feriado y muchas tiendas cierran.', plan: ['Desayuno con roscón de Reyes.', 'Tour del estadio Santiago Bernabéu.', 'Tarde: Museo del Prado (revisar horario del feriado) o Templo de Debod al atardecer.', 'Muchas tiendas cierran: dejar las compras para el 4 o el 5.', 'En la noche, hacer las maletas.'] },
+  { day: 18, date: 'Jue 7 ene · Madrid → Guatemala', title: 'De vuelta a casa', text: 'Regresamos desde Madrid (Christofer ya volvió el 1 de enero): vuelo IB221 desde la T4S a las 11:50, directo a Guatemala. Llegada a las 16:45.', plan: ['Salir del Mola Suites a las 8:00 en taxi a la terminal 4 (33 € por carro, unos 30 minutos).', 'Estar en el aeropuerto unas 3 horas antes del vuelo de las 11:50.', '¡Llegada a Guatemala a las 16:45!'] }
 ];
 
 const stays = [
@@ -264,25 +264,27 @@ const recs = [
 // ---------- Fechas del viaje y modo "Hoy" ----------
 // El viaje de un vistazo (pestaña Viaje) y nombres de los aeropuertos.
 const legs = [
-  { day: '★', icon: '🇬🇧', place: 'Londres', dates: '22 al 26 dic', who: 'Solo Christofer y Fabián' },
-  { day: 2, icon: '🏰', place: 'Disneyland Paris', dates: '26 al 29 dic', who: 'Aquí nos juntamos los seis' },
-  { day: 5, icon: '🇫🇷', place: 'París', dates: '29 dic al 1 ene', who: 'Los seis · Año Nuevo' },
-  { day: 8, icon: '🇨🇿', place: 'Praga', dates: '1 al 3 ene', who: 'Cinco: Christofer regresa a Guatemala' },
-  { day: 11, icon: '🇪🇸', place: 'Madrid', dates: '3 al 7 ene', who: 'Cinco · el 7 volvemos a casa' }
+  { day: 1, free: true, icon: '🇬🇧', place: 'Londres', dates: '22 al 26 dic', who: 'Solo Christofer y Fabián' },
+  { day: 6, icon: '🏰', place: 'Disneyland Paris', dates: '26 al 29 dic', who: 'Aquí nos juntamos los seis' },
+  { day: 9, icon: '🇫🇷', place: 'París', dates: '29 dic al 1 ene', who: 'Los seis · Año Nuevo' },
+  { day: 12, icon: '🇨🇿', place: 'Praga', dates: '1 al 3 ene', who: 'Cinco: Christofer regresa a Guatemala' },
+  { day: 15, icon: '🇪🇸', place: 'Madrid', dates: '3 al 7 ene', who: 'Cinco · el 7 volvemos a casa' }
 ];
 const airports = { GUA: 'Guatemala', MAD: 'Madrid', LHR: 'Londres', CDG: 'París', PRG: 'Praga', PMI: 'Palma' };
 
 const TRIP_FIRST = '2026-12-21';
 const TRIP_LAST = '2027-01-07';
-const dayPlace = { '★': 'Londres', 2: 'Disneyland Paris', 3: 'Disneyland Paris', 4: 'Disneyland Paris', 5: 'París', 6: 'París', 7: 'París', 8: 'Praga', 9: 'Praga', 10: 'Praga', 11: 'Madrid', 12: 'Madrid', 13: 'Madrid', 14: 'Madrid' };
+// Ciudad de cada día para la familia; las tarjetas de Christofer y Fabián (free) son de Londres.
+const dayPlace = { 6: 'Disneyland Paris', 7: 'Disneyland Paris', 8: 'Disneyland Paris', 9: 'París', 10: 'París', 11: 'París', 12: 'Praga', 13: 'Praga', 14: 'Praga', 15: 'Madrid', 16: 'Madrid', 17: 'Madrid', 18: 'Madrid' };
+const placeOf = (it) => (it.free ? 'Londres' : dayPlace[it.day]);
 
 function isoOf(date) {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
-// El día 1 es el 25 de diciembre de 2026.
+// El día 1 es el 21 de diciembre de 2026, cuando salen Christofer y Fabián.
 function dayIso(day) {
-  return isoOf(new Date(2026, 11, 25 + (day - 1)));
+  return isoOf(new Date(2026, 11, 21 + (day - 1)));
 }
 
 // Para probar cómo se verá un día del viaje: agregar ?hoy=2026-12-30 al enlace.
@@ -290,9 +292,6 @@ function todayIso() {
   const q = new URLSearchParams(window.location.search).get('hoy');
   return q && /^\d{4}-\d{2}-\d{2}$/.test(q) ? q : isoOf(new Date());
 }
-
-// Fecha de una tarjeta: las de Christofer y Fabián en Londres (★) traen la suya.
-const itemIso = (it) => it.iso || dayIso(it.day);
 
 const slug = (text) => text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-');
 
@@ -1675,19 +1674,19 @@ function renderToday() {
     return null;
   }
 
-  const todays = itinerary.filter((it) => itemIso(it) === t);
+  const todays = itinerary.filter((it) => dayIso(it.day) === t);
   const tomorrowIso = isoOf(new Date(y, mo - 1, d + 1));
-  const tomorrow = itinerary.filter((it) => itemIso(it) === tomorrowIso);
+  const tomorrow = itinerary.filter((it) => dayIso(it.day) === tomorrowIso);
   const tonight = stays.filter((h) => h.from <= t && t < h.to);
-  const place = todays.map((it) => dayPlace[it.day]).filter(Boolean).pop() || null;
+  const place = todays.map(placeOf).filter(Boolean).pop() || null;
   const restDays = daysUntil('2026-12-25', t);
 
   // Nota de la portada durante el viaje.
   const note = document.getElementById('departedNote');
-  const dayNumber = daysUntil(t, '2026-12-25') + 1;
+  const dayNumber = daysUntil(t, TRIP_FIRST) + 1;
   note.textContent = restDays > 0
-    ? `Christofer y Fabián ya están de viaje. Los demás salimos en ${restDays} ${plural(restDays, 'día', 'días')}.`
-    : `Día ${dayNumber} de 14${dayPlace[dayNumber] ? ` · ${dayPlace[dayNumber] === 'Disneyland Paris' ? 'Disney' : dayPlace[dayNumber]}` : ''}`;
+    ? `Día ${dayNumber} de 18 · Christofer y Fabián ya están de viaje. Los demás salimos en ${restDays} ${plural(restDays, 'día', 'días')}.`
+    : `Día ${dayNumber} de 18${dayPlace[dayNumber] ? ` · ${dayPlace[dayNumber] === 'Disneyland Paris' ? 'Disney' : dayPlace[dayNumber]}` : ''}`;
 
   const dayHtml = (it) => {
     const plan = it.plan || [];
@@ -1696,7 +1695,7 @@ function renderToday() {
       <span class="day-title">${it.title}</span>
       <p class="day-text">${it.text}</p>
       ${plan.length ? `<ul class="day-plan">${plan.map((line) => `<li>${line}</li>`).join('')}</ul>` : ''}
-      ${tourChipsHtml(toursOn(t).filter((x) => (x.place === 'Londres') === (it.day === '★')))}
+      ${tourChipsHtml(toursOn(t).filter((x) => (x.place === 'Londres') === !!it.free))}
     </article>`;
   };
 
@@ -1936,8 +1935,8 @@ function renderTrip() {
     </article>`).join('');
 
   dayList.innerHTML = itinerary.map((d) => {
-    const isToday = itemIso(d) === today;
-    const isPast = today <= TRIP_LAST && itemIso(d) < today;
+    const isToday = dayIso(d.day) === today;
+    const isPast = today <= TRIP_LAST && dayIso(d.day) < today;
     return `
     <article class="day-card${d.free ? ' free' : ''}${isToday ? ' today' : ''}${isPast ? ' past' : ''}" data-day="${d.day}">
       <span class="day-date">${d.date}${isToday ? ' <b class="today-badge">Hoy</b>' : ''}</span>
@@ -1945,7 +1944,7 @@ function renderTrip() {
       <p class="day-text">${d.text}</p>
       ${d.plan ? `<details class="day-more"${isToday ? ' open' : ''}><summary>el plan del día</summary>
       <ul class="day-plan">${d.plan.map((it) => `<li>${it}</li>`).join('')}</ul>
-      ${tourChipsHtml(toursOn(itemIso(d)).filter((x) => (x.place === 'Londres') === (d.day === '★')))}
+      ${tourChipsHtml(toursOn(dayIso(d.day)).filter((x) => (x.place === 'Londres') === !!d.free))}
       </details>` : ''}
     </article>`;
   }).join('');
@@ -1953,7 +1952,7 @@ function renderTrip() {
   // El viaje de un vistazo: una fila por ciudad, que baja hasta su primer día.
   const glance = document.getElementById('tripGlance');
   if (glance) {
-    glance.innerHTML = legs.map((g) => `<button type="button" class="glance-row" data-day-go="${g.day}">
+    glance.innerHTML = legs.map((g) => `<button type="button" class="glance-row" data-day-go="${g.day}"${g.free ? ' data-free' : ''}>
       <span class="glance-ico">${g.icon}</span>
       <span class="glance-text"><b>${g.place}</b><i>${g.who}</i></span>
       <span class="glance-dates">${g.dates}</span>
@@ -2045,7 +2044,7 @@ document.addEventListener('click', (ev) => {
   if (stBtn) { showStation(stBtn.dataset.station, Number(stBtn.dataset.i)); return; }
   const dayGo = ev.target.closest('[data-day-go]');
   if (dayGo) {
-    const card = document.querySelector(`#dayList .day-card[data-day="${dayGo.dataset.dayGo}"]`);
+    const card = document.querySelector(`#dayList .day-card${'free' in dayGo.dataset ? '.free' : ':not(.free)'}[data-day="${dayGo.dataset.dayGo}"]`);
     if (card) {
       const more = card.querySelector('.day-more');
       if (more) more.open = true;
