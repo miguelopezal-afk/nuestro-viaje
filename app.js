@@ -324,7 +324,6 @@ const pendientes = [
 const traslados = [
   { group: 'Christofer y Fabián', items: [
     { id: 't-cf-heathrow', title: '22 dic · De Heathrow al hotel', text: 'Aterrizan a las 17:15 en la T5. El taxi cuesta unas £60–90 y el metro, £5.90 cada uno: la línea Piccadilly los deja a 5 minutos del hotel.' },
-    { id: 't-cf-misa', title: '24 dic · De la misa de medianoche al hotel', text: 'Si van, regresen en taxi o Uber: a esa hora ya no hay metro. El 25 tampoco hay transporte.' },
     { id: 't-cf-stpancras', title: '26 dic · Del hotel a St Pancras', text: 'Son unos 30 minutos en taxi. El metro va con horario reducido, así que lo más seguro es dejar pedido el taxi. Lleguen entre 60 y 90 minutos antes del Eurostar.' },
     { id: 't-cf-disney', title: '26 dic · De Gare du Nord al hotel de Disney', text: 'En tren RER son unos 55 minutos hasta Marne-la-Vallée Chessy y 2,55 € cada uno. De esa estación al hotel, taxi o Uber de unos 15 minutos.' },
     { id: 't-c-aurora', title: '1 ene · Christofer, de La Aurora a la casa', text: 'Llegas a las 16:45. Dejemos arreglado quién te recoge.' }
