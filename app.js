@@ -33,7 +33,7 @@ function updateCountdown() {
 }
 
 const itinerary = [
-  { day: 1, free: true, date: 'Lun 21 dic · Guatemala → Madrid', title: 'Christofer y Fabián salen primero', text: 'Vuelo IB222 desde La Aurora a las 18:15, con escala en San Salvador. Noche a bordo rumbo a Madrid.', plan: ['Tener aprobado el permiso ETA del Reino Unido antes de salir.', 'Llegar a La Aurora unas 3 horas antes.'] },
+  { day: 1, free: true, date: 'Lun 21 dic · Guatemala → Madrid', title: 'Christofer y Fabián salen primero', text: 'Vuelo IB222 desde La Aurora a las 18:15, con escala en San Salvador. Noche a bordo rumbo a Madrid.', plan: ['Llevar el mismo pasaporte con el que sacaron el ETA del Reino Unido (ya aprobado).', 'Llegar a La Aurora unas 3 horas antes.'] },
   { day: 2, free: true, date: 'Mar 22 dic · Madrid → Londres', title: 'Christofer y Fabián llegan a Londres', text: 'Llegada a Madrid (T4S) a las 14:05 y conexión IB721 a las 15:50. Llegada a Heathrow (T5) a las 17:15.', plan: ['Conexión en Madrid de 1 h 45 min: ir directo a la puerta del IB721.', 'De Heathrow al hotel: línea Piccadilly directa de la T5 a Gloucester Road, unos 45 minutos.', 'Entrada al London Marriott Kensington y cena tranquila.'] },
   { day: 3, free: true, date: 'Mié 23 dic · Londres', title: 'Christofer y Fabián: Torre de Londres', text: 'Primer día completo en Londres.', plan: ['Torre de Londres (cierra del 24 al 26) y Tower Bridge.', 'En la noche, luces de Regent Street y Covent Garden.'] },
   { day: 4, free: true, date: 'Jue 24 dic · Londres', title: 'Christofer y Fabián: Nochebuena', text: 'Nochebuena en Londres. Varios lugares cierran temprano.', plan: ['Westminster, Big Ben y London Eye.', 'Cambio de guardia en Buckingham (revisar el horario).', 'Villancicos o misa de medianoche en la Abadía de Westminster o en St Paul’s: gratis, llegar con tiempo.'] },
@@ -189,7 +189,7 @@ const recs = [
   },
   {
     photo: 'assets/foto-praga.jpg',
-    place: 'Praga', who: 'Todos menos Christofer · 1 al 3 ene',
+    place: 'Praga', who: '1 al 3 ene',
     xmas: [
       '<b>Mercado de la Plaza de la Ciudad Vieja:</b> el más bonito de Europa para muchos, con el árbol gigante, el belén y las casitas de madera. Sigue abierto hasta el 6 de enero, así que nos toca.',
       '<b>Mercado de la Plaza de Wenceslao:</b> también hasta el 6 de enero, de 10:00 a 22:00. Más comida y menos gente que en la Ciudad Vieja.',
@@ -225,7 +225,7 @@ const recs = [
   },
   {
     photo: 'assets/foto-madrid.jpg',
-    place: 'Madrid', who: 'Todos menos Christofer · 3 al 7 ene',
+    place: 'Madrid', who: '3 al 7 ene',
     xmas: [
       '<b>Ojo:</b> el mercado de Navidad de la Plaza Mayor cierra el 31 de diciembre; cuando lleguemos ya no estará.',
       '<b>Belenes:</b> en Madrid lo típico son los nacimientos. El de la Real Casa de Correos en la Puerta del Sol (hasta el 6 de enero, de 10:00 a 22:00), el de CentroCentro en Cibeles (hasta el 5; cierra los lunes, así que el 4 no abre, y el 5 solo de 10:30 a 13:00) y el napolitano del Palacio Real. Son gratis; a veces hay fila.',
@@ -308,7 +308,7 @@ const store = {
 // ---------- Listas con casillas ----------
 // done: true = ya está hecho para todos (se cambia aquí en el código).
 const pendientes = [
-  { id: 'p-eta', title: 'Permiso ETA del Reino Unido para Christofer y Fabián', text: 'Con pasaporte guatemalteco se necesita un permiso electrónico (ETA) para entrar al Reino Unido. Se pide en la app «UK ETA» o en gov.uk, antes de volar el 21.', href: 'https://www.gov.uk/eta', link: 'Pedir el ETA' },
+  { id: 'p-eta', done: true, title: 'Permiso ETA del Reino Unido para Christofer y Fabián', text: 'Con pasaporte guatemalteco se necesita un permiso electrónico (ETA) para entrar al Reino Unido. Se pide en la app «UK ETA» o en gov.uk, antes de volar el 21.', href: 'https://www.gov.uk/eta', link: 'Pedir el ETA' },
   { id: 'p-eurostar', title: 'Boletos Londres → París de Christofer y Fabián', text: 'Tren Eurostar del sábado 26 de diciembre, desde St Pancras.', href: 'https://www.eurostar.com', link: 'Eurostar' },
   { id: 'p-van-cdg', title: 'Reservar la van al aeropuerto para el 1 de enero a las 4:00', text: 'Para los seis con maletas, del apartamento de los Campos Elíseos a CDG terminal 2. Christofer vuela a las 06:50 y los demás a las 07:10. Reservar con días de anticipación: en la madrugada de Año Nuevo casi no hay taxis.' },
   { id: 'p-mamaison', title: 'Avisar al Mamaison de Praga que llegamos el 1 de enero', text: 'La reserva empieza el 31 y no es reembolsable: que no la cancelen por no llegar esa noche. Llegamos el 1 hacia las 10:30 de la mañana; pedir que la habitación esté lista. Avisar también que seremos 5 y no 6.', href: 'tel:+420221022102', link: 'Llamar al hotel' },
