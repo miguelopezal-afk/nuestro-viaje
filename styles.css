@@ -436,3 +436,6 @@ section[id], .rec-card { scroll-margin-top: calc(58px + env(safe-area-inset-top)
 .warn-banner { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 0; width: 100%; margin: 12px 0; padding: 11px 12px; border: 2px solid #d92d20; border-radius: 12px; background: #fff5f3; color: var(--ink); font: inherit; font-size: 0.88rem; font-weight: 700; line-height: 1.35; text-align: left; cursor: pointer; }
 .warn-banner span { grid-column: 1 / -1; justify-self: start; margin-right: 0; }
 .warn-banner i { padding-left: 8px; color: #b42318; font-style: normal; font-weight: 900; white-space: nowrap; }
+
+/* Estado de la reserva en la tarjeta del hotel */
+.hotel-card .hotel-book { margin: 6px 0 0; color: var(--green); font-size: 0.84rem; font-weight: 800; line-height: 1.35; }

@@ -40,14 +40,14 @@ const itinerary = [
   { day: 4, date: 'Lun 28 dic · Disneyland Paris', title: 'Día de Disney', text: 'Segundo día en los parques.', plan: ['Mañana en el segundo parque (Disney Adventure World, antes Walt Disney Studios): World of Frozen, Ratatouille, Avengers y Toy Story.', 'Tarde de regreso en Disneyland Park: Discoveryland (Buzz Lightyear, Star Wars Hyperspace Mountain) y repetir las favoritas.', 'Fotos con personajes y compras de recuerdos.'] },
   { day: 5, date: 'Mar 29 dic · Disney → París', title: 'Nos mudamos al centro', text: 'Última mañana en Disney y traslado al hotel en el centro de París.', plan: ['Última mañana en Disney o una comida con personajes.', 'Traslado al centro de París (el tren RER A llega directo en unos 40 min).', 'Al atardecer, subir a la Torre Eiffel (boletos comprados antes).', 'En la noche, ver el centelleo de la torre desde Trocadero y las luces de los Campos Elíseos.', 'Ojo: el Louvre cierra los martes.'] },
   { day: 6, date: 'Mié 30 dic · París', title: 'París en el centro', text: 'Día completo para recorrer la ciudad.', plan: ['Mañana: Louvre con entradas compradas y paseo por el Jardín de las Tullerías.', 'Mediodía: Notre-Dame, la Sainte-Chapelle y un crepe en la Île de la Cité.', 'Tarde: árbol de Navidad de las Galerías Lafayette y su terraza con vista.', 'Noche: paseo en barco por el Sena con la ciudad iluminada.', 'Dejar las maletas listas: mañana nos cambiamos al apartamento de los Campos Elíseos.'] },
-  { day: 7, date: 'Jue 31 dic · París', title: 'Fin de año en París', text: 'Nos cambiamos al apartamento de los Campos Elíseos y recibimos el 2027 en París, junto al Arco del Triunfo.', plan: ['Salir del apartamento del Louvre antes de las 10:00; pedir que nos guarden las maletas hasta la tarde.', 'Entrada al apartamento de los Campos Elíseos entre las 15:00 y las 22:00.', 'Tarde: Arco del Triunfo y paseo por los Campos Elíseos con las luces de Navidad.', 'Cena temprano cerca del apartamento (reservar: esa noche muchos restaurantes tienen menú especial).', 'Medianoche: espectáculo de luces y fuegos en el Arco del Triunfo. Con los niños, mejor verlo desde una calle lateral, no en plena avenida.', 'Christofer: dejar la maleta lista y el taxi reservado; sale hacia las 4:00 de la madrugada al aeropuerto.'] },
-  { day: 8, date: 'Vie 1 ene · París → Praga', title: '¡Feliz Año Nuevo!', text: 'Primer día del 2027. Christofer se despide de madrugada: vuela de París a Madrid (IB592, 06:50) y de ahí regresa a Guatemala (IB221, 11:50). Los demás salimos del apartamento antes de las 11:00 y volamos de París a Praga.', plan: ['Christofer: taxi a CDG hacia las 4:00 para el vuelo de las 06:50. Llega a Madrid T4 a las 09:05 y pasa a la T4S para el IB221 de las 11:50; llega a Guatemala a las 16:45.', 'Los demás: mañana tranquila y maletas listas antes de las 11:00.', 'Al aeropuerto CDG para el vuelo a Praga (por comprar).', 'Llegando, entrar al Mamaison y caminar a la Plaza de la Ciudad Vieja: Reloj Astronómico y mercado de Navidad.', 'Probar el trdelník y un chocolate caliente en el mercado.'] },
+  { day: 7, date: 'Jue 31 dic · París', title: 'Fin de año en París', text: 'Nos cambiamos al apartamento de los Campos Elíseos y recibimos el 2027 en París, junto al Arco del Triunfo.', plan: ['Salir del apartamento del Louvre antes de las 10:00; pedir que nos guarden las maletas hasta la tarde.', 'Entrada al apartamento de los Campos Elíseos entre las 15:00 y las 22:00.', 'Tarde: Arco del Triunfo y paseo por los Campos Elíseos con las luces de Navidad.', 'Cena temprano cerca del apartamento (reservar: esa noche muchos restaurantes tienen menú especial).', 'Medianoche: espectáculo de luces y fuegos en el Arco del Triunfo. Con los niños, mejor verlo desde una calle lateral, no en plena avenida.', 'Todos: maletas listas antes de salir a ver los fuegos y la van reservada para las 4:00. Mañana salimos todos juntos al aeropuerto: Christofer vuela a las 06:50 y los demás a las 07:10.', 'Una siesta en la tarde ayuda: esta noche se duerme muy poco.'] },
+  { day: 8, date: 'Vie 1 ene · París → Praga', title: '¡Feliz Año Nuevo!', text: 'Primer día del 2027 y madrugón: salimos todos juntos del apartamento hacia las 4:00. Christofer vuela de París a Madrid (IB592, 06:50) y de ahí regresa a Guatemala (IB221, 11:50). Los demás volamos a Praga con Air France (AF1182, 07:10) y llegamos a las 09:05.', plan: ['4:00 · Van reservada al aeropuerto CDG para los seis. Los dos vuelos salen de la terminal 2: el de Air France, de la 2F; el de Iberia, revisarlo en la tarjeta de embarque.', 'Christofer: vuelo IB592 a las 06:50. Llega a Madrid T4 a las 09:05 y pasa a la T4S para el IB221 de las 11:50; llega a Guatemala a las 16:45.', 'Los demás: vuelo AF1182 a las 07:10 desde la terminal 2F. Estar en el aeropuerto a las 5:00 con el check-in en línea ya hecho.', '09:05 · Llegada a Praga, terminal 2. Al Mamaison en Bolt, Uber o taxi (pedir una van).', 'La habitación del Mamaison está pagada desde el 31: podemos entrar al llegar y descansar un rato.', 'Tarde: caminar a la Plaza de la Ciudad Vieja: Reloj Astronómico y mercado de Navidad.', 'Probar el trdelník y un chocolate caliente en el mercado.'] },
   { day: 9, date: 'Sáb 2 ene · Praga', title: 'Praga', text: 'Día en Praga.', plan: ['Castillo de Praga: Catedral de San Vito y el Callejón del Oro.', 'Cambio de guardia en la entrada del castillo al mediodía.', 'Bajar caminando por Malá Strana, cruzar el Puente de Carlos y subir en funicular al mirador de Petřín.', 'Cena checa: goulash o svíčková.'] },
-  { day: 10, date: 'Dom 3 ene · Praga → Madrid', title: 'Último día en Praga', text: 'Mañana en Praga y vuelo en la tarde a Madrid.', plan: ['Puente de Carlos muy temprano, casi vacío, para las fotos.', 'Último paseo por el mercado de Navidad y compras de recuerdos.', 'En la tarde, al aeropuerto para el vuelo a Madrid.'] },
-  { day: 11, date: 'Lun 4 ene · Madrid', title: 'Madrid', text: 'Primer día completo en Madrid.', plan: ['Parque del Retiro: botes en el lago y el Palacio de Cristal.', 'Puerta de Alcalá y la Plaza de Cibeles.', 'Tarde: Puerta del Sol, el oso y el madroño, y la Plaza Mayor.', 'Chocolate con churros en San Ginés.'] },
+  { day: 10, date: 'Dom 3 ene · Praga → Madrid', title: 'Último día en Praga', text: 'Mañana en Praga y vuelo a Madrid a las 18:00, con escala en Palma de Mallorca. Llegamos a Madrid a las 23:20 y al hotel pasada la medianoche.', plan: ['Puente de Carlos muy temprano, casi vacío, para las fotos.', 'Salir del Mamaison antes de las 12:00 y pedir que nos guarden las maletas.', 'Último paseo por el mercado de Navidad, compras de recuerdos y almuerzo.', '15:00 · Salir al aeropuerto de Praga. Llevar las tarjetas de embarque de los dos vuelos en el celular.', '18:00 · Vuelo de Smartwings (QS1164) a Palma de Mallorca; llega a las 20:35. Cenar en el aeropuerto de Praga o llevar algo: en la escala no hay tiempo.', 'Escala en Palma de 1 h 20 min con trasbordo propio: ir directo a la puerta del siguiente vuelo, sin detenerse. Si el primer vuelo se atrasa, avisar de inmediato a Kiwi.com: la conexión está cubierta por su garantía.', '21:55 · Vuelo de Iberia Express (IB1672) a Madrid; llega a las 23:20 a la terminal 4.', 'Taxi al Mola Suites (33 € por carro; para 5 con maletas, dos taxis o una van). Llegamos hacia las 00:30.'] },
+  { day: 11, date: 'Lun 4 ene · Madrid', title: 'Madrid', text: 'Primer día completo en Madrid. Anoche llegamos tarde: hoy se empieza sin prisa.', plan: ['Desayuno tranquilo cerca del hotel.', 'Parque del Retiro: botes en el lago y el Palacio de Cristal.', 'Puerta de Alcalá y la Plaza de Cibeles.', 'Tarde: Puerta del Sol, el oso y el madroño, y la Plaza Mayor.', 'Chocolate con churros en San Ginés.'] },
   { day: 12, date: 'Mar 5 ene · Madrid', title: 'Cabalgata de Reyes', text: 'Día en Madrid y, por la tarde, la Cabalgata de Reyes.', plan: ['Mañana: Palacio Real y la Catedral de la Almudena.', 'Mediodía: Mercado de San Miguel para comer de todo un poco.', 'Tarde: Cabalgata de Reyes; llegar temprano para encontrar buen lugar para los niños.'] },
   { day: 13, date: 'Mié 6 ene · Madrid', title: 'Día de Reyes', text: 'Día de Reyes en Madrid, con roscón. Es feriado y muchas tiendas cierran.', plan: ['Desayuno con roscón de Reyes.', 'Tour del estadio Santiago Bernabéu.', 'Tarde: Museo del Prado (revisar horario del feriado) o Templo de Debod al atardecer.', 'Muchas tiendas cierran: dejar las compras para el 4 o el 5.', 'En la noche, hacer las maletas.'] },
-  { day: 14, date: 'Jue 7 ene · Madrid → Guatemala', title: 'De vuelta a casa', text: 'Regresamos desde Madrid (Christofer ya volvió el 1 de enero): vuelo IB221 desde la T4S a las 11:50, directo a Guatemala. Llegada a las 16:45.', plan: ['Salir del hotel hacia las 8:00 rumbo a la T4S (metro o taxi).', 'Estar en el aeropuerto unas 3 horas antes del vuelo de las 11:50.', '¡Llegada a Guatemala a las 16:45!'] }
+  { day: 14, date: 'Jue 7 ene · Madrid → Guatemala', title: 'De vuelta a casa', text: 'Regresamos desde Madrid (Christofer ya volvió el 1 de enero): vuelo IB221 desde la T4S a las 11:50, directo a Guatemala. Llegada a las 16:45.', plan: ['Salir del Mola Suites a las 8:00 en taxi a la terminal 4 (33 € por carro, unos 30 minutos).', 'Estar en el aeropuerto unas 3 horas antes del vuelo de las 11:50.', '¡Llegada a Guatemala a las 16:45!'] }
 ];
 
 const stays = [
@@ -59,9 +59,10 @@ const stays = [
     q: '4 Rue Étienne Marcel, 75002 Paris', taxi: { phrase: 'Bonjour, pouvez-vous nous emmener à cette adresse, s’il vous plaît ? Merci.', lines: ['Apartments du Louvre – Le Marais', '4 rue Étienne Marcel', '75002 Paris'] } },
   { from: '2026-12-31', to: '2027-01-01', place: 'París', city: 'París · Año Nuevo', dates: '31 dic al 1 ene', nights: '1 noche', name: 'Champs Elysée Arc de Triomphe 2 Bedroom Apartment', addr: '5 Rue de Courcelles, 8º distrito, 75008 París', hours: 'Entrada de 15:00 a 22:00 · salida antes de las 11:00',
     q: '5 Rue de Courcelles, 75008 Paris', taxi: { phrase: 'Bonjour, pouvez-vous nous emmener à cette adresse, s’il vous plaît ? Merci.', lines: ['5 rue de Courcelles', '75008 Paris', '(près des Champs-Élysées)'] } },
-  { from: '2027-01-01', to: '2027-01-03', place: 'Praga', city: 'Praga', dates: '31 dic al 3 ene', nights: 'llegamos el 1 ene', name: 'Mamaison Residence Downtown Prague', addr: 'Na Rybníčku 5, 120 00 Praga', tel: '+420 221 022 102', hours: 'Entrada desde las 15:00 · salida antes de las 12:00',
+  { from: '2027-01-01', to: '2027-01-03', place: 'Praga', city: 'Praga', dates: '31 dic al 3 ene', nights: 'llegamos el 1 ene', name: 'Mamaison Residence Downtown Prague', addr: 'Na Rybníčku 5, 120 00 Praga', tel: '+420 221 022 102', hours: 'Entrada desde las 15:00 · salida antes de las 12:00', book: 'Reserva confirmada · £1,484 · no reembolsable',
     q: 'Mamaison Residence Downtown Prague, Na Rybníčku 5, Praha', taxi: { phrase: 'Dobrý den, prosím, odvezte nás na tuto adresu. Děkujeme.', lines: ['Mamaison Residence Downtown Prague', 'Na Rybníčku 1329/5', '120 00 Praha 2'] } },
-  { from: '2027-01-03', to: '2027-01-07', place: 'Madrid', city: 'Madrid', dates: '3 al 7 ene', nights: '4 noches · regreso a casa', pending: 'Hotel por reservar' }
+  { from: '2027-01-03', to: '2027-01-07', place: 'Madrid', city: 'Madrid', dates: '3 al 7 ene', nights: '4 noches · regreso a casa', name: 'Mola Suites', addr: 'Calle de Atocha 16, 28012 Madrid · Plaza de Jacinto Benavente, a 5 minutos de Sol', hours: 'Entrada desde las 15:00 · salida antes de las 11:00 (confirmar con el hotel)', book: 'Reserva confirmada · £1,275 · cancelación gratis',
+    q: 'Mola Suites, Calle de Atocha 16, 28012 Madrid', taxi: { phrase: 'Buenas noches. A esta dirección, por favor. Gracias.', lines: ['Mola Suites', 'Calle de Atocha 16', '28012 Madrid', '(Plaza de Jacinto Benavente)'] } }
 ];
 
 const recs = [
@@ -147,7 +148,7 @@ const recs = [
       '<b>Vitrinas animadas:</b> las de las Galerías Lafayette y las de Printemps, una al lado de la otra en el Boulevard Haussmann. A los niños les encantan.',
       '<b>Jardin d’Acclimatation:</b> parque de juegos para niños en el Bois de Boulogne; la línea 1 del metro llega a Les Sablons. Buena opción para la mañana del 31 desde los Campos Elíseos (revisar horario).',
       '<b>Año Nuevo (31):</b> luces proyectadas en el Arco del Triunfo y fuegos a medianoche. Reserven la cena con tiempo: esa noche muchos restaurantes solo tienen menú especial.',
-      '<b>1 de enero:</b> museos, tiendas y la mayoría de los restaurantes cierran. Es día de descanso y de viajar a Praga.'
+      '<b>1 de enero:</b> salimos al aeropuerto a las 4:00 de la madrugada; el vuelo a Praga es a las 07:10.'
     ],
     items: [
       '<b>Torre Eiffel:</b> subir con boletos comprados en línea (se agotan); en la noche ver el centelleo de luces cada hora en punto desde Trocadero.',
@@ -177,7 +178,7 @@ const recs = [
       '<b>Caminando:</b> los Campos Elíseos (unos 10 min), el Arco del Triunfo (unos 20 min) y el Parque Monceau, con juegos para los niños (unos 10 min, subiendo por la misma Rue de Courcelles).',
       '<b>Metro:</b> Saint-Philippe-du-Roule (línea 9) y Miromesnil (líneas 9 y 13) quedan a pocos minutos. La noche del 31 cierran algunas estaciones cerca de los Campos Elíseos.',
       '<b>Galerías Lafayette:</b> unos 20 minutos caminando por el Boulevard Haussmann, por si quieren ir el 31 en la mañana.',
-      '<b>A CDG el 1 de enero:</b> con 5 personas y maletas, un taxi o van (unos 55–65 € tarifa fija, 45 minutos). Salida del apartamento antes de las 11:00. Christofer sale aparte, hacia las 4:00: reserven su taxi con anticipación, porque en la madrugada de Año Nuevo casi no hay.'
+      '<b>A CDG el 1 de enero:</b> salimos todos juntos a las 4:00. Christofer vuela a las 06:50 y los demás a las 07:10, los dos desde la terminal 2. Somos 6 con maletas: hace falta una van (tarifa fija de unos 56–65 € más suplementos, 35–45 minutos). Resérvenla con días de anticipación, porque en la madrugada de Año Nuevo casi no hay taxis.'
     ],
     tip: 'El metro es la forma más rápida de moverse; cada persona necesita su tarjeta Navigo Easy o los boletos en el celular. Cuidado con los carteristas en el metro, en la Torre Eiffel y en Montmartre. Muchos museos son gratis para menores de 18. El 1 de enero casi todos los museos y muchas tiendas cierran.'
   },
@@ -243,12 +244,15 @@ const recs = [
       '<b>Para los niños:</b> el Parque Warner, el Zoo Aquarium o el Museo del Ferrocarril.',
       '<b>Qué comer:</b> chocolate con churros en San Ginés, bocadillo de calamares en la Plaza Mayor, tapas en el Mercado de San Miguel y jamón ibérico.'
     ],
-    hotel: 'Hotel por reservar',
+    hotel: 'Mola Suites · Calle de Atocha 16, junto a Sol',
     nearby: [
-      'Cuando reserven el hotel, mándenme la dirección y les armo esta parte: qué queda caminando, qué metro tomar y cómo ir a la T4 el 7 en la mañana.',
-      '<b>Sugerencia para elegir zona:</b> entre Sol, Gran Vía, Ópera y el Retiro todo queda a pie, y desde Atocha, Recoletos o Nuevos Ministerios hay tren directo a la T4 (Cercanías C-1 o C-10, 22 a 29 minutos).'
+      '<b>Ubicación:</b> en la Plaza de Jacinto Benavente, al lado del Teatro Calderón. Es pleno centro: casi todo se hace caminando.',
+      '<b>Caminando:</b> Puerta del Sol y Plaza Mayor (5 min), San Ginés y Mercado de San Miguel (7 min), Gran Vía (11 min), Palacio Real y Museo del Prado (unos 15 min cada uno, en direcciones opuestas).',
+      '<b>Metro:</b> Tirso de Molina (línea 1) a 4 minutos y Sol (líneas 1, 2 y 3) a 5.',
+      '<b>Llegada el 3 de enero:</b> el vuelo aterriza a las 23:20 en la terminal 4. A esa hora, taxi: tarifa fija de 33 € por carro; para 5 con maletas, dos taxis o una van. Unos 30 minutos.',
+      '<b>Al aeropuerto el 7:</b> taxi a la terminal 4 saliendo a las 8:00. En tren también se puede: línea 1 de Tirso de Molina a Atocha (3 paradas) y ahí el Cercanías C-1 o C-10 directo a la T4.'
     ],
-    tip: 'El 6 de enero es feriado y muchas tiendas cierran: hagan las compras el 4 o el 5. Los españoles cenan tarde, muchos restaurantes abren para cenar a las 20:30 o 21:00. El 7 el vuelo sale a las 11:50 de la T4S: estén en el aeropuerto unas 3 horas antes.'
+    tip: 'El 6 de enero es feriado y muchas tiendas cierran: hagan las compras el 4 o el 5. Los españoles cenan tarde, muchos restaurantes abren para cenar a las 20:30 o 21:00. El hotel queda junto a Sol, la zona con más carteristas: lo de valor, en la habitación. El 7 el vuelo sale a las 11:50 de la T4S: estén en el aeropuerto unas 3 horas antes.'
   }
 ];
 
@@ -289,11 +293,11 @@ const store = {
 const pendientes = [
   { id: 'p-eta', title: 'Permiso ETA del Reino Unido para Christofer y Fabián', text: 'Con pasaporte guatemalteco se necesita un permiso electrónico (ETA) para entrar al Reino Unido. Se pide en la app «UK ETA» o en gov.uk, antes de volar el 21.', href: 'https://www.gov.uk/eta', link: 'Pedir el ETA' },
   { id: 'p-eurostar', title: 'Boletos Londres → París de Christofer y Fabián', text: 'Tren Eurostar del sábado 26 de diciembre, desde St Pancras.', href: 'https://www.eurostar.com', link: 'Eurostar' },
-  { id: 'p-taxi-christofer', title: 'Reservar el taxi de Christofer al aeropuerto', text: 'Para el 1 de enero a las 4:00, del apartamento de los Campos Elíseos a CDG. Su vuelo sale a las 06:50.' },
-  { id: 'p-cdg-prg', title: 'Vuelo París CDG → Praga', text: 'Viernes 1 de enero, después de las 11:00 · 5 boletos (3 adultos y 2 niños); Christofer ya no va.' },
-  { id: 'p-prg-mad', title: 'Vuelo Praga → Madrid', text: 'Domingo 3 de enero en la tarde · 5 boletos (3 adultos y 2 niños).' },
-  { id: 'p-madrid', title: 'Hotel de Madrid', text: 'Del 3 al 7 de enero, 4 noches, para 5 (3 adultos y 2 niños). Entre Sol, Gran Vía, Ópera y el Retiro todo queda a pie.' },
-  { id: 'p-mamaison', title: 'Avisar al Mamaison de Praga que llegamos el 1 de enero', text: 'La reserva empieza el 31: que no la cancelen por no llegar esa noche. Avisar también que seremos 5 y no 6.', href: 'tel:+420221022102', link: 'Llamar al hotel' }
+  { id: 'p-van-cdg', title: 'Reservar la van al aeropuerto para el 1 de enero a las 4:00', text: 'Para los seis con maletas, del apartamento de los Campos Elíseos a CDG terminal 2. Christofer vuela a las 06:50 y los demás a las 07:10. Reservar con días de anticipación: en la madrugada de Año Nuevo casi no hay taxis.' },
+  { id: 'p-mamaison', title: 'Avisar al Mamaison de Praga que llegamos el 1 de enero', text: 'La reserva empieza el 31 y no es reembolsable: que no la cancelen por no llegar esa noche. Llegamos el 1 hacia las 10:30 de la mañana; pedir que la habitación esté lista. Avisar también que seremos 5 y no 6.', href: 'tel:+420221022102', link: 'Llamar al hotel' },
+  { id: 'p-kiwi-equipaje', title: 'Revisar el equipaje del vuelo Praga → Madrid', text: 'La reserva de Kiwi.com dice «trasbordo propio: solo puedes llevar un accesorio personal». Revisar en Kiwi qué maletas incluye cada vuelo (Smartwings e Iberia Express) y cómo pasan en Palma: la escala es de solo 1 h 20 min.', href: 'https://www.kiwi.com/es/manage', link: 'Mi reserva en Kiwi' },
+  { id: 'p-mola', title: 'Avisar al Mola Suites que llegamos pasada la medianoche', text: 'El vuelo llega a Madrid a las 23:20 del 3 de enero; estaremos en el hotel hacia las 00:30. Confirmar que hay quien nos reciba a esa hora y que somos 5 (3 adultos y 2 niños).' },
+  { id: 'p-checkin-ene', title: 'Check-in en línea de los vuelos de enero', text: 'Air France (1 ene, París → Praga) y Smartwings e Iberia Express (3 ene, Praga → Palma → Madrid). Guardar las tarjetas de embarque en el celular: en la escala de Palma no hay tiempo para mostradores.' }
 ];
 
 const entradas = [
@@ -512,8 +516,9 @@ const maps = {
   'Madrid': {
     city: 'Madrid',
     label: 'Madrid',
-    hotels: [],
-    note: 'El hotel de Madrid todavía no está reservado: cuando lo tengan, lo agrego al mapa.',
+    hotels: [
+      { name: 'Mola Suites', lat: 40.4142, lng: -3.7038, q: 'Mola Suites, Calle de Atocha 16, Madrid' }
+    ],
     places: [
       { name: 'Puerta del Sol y belén de la Real Casa de Correos', xmas: 'Árbol gigante de luces en la plaza y belén gratis en la Real Casa de Correos, de 10:00 a 22:00, hasta el 6 de enero.', lat: 40.4167, lng: -3.7036, q: 'Puerta del Sol, Madrid' },
       { name: 'Cortylandia (El Corte Inglés de Preciados)', xmas: 'Fachada animada con muñecos y canciones varias veces al día (revisar horario).', lat: 40.4185, lng: -3.7055, q: 'El Corte Inglés Preciados, Madrid' },
@@ -676,8 +681,8 @@ const transit = {
     }],
     trips: [
       '<b>Cambio de apartamento (31 dic):</b> en metro, línea 4 desde Étienne Marcel hasta Strasbourg–Saint-Denis y ahí línea 9 (dirección Pont de Sèvres) hasta Saint-Philippe-du-Roule, unos 25 minutos. Con 6 personas y maletas es más cómodo un taxi o van (15–20 minutos).',
-      '<b>Al aeropuerto CDG (1 ene):</b> en tren hay que ir en metro hasta Gare du Nord o Châtelet y ahí tomar el RER B: más de una hora, con cambios y gradas, y 14 € por adulto. Para 5 personas el taxi o van cuesta casi lo mismo (tarifa fija de unos 55–65 €) y los recoge en la puerta.',
-      '<b>Christofer (1 ene, 4:00):</b> a esa hora todavía no hay RER al aeropuerto. Tiene que ser un taxi reservado con anticipación.'
+      '<b>Al aeropuerto CDG (1 ene, 4:00):</b> salimos los seis juntos. A esa hora todavía no hay RER al aeropuerto: tiene que ser una van reservada con anticipación (tarifa fija de unos 56–65 € más suplementos). Los recoge en la puerta y llega en 35–45 minutos.',
+      '<b>Terminales:</b> el vuelo a Praga de Air France sale de la 2F. El de Christofer es de Iberia: revisar la terminal en su tarjeta de embarque. Todas las de la terminal 2 se conectan caminando.'
     ],
     notes: [
       '<b>Noche del 31:</b> cierran varias estaciones alrededor de los Campos Elíseos desde la tarde. Desde el apartamento se va y se regresa a pie, así que no dependen del metro.',
@@ -710,7 +715,8 @@ const transit = {
     }],
     trips: [
       '<b>Aeropuerto ↔ hotel en transporte público (1 y 3 ene):</b> trolebús 59 entre el aeropuerto y la estación Nádraží Veleslavín; ahí metro A hasta Muzeum y línea C, 1 parada, hasta I. P. Pavlova. Unos 55 minutos con un boleto de 90 minutos (50 Kč por adulto, los niños gratis).',
-      '<b>Con maletas:</b> Uber, Bolt o taxi, 30–40 minutos y aproximadamente 600–900 Kč; para 5 personas pidan una van. Sale poco más que el transporte público y es puerta a puerta.'
+      '<b>Con maletas:</b> Uber, Bolt o taxi, 30–40 minutos y aproximadamente 600–900 Kč; para 5 personas pidan una van. Sale poco más que el transporte público y es puerta a puerta.',
+      '<b>Horas:</b> el 1 llegamos a las 09:05 a la terminal 2. El 3 el vuelo sale a las 18:00: salir del hotel a las 15:00.'
     ],
     notes: [
       '<b>1 de enero:</b> es feriado y el transporte funciona con horario de domingo, con menos frecuencia.',
@@ -729,23 +735,23 @@ const transit = {
       '<b>Abono turístico:</b> viajes sin límite, incluido el aeropuerto: 10,30 € por 1 día, 17,50 € por 2, 23,10 € por 3, 27,80 € por 4 y 33,40 € por 5. Es personal y solo conviene si usan mucho el metro.'
     ],
     groups: [{
-      from: 'Qué estación queda junto a cada lugar', unit: 'lugares',
+      from: 'Desde el hotel · Mola Suites',
       routes: [
-        { to: 'Puerta del Sol, Cortylandia, San Ginés, Plaza Mayor y Mercado de San Miguel', ref: 'Puerta del Sol y belén de la Real Casa de Correos', lines: ['ml1', 'ml2', 'ml3'], how: 'estación <b>Sol</b>. Todo queda a menos de 6 min a pie.' },
-        { to: 'Palacio Real y Catedral de la Almudena', ref: 'Palacio Real', lines: ['ml2', 'ml5', 'mlR'], how: 'estación <b>Ópera</b> y 5 min a pie.' },
-        { to: 'Templo de Debod', ref: 'Templo de Debod', lines: ['ml3', 'ml10'], how: 'estación <b>Plaza de España</b> y 8 min a pie.' },
-        { to: 'Gran Vía', ref: 'Gran Vía (Callao)', lines: ['ml3', 'ml5'], how: 'estación <b>Callao</b>; también <b>Gran Vía</b> (líneas 1 y 5).' },
-        { to: 'Cibeles y Puerta de Alcalá', ref: 'Cibeles y belén de CentroCentro', lines: ['ml2'], how: 'estación <b>Banco de España</b> para Cibeles y <b>Retiro</b> para la Puerta de Alcalá.' },
-        { to: 'Parque del Retiro', ref: 'Parque del Retiro y Palacio de Cristal', lines: ['ml2'], how: 'estación <b>Retiro</b>, en la entrada del parque.' },
-        { to: 'Museo del Prado', ref: 'Museo del Prado', lines: ['ml2', 'ml1'], how: 'estación <b>Banco de España</b> (línea 2) o <b>Estación del Arte</b> (línea 1), y 10 min a pie.' },
-        { to: 'Plaza de Colón (sale el Naviluz)', ref: 'Plaza de Colón (sale el Naviluz)', lines: ['ml4'], how: 'estación <b>Colón</b>.' },
-        { to: 'Estadio Santiago Bernabéu', ref: 'Estadio Santiago Bernabéu', lines: ['ml10'], how: 'estación <b>Santiago Bernabéu</b>, frente al estadio. Desde el centro son unos 20–25 min con un cambio.' },
-        { to: 'Cabalgata de Reyes (5 ene)', lines: ['ml7', 'ml10', 'ml5', 'ml4'], how: 'el desfile baja por la Castellana, de Nuevos Ministerios a Cibeles. Estaciones para verlo: <b>Gregorio Marañón</b> (líneas 7 y 10), <b>Rubén Darío</b> (línea 5) y <b>Colón</b> (línea 4). Las de Cibeles se llenan o cierran.' }
+        { to: 'Puerta del Sol, Plaza Mayor, San Ginés, Cortylandia y Mercado de San Miguel', ref: 'Puerta del Sol y belén de la Real Casa de Correos', lines: ['walk'], how: 'Sol y la Plaza Mayor quedan a 5 min; San Ginés, el Mercado de San Miguel y Cortylandia, a 7–8 min.', time: '5–8 min' },
+        { to: 'Gran Vía', ref: 'Gran Vía (Callao)', lines: ['walk'], how: 'cruzando Sol y subiendo por la calle Preciados hasta Callao.', time: '11 min' },
+        { to: 'Palacio Real y Catedral de la Almudena', ref: 'Palacio Real', lines: ['walk', 'ml2'], how: '15 min por la Plaza Mayor y la Calle Mayor. En metro: de <b>Sol</b>, 1 parada hasta <b>Ópera</b> y 5 min a pie.', time: '15 min' },
+        { to: 'Museo del Prado', ref: 'Museo del Prado', lines: ['walk'], how: 'bajando por la calle de las Huertas, que es peatonal, hasta el Paseo del Prado.', time: '16 min' },
+        { to: 'Cibeles y Puerta de Alcalá', ref: 'Cibeles y belén de CentroCentro', lines: ['ml2'], how: 'de <b>Sol</b>, dirección Las Rosas: 2 paradas hasta <b>Banco de España</b> (Cibeles) o 3 hasta <b>Retiro</b> (Puerta de Alcalá). A pie son unos 20 min.', time: '12 min' },
+        { to: 'Parque del Retiro', ref: 'Parque del Retiro y Palacio de Cristal', lines: ['ml2'], how: 'de <b>Sol</b>, dirección Las Rosas, 3 paradas hasta <b>Retiro</b>, en la entrada del parque.', time: '15 min' },
+        { to: 'Templo de Debod', ref: 'Templo de Debod', lines: ['ml3'], how: 'de <b>Sol</b>, dirección Moncloa, 2 paradas hasta <b>Plaza de España</b> y 8 min a pie.', time: '20 min' },
+        { to: 'Plaza de Colón (sale el Naviluz)', ref: 'Plaza de Colón (sale el Naviluz)', lines: ['ml2'], how: 'de <b>Sol</b>, dirección Las Rosas, 2 paradas hasta <b>Banco de España</b> y 10 min a pie subiendo por el Paseo de Recoletos.', time: '20 min' },
+        { to: 'Estadio Santiago Bernabéu', ref: 'Estadio Santiago Bernabéu', lines: ['ml1', 'ml10'], how: 'de <b>Sol</b> o <b>Tirso de Molina</b>, línea 1 dirección Pinar de Chamartín hasta <b>Tribunal</b>; ahí línea 10 hacia el norte, 4 paradas hasta <b>Santiago Bernabéu</b>, frente al estadio.', time: '25 min' },
+        { to: 'Cabalgata de Reyes (5 ene)', lines: ['ml1', 'ml10'], how: 'el desfile baja por la Castellana, de Nuevos Ministerios a Cibeles. Línea 1 hasta <b>Tribunal</b> y línea 10 hacia el norte, 2 paradas, hasta <b>Gregorio Marañón</b>. También sirven <b>Rubén Darío</b> (línea 5) y <b>Colón</b> (línea 4). Las estaciones de Cibeles se llenan o cierran.', time: '20 min' }
       ]
     }],
     trips: [
-      '<b>Del aeropuerto al llegar (3 ene):</b> la terminal depende de la aerolínea que compren. En metro, la línea 8 sale de las terminales 1-2-3 y de la 4 y llega a Nuevos Ministerios en 15–25 minutos; ahí se cambia según el hotel. Lleva el suplemento de 3 €.',
-      '<b>Al aeropuerto en tren (7 ene):</b> el Cercanías C-1 o C-10 va directo a la T4 desde Atocha (29 min), Recoletos, Nuevos Ministerios (22 min) y Chamartín (15 min). Cuesta 2,60 € por persona (revisar), sin suplemento. El boleto se compra en las máquinas rojas de Renfe; la tarjeta Multi no sirve. Ojo: no pasa por Sol.',
+      '<b>Del aeropuerto al llegar (3 ene):</b> el vuelo de Iberia Express aterriza a las 23:20 en la terminal 4. A esa hora, con niños y maletas, lo mejor es el taxi: tarifa fija de 33 € por carro hasta el hotel. El metro (línea 8) funciona hasta la 1:30, pero son dos cambios.',
+      '<b>Al aeropuerto en tren (7 ene):</b> del hotel, línea 1 de Tirso de Molina a Atocha (3 paradas). De ahí, el Cercanías C-1 o C-10 va directo a la T4 desde Atocha (29 min), Recoletos, Nuevos Ministerios (22 min) y Chamartín (15 min). Cuesta 2,60 € por persona (revisar), sin suplemento. El boleto se compra en las máquinas rojas de Renfe; la tarjeta Multi no sirve. Ojo: no pasa por Sol.',
       '<b>En bus:</b> el Exprés Aeropuerto sale de Atocha y de Cibeles las 24 horas, tarda unos 40 minutos y cuesta 5 € por persona; se paga al subir.',
       '<b>En taxi:</b> tarifa fija de 33 € por carro (no por persona) entre el centro y el aeropuerto. Para 5 con maletas, dos taxis o una van.',
       '<b>Ojo con la T4S:</b> el vuelo sale de la T4S, que es otro edificio. Se registra en la T4 y después de seguridad se toma un trenecito interno: cuenten 25–30 minutos más. Con el vuelo a las 11:50, estén en la T4 a las 8:50.'
@@ -837,7 +843,8 @@ const stations = {
       { name: 'Nádraží Veleslavín', lat: 50.09573, lng: 14.34691, lines: ['pA', 't59'], note: 'Aquí se cambia del metro A al trolebús 59 que va al aeropuerto. Queda al oeste, fuera de la vista inicial del mapa.', kind: 'B' }
   ] },
   'Madrid': { q: ' Metro, Madrid', list: [
-      { name: 'Sol', lat: 40.41685, lng: -3.70326, lines: ['ml1', 'ml2', 'ml3'], note: 'Puerta del Sol, Cortylandia, San Ginés, Plaza Mayor y Mercado de San Miguel.' },
+      { name: 'Sol', lat: 40.41685, lng: -3.70326, lines: ['ml1', 'ml2', 'ml3'], note: 'A 5 min del hotel. Puerta del Sol, Cortylandia, San Ginés, Plaza Mayor y Mercado de San Miguel.' },
+      { name: 'Tirso de Molina', lat: 40.41232, lng: -3.70452, lines: ['ml1'], note: 'La más cercana al hotel, a 4 min. Línea 1 hacia Atocha o hacia Sol y Gran Vía.' },
       { name: 'Ópera', lat: 40.41809, lng: -3.70937, lines: ['ml2', 'ml5', 'mlR'], note: 'Palacio Real y Catedral de la Almudena.' },
       { name: 'Plaza de España', lat: 40.42377, lng: -3.71101, lines: ['ml3', 'ml10'], note: 'Templo de Debod, a 8 min a pie.' },
       { name: 'Callao', lat: 40.42012, lng: -3.70566, lines: ['ml3', 'ml5'], note: 'Gran Vía.' },
@@ -1294,7 +1301,7 @@ const warning = {
       '<b>Metro y RER:</b> mochila al frente. En los torniquetes, uno estorba adelante y otro roba por detrás.',
       '<b>Torre Eiffel, Trocadero, Louvre y Sacré-Cœur:</b> las firmas con tabla, la pulsera que amarran a la fuerza y el «anillo de oro» encontrado en el suelo son trucos. Digan «non, merci» y sigan.',
       '<b>Emergencias en Francia:</b> <a href="tel:112">112</a>.',
-      '<b>Christofer, madrugada del 1 de enero:</b> al aeropuerto en taxi de puerta a puerta (hay que reservarlo antes). Nada de metro a esa hora con la maleta.'
+      '<b>Madrugada del 1 de enero:</b> al aeropuerto todos juntos en la van reservada, de puerta a puerta. Nada de metro a esa hora con maletas.'
     ] },
     { id: 'praga', title: 'En Praga · del 1 al 3 de enero', items: [
       '<b>Tranvía 22</b>, el que sube al Castillo: es el más famoso por los carteristas. Mochila al frente y nada en los bolsillos de atrás, sobre todo al subir y al bajar.',
@@ -1531,8 +1538,8 @@ document.addEventListener('visibilitychange', () => {
 
 const info = [
   { label: 'Viajeros', value: '6 en total, 4 adultos y 2 niños. Adultos: Miguel, Krystel, Christofer y Fabián. Niños: Santiago y José Joaquín. Christofer y Fabián se adelantan a Londres el 21 de diciembre. Christofer regresa a Guatemala el 1 de enero; los demás, el 7.' },
-  { label: 'Check-in', value: 'En línea en iberia.com, se abre 24 h antes de cada vuelo', href: 'https://www.iberia.com' },
-  { label: 'Equipaje', value: 'Ida 25 dic: sin maleta facturada (0PC). Vuelta 7 ene: 1 maleta facturada por persona (1PC). Christofer, 1 ene: el vuelo París → Madrid no incluye maleta facturada (0PC) y es un boleto aparte del regreso a Guatemala' },
+  { label: 'Check-in', value: 'En línea en iberia.com, se abre 24 h antes de cada vuelo. París → Praga: en airfrance.com. Praga → Madrid: en la reserva de Kiwi.com.', href: 'https://www.iberia.com' },
+  { label: 'Equipaje', value: 'Ida 25 dic: sin maleta facturada (0PC). Vuelta 7 ene: 1 maleta facturada por persona (1PC). Christofer, 1 ene: el vuelo París → Madrid no incluye maleta facturada (0PC) y es un boleto aparte del regreso a Guatemala. Praga → Madrid, 3 ene: la reserva de Kiwi dice solo un accesorio personal; revisar qué maletas están incluidas.' },
   { label: 'Agencia', value: 'Town Tkt Office · Av. La Reforma 8-60 zona 9, Edificio Galerías Reforma · Tel. 2202-4949', href: 'tel:+50222024949' }
 ];
 
@@ -1861,6 +1868,7 @@ function renderTrip() {
       <span class="hotel-city">${h.city} · ${h.dates} · ${h.nights}</span>
       <span class="hotel-name">${h.name || h.pending}</span>
       ${h.addr ? `<p>${h.addr}${h.tel ? `<br />Tel: <a href="${telHref(h.tel)}">${h.tel}</a>` : ''}<br />${h.hours}</p>` : ''}
+      ${h.book ? `<p class="hotel-book">✓ ${h.book}</p>` : ''}
       ${stayActionsHtml(h)}
     </article>`).join('');
 
