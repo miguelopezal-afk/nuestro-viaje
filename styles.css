@@ -441,7 +441,6 @@ body.scrolled .app-shell::before { opacity: 1; }
 .warn-banner i { padding-left: 8px; color: #b42318; font-style: normal; font-weight: 900; white-space: nowrap; }
 
 /* Estado de la reserva en la tarjeta del hotel */
-.hotel-card .hotel-book { margin: 6px 0 0; color: var(--green); font-size: 0.84rem; font-weight: 800; line-height: 1.35; }
 
 /* ---------- Fácil de entender: secciones que se abren al tocarlas ---------- */
 .sec-list { display: grid; gap: 8px; }
