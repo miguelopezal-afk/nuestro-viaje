@@ -257,6 +257,16 @@ const recs = [
 ];
 
 // ---------- Fechas del viaje y modo "Hoy" ----------
+// El viaje de un vistazo (pestaña Viaje) y nombres de los aeropuertos.
+const legs = [
+  { day: '★', icon: '🇬🇧', place: 'Londres', dates: '22 al 26 dic', who: 'Solo Christofer y Fabián' },
+  { day: 2, icon: '🏰', place: 'Disneyland Paris', dates: '26 al 29 dic', who: 'Aquí nos juntamos los seis' },
+  { day: 5, icon: '🇫🇷', place: 'París', dates: '29 dic al 1 ene', who: 'Los seis · Año Nuevo' },
+  { day: 8, icon: '🇨🇿', place: 'Praga', dates: '1 al 3 ene', who: 'Cinco: Christofer regresa a Guatemala' },
+  { day: 11, icon: '🇪🇸', place: 'Madrid', dates: '3 al 7 ene', who: 'Cinco · el 7 volvemos a casa' }
+];
+const airports = { GUA: 'Guatemala', MAD: 'Madrid', LHR: 'Londres', CDG: 'París', PRG: 'Praga', PMI: 'Palma' };
+
 const TRIP_FIRST = '2026-12-21';
 const TRIP_LAST = '2027-01-07';
 const dayPlace = { '★': 'Londres', 2: 'Disneyland Paris', 3: 'Disneyland Paris', 4: 'Disneyland Paris', 5: 'París', 6: 'París', 7: 'París', 8: 'Praga', 9: 'Praga', 10: 'Praga', 11: 'Madrid', 12: 'Madrid', 13: 'Madrid', 14: 'Madrid' };
@@ -724,7 +734,7 @@ const transit = {
     ]
   },
   'Madrid': {
-    intro: 'Todavía no hay hotel, así que aquí va la estación de metro que queda junto a cada lugar. Cuando lo reserven, les armo las rutas desde la puerta. El centro (Sol, Plaza Mayor, Palacio Real, Gran Vía) se recorre a pie.',
+    intro: 'El hotel está en pleno centro: Sol, la Plaza Mayor, la Gran Vía, el Palacio Real y el Prado se recorren a pie. Para lo demás, el metro: <b>Sol</b> (líneas 1, 2 y 3) queda a 5 minutos y <b>Tirso de Molina</b> (línea 1), a 4.',
     tickets: [
       '<b>Tarjeta Multi:</b> es una tarjeta roja recargable que cuesta 2,50 € en las máquinas de cualquier estación. <b>Se puede compartir</b>: una sola sirve para los cinco, pasándola una vez por persona.',
       '<b>10 viajes:</b> 7,30 € con el descuento vigente (el precio normal es 12,20 €; revisar en la máquina). Sirve en metro y en los buses de la ciudad. Es lo que más conviene: se carga en la tarjeta Multi y se reparte entre todos.',
@@ -884,8 +894,7 @@ function transitHtml(place) {
     </li>`;
   };
   const list = (items, cls) => `<ul class="${cls}">${items.map((it) => `<li>${it}</li>`).join('')}</ul>`;
-  return `<p class="rec-sub rec-sub-transit">🚇 En metro y tren</p>
-    <p class="transit-intro">${t.intro}</p>
+  return `<p class="transit-intro">${t.intro}</p>
     <details class="transit-box"><summary>Boletos, precios y cómo se paga</summary>${list(t.tickets, 'transit-list')}</details>
     ${t.groups.map((g, i) => `<details class="transit-box"${i === 0 ? ' open' : ''}><summary>${g.from} · ${g.routes.length} ${g.unit || 'rutas'}</summary>
       <ul class="route-list">${g.routes.map(routeHtml).join('')}</ul></details>`).join('')}
@@ -954,8 +963,7 @@ function foodHtml(place) {
     const list = all.filter((x) => x.p.food === kind);
     return list.length ? `<p class="food-group">${title}</p><ul class="food-list">${list.map(item).join('')}</ul>` : '';
   };
-  return `<p class="rec-sub rec-sub-food">🍴 Dónde comer rico sin gastar mucho · 🍰 postres famosos</p>
-    <p class="map-help">Lugares conocidos que valen la visita. Los precios son aproximados, por persona: confirmar en el lugar.</p>
+  return `<p class="map-help">Lugares conocidos que valen la visita. Los precios son aproximados, por persona: confirmar en el lugar.</p>
     ${group('r', '🍴 Restaurantes')}${group('d', '🍰 Postres')}`;
 }
 
@@ -1242,8 +1250,7 @@ function tourItemHtml(t) {
 function toursHtml(place) {
   const list = tours[place];
   if (!list) return '';
-  return `<p class="rec-sub rec-sub-tour">🎟 Tours y entradas · dónde se toman y cuánto cuestan</p>
-    <p class="map-help">${tourGroup[place] || ''} Precios de 2026, revisados en diciembre. Pueden cambiar: confirmar al comprar.</p>
+  return `<p class="map-help">${tourGroup[place] || ''} Precios de 2026, revisados en diciembre. Pueden cambiar: confirmar al comprar.</p>
     <ul class="tour-list">${list.map((t, i) => tourItemHtml({ ...t, place, i })).join('')}</ul>`;
 }
 
@@ -1377,8 +1384,20 @@ function mapKeyHtml(place) {
     kinds.length ? row('<span class="map-key-btn">🚇</span>', 'Estaciones', 'Oculta o vuelve a mostrar los cuadritos de estaciones.') : '',
     row('<span class="map-key-btn">+</span>', 'Acercar y alejar', 'Con los botones + y −, o separando dos dedos sobre el mapa.')
   ];
-  return `<details class="map-key"${store.get('nv-key', 1) ? ' open' : ''}>
-    <summary>🗺️ Explicación del mapa · qué significa cada icono</summary>
+  const chip = (ico, name) => `<span class="map-chip">${ico}${name}</span>`;
+  const chips = [
+    chip('<span class="map-pin">1</span>', 'Lugar'),
+    (tours[place] || []).some((t) => t.ref) ? chip('<span class="map-pin tour">2</span>', 'Tour o entrada') : '',
+    ...m.hotels.map((h, i) => chip(`<span class="map-pin hotel">${hotelLabel(m, i)}</span>`, m.hotels.length > 1 ? `Hotel ${i + 1}` : 'Hotel')),
+    has((p) => p.xmas) ? chip('<span class="map-pin xmas">🎄</span>', 'Navidad') : '',
+    has((p) => p.food === 'r') ? chip('<span class="map-pin food">🍴</span>', 'Comida') : '',
+    has((p) => p.food === 'd') ? chip('<span class="map-pin food food-d">🍰</span>', 'Postre') : '',
+    has((p) => p.shop) ? chip('<span class="map-pin food shop">🛍️</span>', 'Tienda') : '',
+    ...kinds.map((k) => chip(`<span class="map-pin station">${k}</span>`, stationKinds[k]))
+  ];
+  return `<div class="map-chips">${chips.join('')}</div>
+  <details class="map-key"${store.get('nv-key', 0) ? ' open' : ''}>
+    <summary>Ver la explicación completa del mapa</summary>
     <ul class="map-key-list">${rows.join('')}</ul>
     <p class="map-key-title">Botones del mapa</p>
     <ul class="map-key-list">${buttons.join('')}</ul>
@@ -1398,8 +1417,7 @@ function shopHtml(place) {
   const m = maps[place];
   const all = m ? m.places.map((p, i) => ({ p, i })).filter((x) => x.p.shop) : [];
   if (!all.length) return '';
-  return `<p class="rec-sub rec-sub-shop">🛍️ Ropa de marcas conocidas a buen precio y outlets</p>
-    <p class="map-help">${shopNotes[place] || ''}</p>
+  return `<p class="map-help">${shopNotes[place] || ''}</p>
     <ul class="food-list">${all.map(({ p, i }) => `<li class="food-item shop-item">
     <div class="tour-top"><span class="tour-name">🛍️ ${p.name}</span><span class="food-price">${p.tag}</span></div>
     <p>${p.buy}</p>
@@ -1423,12 +1441,24 @@ function showTourOnMap(place, i) {
   el.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
+// Cada bloque de la tarjeta de una ciudad se abre al tocarlo, para no mostrar todo de una vez.
+const sec = (id, icon, title, sub, html) => (html ? `<details class="sec sec-${id}">
+  <summary><span class="sec-ico">${icon}</span><span class="sec-text"><b>${title}</b>${sub ? `<i>${sub}</i>` : ''}</span></summary>
+  <div class="sec-body">${html}</div></details>` : '');
+const listHtml = (items, cls = '') => (items ? `<ul${cls ? ` class="${cls}"` : ''}>${items.map((it) => `<li>${it}</li>`).join('')}</ul>` : '');
+const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+// Abre las secciones cerradas que contienen un elemento, para poder bajar hasta él.
+function reveal(el) {
+  for (let p = el.parentElement; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true;
+}
+
 // Desde una etiqueta naranja del plan: abre la ciudad y baja hasta ese tour.
 function goToTour(place, i) {
   const item = document.getElementById(`tour-${slug(place)}-${i}`);
   if (!item) return;
   const card = item.closest('.rec-card');
-  card.open = true;
+  reveal(item);
   setTab('lugares', true);
   initMap(card.querySelector('.rec-map'));
   item.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1539,7 +1569,19 @@ document.addEventListener('visibilitychange', () => {
 const info = [
   { label: 'Viajeros', value: '6 en total, 4 adultos y 2 niños. Adultos: Miguel, Krystel, Christofer y Fabián. Niños: Santiago y José Joaquín. Christofer y Fabián se adelantan a Londres el 21 de diciembre. Christofer regresa a Guatemala el 1 de enero; los demás, el 7.' },
   { label: 'Check-in', value: 'En línea en iberia.com, se abre 24 h antes de cada vuelo. París → Praga: en airfrance.com. Praga → Madrid: en la reserva de Kiwi.com.', href: 'https://www.iberia.com' },
-  { label: 'Equipaje', value: 'Ida 25 dic: sin maleta facturada (0PC). Vuelta 7 ene: 1 maleta facturada por persona (1PC). Christofer, 1 ene: el vuelo París → Madrid no incluye maleta facturada (0PC) y es un boleto aparte del regreso a Guatemala. Praga → Madrid, 3 ene: la reserva de Kiwi dice solo un accesorio personal; revisar qué maletas están incluidas.' },
+  { label: 'Equipaje', value: 'Ida 25 dic: sin maleta facturada. Vuelta 7 ene: 1 maleta facturada por persona. Christofer, 1 ene: el vuelo París → Madrid no incluye maleta facturada y es un boleto aparte del regreso a Guatemala. Praga → Madrid, 3 ene: la reserva de Kiwi dice solo un accesorio personal; revisar qué maletas están incluidas.' },
+  { label: 'Palabras que salen en la app', list: [
+    '<b>Terminal (T4, T4S, T2F):</b> el edificio del aeropuerto de donde sale o a donde llega el vuelo.',
+    '<b>Check-in en línea:</b> registrarse al vuelo desde el celular, desde el día anterior. Da la tarjeta de embarque.',
+    '<b>Tarjeta de embarque:</b> el pase con código que se enseña para subir al avión.',
+    '<b>Escala:</b> parada intermedia donde se cambia de avión.',
+    '<b>Trasbordo propio:</b> al cambiar de avión nadie nos lleva: nosotros caminamos de un vuelo al otro.',
+    '<b>Maleta facturada:</b> la maleta grande que se entrega en el mostrador y viaja en la bodega.',
+    '<b>Tarifa fija:</b> el taxi cobra lo mismo sin importar el tráfico.',
+    '<b>Eurostar:</b> el tren rápido de Londres a París.',
+    '<b>RER y Cercanías:</b> los trenes que salen del centro hacia las afueras y el aeropuerto, en París y en Madrid.',
+    '<b>ETA:</b> el permiso electrónico para entrar al Reino Unido.'
+  ] },
   { label: 'Agencia', value: 'Town Tkt Office · Av. La Reforma 8-60 zona 9, Edificio Galerías Reforma · Tel. 2202-4949', href: 'tel:+50222024949' }
 ];
 
@@ -1550,6 +1592,19 @@ function stayActionsHtml(h) {
   const i = stays.indexOf(h);
   return `<div class="hotel-actions"><a class="chip-btn" href="${directionsUrl(h, '')}" target="_blank" rel="noopener">Cómo llegar</a><button type="button" class="chip-btn" data-taxi="${i}">Mostrar al taxista</button></div>`;
 }
+
+// Guía corta de la app, al final de la pestaña Hoy.
+const howHtml = `<details class="how-box"><summary>¿Cómo se usa esta app?</summary>
+  <ul>
+    <li><b>☀️ Hoy:</b> lo que toca hoy y lo que falta por hacer.</li>
+    <li><b>📅 Viaje:</b> el plan de cada día, los hoteles y los vuelos.</li>
+    <li><b>📍 Lugares:</b> toca una ciudad para ver su mapa, los tours, dónde comer y cómo moverse.</li>
+    <li><b>☑️ Listas:</b> pendientes, entradas por comprar y qué llevar. Toca el cuadrito para marcar lo que ya está.</li>
+    <li><b>🛟 Ayuda:</b> cuánto es en quetzales, emergencias, carteristas y datos útiles.</li>
+    <li>Los botones de arriba cambian según la pestaña y llevan directo a cada parte.</li>
+    <li>Lo que tiene una flecha ↗ abre Google Maps o la página para comprar.</li>
+    <li>Las marcas ✓ y los favoritos ★ se guardan solo en este celular.</li>
+  </ul></details>`;
 
 // ---------- "Hoy": antes del viaje, cómo vamos; durante el viaje, el plan del día ----------
 function daysUntil(iso, fromIso) {
@@ -1607,7 +1662,8 @@ function renderToday() {
       ${progressHtml()}
       ${next.length ? `<p class="rec-sub">Lo próximo por hacer</p>
       <ul class="next-list">${next.map((it) => `<li><b>${it.title}</b><span>${it.text}</span></li>`).join('')}</ul>
-      <button type="button" class="main-btn" data-goto="pendientes">Ver todos los pendientes</button>` : '<p class="rec-tip">¡Todos los pendientes están listos!</p>'}`;
+      <button type="button" class="main-btn" data-goto="pendientes">Ver todos los pendientes</button>` : '<p class="rec-tip">¡Todos los pendientes están listos!</p>'}
+      ${howHtml}`;
     return null;
   }
 
@@ -1654,7 +1710,8 @@ function renderToday() {
       ${place ? `<button type="button" class="main-btn" data-open-place="${place}">Mapa y lugares de ${place === 'Disneyland Paris' ? 'Disney' : place}</button>` : ''}
       ${tomorrow ? `<p class="today-next"><b>Mañana:</b> ${tomorrow.title} · ${tomorrow.date}</p>` : ''}
       ${restDays > 0 ? `<p class="today-next"><b>Los demás:</b> salimos en ${restDays} ${plural(restDays, 'día', 'días')}, el viernes 25.</p>` : ''}
-    </div>`;
+    </div>
+    ${howHtml}`;
   return place;
 }
 
@@ -1880,10 +1937,28 @@ function renderTrip() {
       <span class="day-date">${d.date}${isToday ? ' <b class="today-badge">Hoy</b>' : ''}</span>
       <span class="day-title">${d.title}</span>
       <p class="day-text">${d.text}</p>
-      ${d.plan ? `<ul class="day-plan">${d.plan.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''}
+      ${d.plan ? `<details class="day-more"${isToday ? ' open' : ''}><summary>el plan del día</summary>
+      <ul class="day-plan">${d.plan.map((it) => `<li>${it}</li>`).join('')}</ul>
       ${tourChipsHtml(d.day === '★' ? tourList.filter((t) => t.place === 'Londres' && t.date) : toursOn(dayIso(d.day)), d.day === '★')}
+      </details>` : ''}
     </article>`;
   }).join('');
+
+  // El viaje de un vistazo: una fila por ciudad, que baja hasta su primer día.
+  const glance = document.getElementById('tripGlance');
+  if (glance) {
+    glance.innerHTML = legs.map((g) => `<button type="button" class="glance-row" data-day-go="${g.day}">
+      <span class="glance-ico">${g.icon}</span>
+      <span class="glance-text"><b>${g.place}</b><i>${g.who}</i></span>
+      <span class="glance-dates">${g.dates}</span>
+    </button>`).join('');
+  }
+
+  // En las tarjetas de vuelo, el nombre de la ciudad debajo del código del aeropuerto.
+  document.querySelectorAll('.flight-card strong').forEach((el) => {
+    const name = airports[el.textContent.trim()];
+    if (name) el.dataset.city = name;
+  });
 
   const recList = document.getElementById('recList');
   if (recList) {
@@ -1900,10 +1975,10 @@ function renderTrip() {
         ${r.place === 'París' ? warnBanner('Carteristas en París: repasen las reglas.', 'paris') : ''}
         ${r.place === 'Praga' ? warnBanner('Carteristas en Praga: tranvía 22, Puente de Carlos y el Reloj.', 'praga') : ''}
         ${r.place === 'Madrid' ? warnBanner('Carteristas en Madrid: Sol, Gran Vía, el metro y la Cabalgata.', 'madrid') : ''}
-        ${maps[r.place] ? `<p class="rec-sub">Mapa · toca un número para ver cómo llegar, o 📍 para ver dónde estás</p>
-        ${mapKeyHtml(r.place)}
+        ${maps[r.place] ? `<p class="rec-sub">Mapa · toca un número o un dibujo para ver qué es y cómo llegar</p>
         <div class="rec-map" data-place="${r.place}"></div>
         <p class="map-gps-note" data-place="${r.place}" hidden></p>
+        ${mapKeyHtml(r.place)}
         ${maps[r.place].note ? `<p class="map-note">${maps[r.place].note}</p>` : ''}
         <details class="map-details"><summary>Lista de lugares del mapa · <span class="map-count">${visitedText(r.place)}</span></summary>
         <p class="map-help">★ favorito · ✓ ya fuimos. Se guarda solo en este celular.</p>
@@ -1914,16 +1989,18 @@ function renderTrip() {
         ${stations[r.place] ? `<details class="map-details"><summary>Estaciones del mapa · ${stations[r.place].list.length}</summary>
         <p class="map-help">Toca el nombre de una estación para verla de cerca en el mapa.</p>
         <ul class="st-list">${stationListHtml(r.place)}</ul></details>` : ''}` : ''}
-        ${toursHtml(r.place)}
-        ${foodHtml(r.place)}
-        ${shopHtml(r.place)}
-        ${transitHtml(r.place)}
-        ${r.nearby ? `<p class="rec-sub">Desde nuestro hotel · ${r.hotel}</p><ul class="rec-nearby">${r.nearby.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''}
-        ${r.nearby2 ? `<p class="rec-sub">Desde nuestro hotel · ${r.hotel2}</p><ul class="rec-nearby">${r.nearby2.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''}
-        ${r.xmas ? `<p class="rec-sub rec-sub-xmas">🎄 Villas navideñas y qué hacer en estas fechas</p><ul class="rec-xmas">${r.xmas.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''}
-        <p class="rec-sub">Qué ver y hacer</p>
-        <ul>${r.items.map((it) => `<li>${it}</li>`).join('')}</ul>
         <p class="rec-tip"><b>Ojo:</b> ${r.tip}</p>
+        <p class="rec-sub">Toca un tema para abrirlo</p>
+        <div class="sec-list">
+        ${sec('ver', '⭐', 'Qué ver y hacer', count(r.items.length, 'recomendación', 'recomendaciones'), listHtml(r.items))}
+        ${sec('tours', '🎟', 'Tours y entradas', (tours[r.place] || []).length ? `${count(tours[r.place].length, 'lugar', 'lugares')} · precios y dónde se toman` : '', toursHtml(r.place))}
+        ${sec('navidad', '🎄', 'Navidad', 'Villas, luces y qué hacer en estas fechas', listHtml(r.xmas, 'rec-xmas'))}
+        ${sec('comida', '🍴', 'Dónde comer y postres', maps[r.place] ? `${count(foodPlaces(r.place).filter((x) => x.p.food === 'r').length, 'restaurante', 'restaurantes')} · ${count(foodPlaces(r.place).filter((x) => x.p.food === 'd').length, 'postre', 'postres')}` : '', foodHtml(r.place))}
+        ${sec('tiendas', '🛍️', 'Tiendas de ropa y outlets', maps[r.place] ? count(maps[r.place].places.filter((p) => p.shop).length, 'tienda', 'tiendas') : '', shopHtml(r.place))}
+        ${sec('mover', '🚇', 'Cómo moverse', 'Metro, tren, boletos y aeropuerto', transitHtml(r.place))}
+        ${sec('hotel', '🏨', r.nearby2 ? 'Desde el hotel 1' : 'Desde nuestro hotel', r.hotel, listHtml(r.nearby, 'rec-nearby'))}
+        ${sec('hotel', '🏨', 'Desde el hotel 2', r.hotel2, listHtml(r.nearby2, 'rec-nearby'))}
+        </div>
         </div>
       </details>`).join('');
     recList.querySelectorAll('details.rec-card').forEach((card) => {
@@ -1934,7 +2011,7 @@ function renderTrip() {
   infoList.innerHTML = info.map((i) => `
     <div class="info-row">
       <span class="info-label">${i.label}</span>
-      <span class="info-value">${i.href ? `<a href="${i.href}">${i.value}</a>` : i.value}</span>
+      ${i.list ? `<ul class="info-list">${i.list.map((it) => `<li>${it}</li>`).join('')}</ul>` : `<span class="info-value">${i.href ? `<a href="${i.href}">${i.value}</a>` : i.value}</span>`}
     </div>`).join('');
 
   renderLists();
@@ -1960,6 +2037,16 @@ document.addEventListener('click', (ev) => {
   if (taxi) { showTaxi(stays[Number(taxi.dataset.taxi)]); return; }
   const stBtn = ev.target.closest('[data-station]');
   if (stBtn) { showStation(stBtn.dataset.station, Number(stBtn.dataset.i)); return; }
+  const dayGo = ev.target.closest('[data-day-go]');
+  if (dayGo) {
+    const card = document.querySelector(`#dayList .day-card[data-day="${dayGo.dataset.dayGo}"]`);
+    if (card) {
+      const more = card.querySelector('.day-more');
+      if (more) more.open = true;
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    return;
+  }
   const warnBtn = ev.target.closest('[data-warning]');
   if (warnBtn) { goToWarning(warnBtn.dataset.warning); return; }
   const tourMap = ev.target.closest('[data-tour-map]');

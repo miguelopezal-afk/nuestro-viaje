@@ -439,3 +439,58 @@ section[id], .rec-card { scroll-margin-top: calc(58px + env(safe-area-inset-top)
 
 /* Estado de la reserva en la tarjeta del hotel */
 .hotel-card .hotel-book { margin: 6px 0 0; color: var(--green); font-size: 0.84rem; font-weight: 800; line-height: 1.35; }
+
+/* ---------- Fácil de entender: secciones que se abren al tocarlas ---------- */
+.sec-list { display: grid; gap: 8px; }
+.sec { border: 1px solid var(--line); border-radius: 14px; background: #fff; overflow: hidden; }
+.sec > summary { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 9px 12px; cursor: pointer; list-style: none; }
+.sec > summary::-webkit-details-marker { display: none; }
+.sec > summary::after { content: '▾'; margin-left: auto; color: var(--primary); font-size: 1.1rem; font-weight: 900; }
+.sec[open] > summary::after { content: '▴'; }
+.sec[open] > summary { border-bottom: 1px solid var(--line); background: rgba(91, 63, 214, 0.06); }
+.sec-ico { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 11px; background: rgba(91, 63, 214, 0.1); font-size: 1.2rem; }
+.sec-text { display: grid; gap: 1px; min-width: 0; }
+.sec-text b { color: var(--ink); font-size: 1rem; font-weight: 800; line-height: 1.25; }
+.sec-text i { color: var(--muted); font-size: 0.8rem; font-style: normal; font-weight: 600; line-height: 1.3; }
+.sec-body { padding: 12px; }
+.sec-body > .map-help:first-child, .sec-body > .transit-intro:first-child { margin-top: 0; }
+.sec-tours .sec-ico { background: var(--tour-soft); }
+.sec-comida .sec-ico { background: var(--food-soft); }
+.sec-tiendas .sec-ico { background: var(--shop-soft); }
+.sec-navidad .sec-ico { background: rgba(194, 51, 127, 0.12); }
+
+/* Leyenda corta debajo del mapa */
+.map-chips { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0; }
+.map-chip { display: inline-flex; align-items: center; gap: 5px; color: var(--ink); font-size: 0.8rem; font-weight: 700; }
+.map-chips .map-pin { width: 22px; height: 22px; font-size: 0.68rem; box-shadow: none; }
+.map-chips .map-pin.station { width: 19px; height: 19px; }
+.map-chips .map-pin.xmas, .map-chips .map-pin.food { width: 24px; height: 24px; font-size: 0.74rem; }
+
+/* Día a día: el plan se abre al tocarlo */
+.day-more { margin-top: 8px; }
+.day-more > summary { display: inline-flex; align-items: center; gap: 0.3em; min-height: 34px; padding: 0 13px; border: 1.5px solid var(--primary); border-radius: 999px; color: var(--primary); font-size: 0.84rem; font-weight: 800; cursor: pointer; list-style: none; }
+.day-more > summary::-webkit-details-marker { display: none; }
+.day-more > summary::before { content: 'Ver'; }
+.day-more[open] > summary::before { content: 'Ocultar'; }
+.day-more > summary::after { content: '▾'; }
+.day-more[open] > summary::after { content: '▴'; }
+
+/* El viaje de un vistazo */
+.glance { display: grid; gap: 6px; margin-bottom: 6px; }
+.glance-row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 14px; background: var(--paper); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.glance-ico { font-size: 1.35rem; line-height: 1; }
+.glance-text { display: grid; gap: 1px; min-width: 0; }
+.glance-text b { font-size: 0.98rem; font-weight: 800; line-height: 1.2; }
+.glance-text i { color: var(--muted); font-size: 0.78rem; font-style: normal; font-weight: 600; line-height: 1.3; }
+.glance-dates { color: var(--accent); font-size: 0.78rem; font-weight: 800; text-align: right; white-space: nowrap; }
+
+/* Vuelos: ciudad debajo del código del aeropuerto */
+.flight-card strong[data-city]::after { content: attr(data-city); display: block; margin-top: 2px; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); font-size: 0.8rem; font-weight: 800; letter-spacing: 0; }
+
+/* Guía corta de la app y palabras */
+.how-box { margin-top: 14px; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: var(--radius); background: var(--paper); color: var(--ink); overflow: hidden; }
+.how-box summary { padding: 13px 14px; color: var(--primary); font-size: 0.95rem; font-weight: 800; cursor: pointer; }
+.how-box ul { margin: 0; padding: 0 14px 12px 32px; font-size: 0.9rem; line-height: 1.5; font-weight: 500; }
+.how-box li { margin-bottom: 5px; }
+.info-list { margin: 4px 0 0; padding-left: 18px; color: var(--ink); font-size: 0.92rem; line-height: 1.5; font-weight: 500; }
+.info-list li { margin-bottom: 5px; }
