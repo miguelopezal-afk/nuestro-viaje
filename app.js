@@ -320,26 +320,34 @@ const pendientes = [
   { id: 'p-checkin-ene', title: 'Hagamos el check-in en línea de los vuelos de enero', text: 'Son Air France (1 ene, París → Praga) y Smartwings e Iberia Express (3 ene, Praga → Palma → Madrid). Guarden las tarjetas de embarque en el celular: en la escala de Palma no hay tiempo para mostradores.' }
 ];
 
-// Traslados en taxi o van, en orden. taxi = hotel (posición en stays) para la tarjeta que se le enseña al taxista.
+// Tarjetas para el taxista cuando vamos a una estación o a un aeropuerto.
+const destinos = {
+  stpancras: { taxi: { phrase: 'Hello, please take us to the Eurostar at St Pancras. Thank you.', lines: ['St Pancras International', 'Eurostar departures', 'Pancras Road', 'London N1C 4QP'] } },
+  cdg: { taxi: { phrase: 'Bonjour, pouvez-vous nous emmener à l’aéroport, s’il vous plaît ? Merci.', lines: ['Aéroport Charles-de-Gaulle (CDG)', 'Terminal 2F', 'Départs · Air France'] } },
+  prg: { taxi: { phrase: 'Dobrý den, prosím, odvezte nás na letiště. Děkujeme.', lines: ['Letiště Václava Havla Praha', 'Terminál 2', 'Odlety'] } },
+  mad: { taxi: { phrase: 'Buenos días. Al aeropuerto, por favor. Gracias.', lines: ['Aeropuerto de Madrid-Barajas', 'Terminal 4 (T4)', 'Salidas · Iberia'] } }
+};
+
+// Traslados en taxi o van, en orden. taxi = hotel (posición en stays) o destino, para la tarjeta del taxista.
 const traslados = [
   { group: 'Christofer y Fabián', items: [
     { id: 't-cf-heathrow', title: '22 dic · De Heathrow al hotel', text: 'Aterrizan a las 17:15 en la T5. El taxi cuesta unas £60–90 y el metro, £5.90 cada uno: la línea Piccadilly los deja a 5 minutos del hotel.', taxi: 0 },
-    { id: 't-cf-stpancras', title: '26 dic · Del hotel a St Pancras', text: 'Son unos 30 minutos en taxi. El metro va con horario reducido, así que lo más seguro es dejar pedido el taxi. Lleguen entre 60 y 90 minutos antes del Eurostar.' },
+    { id: 't-cf-stpancras', title: '26 dic · Del hotel a St Pancras', text: 'Son unos 30 minutos en taxi. El metro va con horario reducido, así que lo más seguro es dejar pedido el taxi. Lleguen entre 60 y 90 minutos antes del Eurostar.', taxi: 'stpancras' },
     { id: 't-cf-disney', title: '26 dic · De Gare du Nord al hotel de Disney', text: 'En tren RER son unos 55 minutos hasta Marne-la-Vallée Chessy y 2,55 € cada uno. De esa estación al hotel, taxi o Uber de unos 15 minutos.', taxi: 1 }
   ] },
   { group: 'Disney y París', items: [
     { id: 't-cdg-disney', title: '26 dic · Del aeropuerto CDG al hotel de Disney', text: 'Llegamos a las 17:55 a la T2D. Taxi o van: unos 45 minutos y aproximadamente 80–100 €.', taxi: 1 },
     { id: 't-disney-paris', title: '29 dic · De Disney al apartamento del Louvre', text: 'Con seis y maletas, una van de 45–60 minutos. La otra opción es el RER A, 40 minutos y 2,55 € por adulto.', taxi: 2 },
     { id: 't-louvre-campos', title: '31 dic · Del Louvre al apartamento de los Campos Elíseos', text: 'Van de 15–20 minutos. Hagámoslo en la tarde, desde las 15:00: en la noche se cierra la zona.', taxi: 3 },
-    { id: 'p-van-cdg', title: '1 ene, 4:00 · De los Campos Elíseos al aeropuerto CDG', text: 'Vamos los seis en una van: 35–45 minutos, unos 56–65 € más suplementos. Esta sí hay que reservarla con días de anticipación.' }
+    { id: 'p-van-cdg', title: '1 ene, 4:00 · De los Campos Elíseos al aeropuerto CDG', text: 'Vamos los seis en una van: 35–45 minutos, unos 56–65 € más suplementos. Esta sí hay que reservarla con días de anticipación.', taxi: 'cdg' }
   ] },
   { group: 'Praga', items: [
     { id: 't-prg-hotel', title: '1 ene · Del aeropuerto al Mamaison', text: 'Llegamos a las 09:05 a la terminal 2. Somos cinco: van por Uber o Bolt, 30–40 minutos y unos 600–900 Kč.', taxi: 4 },
-    { id: 't-hotel-prg', title: '3 ene, 15:00 · Del Mamaison al aeropuerto', text: 'Van por Uber o Bolt, 30–40 minutos y unos 600–900 Kč. Volamos a las 18:00.' }
+    { id: 't-hotel-prg', title: '3 ene, 15:00 · Del Mamaison al aeropuerto', text: 'Van por Uber o Bolt, 30–40 minutos y unos 600–900 Kč. Volamos a las 18:00.', taxi: 'prg' }
   ] },
   { group: 'Madrid', items: [
     { id: 't-mad-hotel', title: '3 ene, 23:20 · Del aeropuerto al Mola Suites', text: 'Llegamos a la T4. Tarifa fija de 33 € por carro, unos 30 minutos. Somos cinco con maletas: dos taxis o una van.', taxi: 5 },
-    { id: 't-hotel-mad', title: '7 ene, 8:00 · Del Mola Suites a la T4', text: 'Tarifa fija de 33 € por carro, unos 30 minutos. Pidamos en recepción, la noche anterior, dos taxis o una van.' }
+    { id: 't-hotel-mad', title: '7 ene, 8:00 · Del Mola Suites a la T4', text: 'Tarifa fija de 33 € por carro, unos 30 minutos. Pidamos en recepción, la noche anterior, dos taxis o una van.', taxi: 'mad' }
   ] }
 ];
 
@@ -2046,7 +2054,7 @@ document.addEventListener('click', (ev) => {
   const place = ev.target.closest('[data-open-place]');
   if (place) { openPlace(place.dataset.openPlace, true); return; }
   const taxi = ev.target.closest('[data-taxi]');
-  if (taxi) { showTaxi(stays[Number(taxi.dataset.taxi)]); return; }
+  if (taxi) { showTaxi(destinos[taxi.dataset.taxi] || stays[Number(taxi.dataset.taxi)]); return; }
   const stBtn = ev.target.closest('[data-station]');
   if (stBtn) { showStation(stBtn.dataset.station, Number(stBtn.dataset.i)); return; }
   const dayGo = ev.target.closest('[data-day-go]');
