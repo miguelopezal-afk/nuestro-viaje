@@ -1650,7 +1650,6 @@ const familyHtml = `<article class="family-note">
     <p>Vamos a conocer ciudades hermosas, pero ninguna se compara con verlos sonreír. Con los años quizá se nos olviden los nombres de las calles; lo que no se nos va a olvidar es que estuvimos juntos.</p>
     <p>Que en estos días nos sobren los abrazos, la paciencia para esperarnos y el tiempo para escucharnos. El tiempo pasa rápido, y tenerlos cerca es el regalo más grande que Dios me ha dado.</p>
     <p>Cuídanos en cada camino, Señor. Acompaña a los que salen primero y a los que vamos detrás, y tráenos de vuelta a casa más unidos que nunca, con el corazón lleno.</p>
-    <p>Los amo con toda mi alma.</p>
     <p class="family-amen">Amén.</p>
   </article>`;
 
