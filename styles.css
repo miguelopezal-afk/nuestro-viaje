@@ -491,10 +491,6 @@ body.scrolled .app-shell::before { opacity: 1; }
 .flight-card strong[data-city]::after { content: attr(data-city); display: block; margin-top: 2px; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); font-size: 0.8rem; font-weight: 800; letter-spacing: 0; }
 
 /* Guía corta de la app y palabras */
-.how-box { margin-top: 14px; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: var(--radius); background: var(--paper); color: var(--ink); overflow: hidden; }
-.how-box summary { padding: 13px 14px; color: var(--primary); font-size: 0.95rem; font-weight: 800; cursor: pointer; }
-.how-box ul { margin: 0; padding: 0 14px 12px 32px; font-size: 0.9rem; line-height: 1.5; font-weight: 500; }
-.how-box li { margin-bottom: 5px; }
 .info-list { margin: 4px 0 0; padding-left: 18px; color: var(--ink); font-size: 0.92rem; line-height: 1.5; font-weight: 500; }
 .info-list li { margin-bottom: 5px; }
 
