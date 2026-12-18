@@ -1646,12 +1646,12 @@ function daysUntil(iso, fromIso) {
 // Mensaje para la familia: abre la pestaña Hoy antes del viaje y la cierra durante el viaje.
 const familyHtml = `<article class="family-note">
     <p class="family-title">Familia querida:</p>
-    <p>Gracias, Dios, por la vida, por la salud y por el trabajo que hacen posible este viaje, y sobre todo por dejarnos vivirlo juntos.</p>
-    <p>Deseamos de corazón que este viaje nos una más como familia. Vamos a conocer ciudades hermosas, pero lo más valioso va a ser el tiempo que pasemos juntos.</p>
-    <p>Recordemos siempre respetarnos, querernos y valorarnos como personas. Cada uno es distinto, y cada uno es importante en esta familia. Que nunca nos falten la paciencia, una palabra amable y un abrazo.</p>
-    <p>Y sepan que siempre, en este viaje y toda la vida, pueden contar con nosotros. Los queremos mucho.</p>
-    <p>Cuídanos en cada camino, Señor, y tráenos de vuelta a casa más unidos que nunca. Amén.</p>
-    <p class="family-amen">Con todo nuestro cariño,<br />Krystel y Miguel</p>
+    <p>Soñamos mucho con este viaje. Y cada vez que lo imaginamos, antes que las ciudades o las luces de Navidad, los vimos a ustedes: sus risas, sus ocurrencias, sus caras al descubrir algo por primera vez.</p>
+    <p>Le damos gracias a Dios por regalarnos estos días, y le pedimos que nos acerquen más. Que volvamos a casa conociéndonos mejor y queriéndonos todavía más.</p>
+    <p>Habrá momentos de cansancio, de frío y de prisa. Cuando lleguen, tratémonos con cariño. Escuchémonos con respeto y no olvidemos lo valioso que es cada uno, tal como es. Esta familia no estaría completa si faltara alguno de ustedes.</p>
+    <p>Y guarden esto en el corazón, para este viaje y para toda la vida: pase lo que pase, estén donde estén, siempre van a poder contar con nosotros. Siempre.</p>
+    <p>Que Dios nos cuide en cada camino. Los queremos muchísimo.</p>
+    <p class="family-amen">Con todo nuestro amor,<br />Krystel y Miguel</p>
   </article>`;
 
 function renderToday() {
