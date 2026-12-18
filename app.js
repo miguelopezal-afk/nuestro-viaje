@@ -1600,19 +1600,6 @@ function stayActionsHtml(h) {
   return `<div class="hotel-actions"><a class="chip-btn" href="${directionsUrl(h, '')}" target="_blank" rel="noopener">Cómo llegar</a><button type="button" class="chip-btn" data-taxi="${i}">Mostrar al taxista</button></div>`;
 }
 
-// Guía corta de la app, al final de la pestaña Hoy.
-const howHtml = `<details class="how-box"><summary>¿Cómo se usa esta app?</summary>
-  <ul>
-    <li><b>☀️ Hoy:</b> lo que toca hoy y lo que falta por hacer.</li>
-    <li><b>📅 Viaje:</b> el plan de cada día, los hoteles y los vuelos.</li>
-    <li><b>📍 Lugares:</b> toca una ciudad para ver su mapa, los tours, dónde comer y cómo moverse.</li>
-    <li><b>☑️ Listas:</b> pendientes, entradas por comprar y qué llevar. Toca el cuadrito para marcar lo que ya está.</li>
-    <li><b>🛟 Ayuda:</b> cuánto es en quetzales, emergencias, carteristas y datos útiles.</li>
-    <li>Los botones de arriba cambian según la pestaña y llevan directo a cada parte.</li>
-    <li>Lo que tiene una flecha ↗ abre Google Maps o la página para comprar.</li>
-    <li>Las marcas ✓ y los favoritos ★ se guardan solo en este celular.</li>
-  </ul></details>`;
-
 // ---------- "Hoy": antes del viaje, cómo vamos; durante el viaje, el plan del día ----------
 function daysUntil(iso, fromIso) {
   const [y1, m1, d1] = fromIso.split('-').map(Number);
@@ -1660,8 +1647,7 @@ function renderToday() {
         <div class="stat"><strong>${rest}</strong><span>${plural(rest, 'día', 'días')} para que salgamos los demás</span><em>Vie 25 dic · 6:15 PM</em></div>
       </div>
       ${warnBanner('Christofer y Fabián: lean esto sobre los carteristas antes de salir.')}
-      <button type="button" class="main-btn pend-btn" data-goto="pendientes">${left ? `Ver los pendientes · ${plural(left, 'falta', 'faltan')} ${left}` : 'Pendientes listos · ver listas'}</button>
-      ${howHtml}`;
+      <button type="button" class="main-btn pend-btn" data-goto="pendientes">${left ? `Ver los pendientes · ${plural(left, 'falta', 'faltan')} ${left}` : 'Pendientes listos · ver listas'}</button>`;
     return null;
   }
 
@@ -1707,8 +1693,7 @@ function renderToday() {
       ${tomorrow.map((it) => `<p class="today-next"><b>Mañana:</b> ${it.title} · ${it.date}</p>`).join('')}
       ${restDays > 0 ? `<p class="today-next"><b>Los demás:</b> salimos en ${restDays} ${plural(restDays, 'día', 'días')}, el viernes 25.</p>` : ''}
     </div>
-    ${familyHtml}
-    ${howHtml}`;
+    ${familyHtml}`;
   return place;
 }
 
