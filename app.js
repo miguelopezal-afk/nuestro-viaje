@@ -189,7 +189,7 @@ const recs = [
   },
   {
     photo: 'assets/foto-praga.jpg',
-    place: 'Praga', who: 'Todos menos Christofer · 1 al 3 ene',
+    place: 'Praga', who: '1 al 3 ene',
     xmas: [
       '<b>Mercado de la Plaza de la Ciudad Vieja:</b> el más bonito de Europa para muchos, con el árbol gigante, el belén y las casitas de madera. Sigue abierto hasta el 6 de enero, así que nos toca.',
       '<b>Mercado de la Plaza de Wenceslao:</b> también hasta el 6 de enero, de 10:00 a 22:00. Más comida y menos gente que en la Ciudad Vieja.',
@@ -225,7 +225,7 @@ const recs = [
   },
   {
     photo: 'assets/foto-madrid.jpg',
-    place: 'Madrid', who: 'Todos menos Christofer · 3 al 7 ene',
+    place: 'Madrid', who: '3 al 7 ene',
     xmas: [
       '<b>Ojo:</b> el mercado de Navidad de la Plaza Mayor cierra el 31 de diciembre; cuando lleguemos ya no estará.',
       '<b>Belenes:</b> en Madrid lo típico son los nacimientos. El de la Real Casa de Correos en la Puerta del Sol (hasta el 6 de enero, de 10:00 a 22:00), el de CentroCentro en Cibeles (hasta el 5; cierra los lunes, así que el 4 no abre, y el 5 solo de 10:30 a 13:00) y el napolitano del Palacio Real. Son gratis; a veces hay fila.',
