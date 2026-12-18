@@ -320,32 +320,27 @@ const pendientes = [
   { id: 'p-checkin-ene', title: 'Hagamos el check-in en línea de los vuelos de enero', text: 'Son Air France (1 ene, París → Praga) y Smartwings e Iberia Express (3 ene, Praga → Palma → Madrid). Guarden las tarjetas de embarque en el celular: en la escala de Palma no hay tiempo para mostradores.' }
 ];
 
-// Traslados en taxi o van, en orden. taxi = hotel (posición en stays) para la pantalla que se enseña al taxista.
+// Traslados en taxi o van, en orden.
 const traslados = [
   { group: 'Christofer y Fabián', items: [
-    { id: 't-cf-aurora', title: '21 dic · De la casa a La Aurora', text: 'Salgan para estar ahí a las 15:15; el vuelo es a las 18:15.' },
-    { id: 't-cf-heathrow', title: '22 dic · De Heathrow al hotel', text: 'Aterrizan a las 17:15 en la T5. El taxi cuesta unas £60–90 y el metro, £5.90 cada uno: la línea Piccadilly los deja a 5 minutos del hotel.', taxi: 0 },
-    { id: 't-cf-misa', title: '24 dic · De la misa de medianoche al hotel', text: 'Si van, regresen en taxi o Uber: a esa hora ya no hay metro. El 25 tampoco hay transporte.', taxi: 0 },
+    { id: 't-cf-heathrow', title: '22 dic · De Heathrow al hotel', text: 'Aterrizan a las 17:15 en la T5. El taxi cuesta unas £60–90 y el metro, £5.90 cada uno: la línea Piccadilly los deja a 5 minutos del hotel.' },
     { id: 't-cf-stpancras', title: '26 dic · Del hotel a St Pancras', text: 'Son unos 30 minutos en taxi. El metro va con horario reducido, así que lo más seguro es dejar pedido el taxi. Lleguen entre 60 y 90 minutos antes del Eurostar.' },
-    { id: 't-cf-disney', title: '26 dic · De Gare du Nord al hotel de Disney', text: 'En tren RER son unos 55 minutos hasta Marne-la-Vallée Chessy y 2,55 € cada uno. De esa estación al hotel, taxi o Uber de unos 15 minutos.', taxi: 1 },
+    { id: 't-cf-disney', title: '26 dic · De Gare du Nord al hotel de Disney', text: 'En tren RER son unos 55 minutos hasta Marne-la-Vallée Chessy y 2,55 € cada uno. De esa estación al hotel, taxi o Uber de unos 15 minutos.' },
     { id: 't-c-aurora', title: '1 ene · Christofer, de La Aurora a la casa', text: 'Llegas a las 16:45. Dejemos arreglado quién te recoge.' }
   ] },
-  { group: 'Guatemala, Disney y París', items: [
-    { id: 't-aurora', title: '25 dic · De la casa a La Aurora', text: 'Vamos los cuatro. Tenemos que estar ahí a las 15:15; el vuelo es a las 18:15.' },
-    { id: 't-cdg-disney', title: '26 dic · Del aeropuerto CDG al hotel de Disney', text: 'Llegamos a las 17:55 a la T2D. Taxi o van: unos 45 minutos y aproximadamente 80–100 €.', taxi: 1 },
-    { id: 't-parques', title: '27 y 28 dic · Del hotel a los parques, ida y vuelta', text: 'Somos seis: pidamos una van, unos 15 minutos. También está el bus 2231, 2,05 € por persona. Dejemos claro cómo regresamos después de los fuegos.', taxi: 1 },
-    { id: 't-disney-paris', title: '29 dic · De Disney al apartamento del Louvre', text: 'Con seis y maletas, una van de 45–60 minutos. La otra opción es el RER A, 40 minutos y 2,55 € por adulto.', taxi: 2 },
-    { id: 't-louvre-campos', title: '31 dic · Del Louvre al apartamento de los Campos Elíseos', text: 'Van de 15–20 minutos. Hagámoslo en la tarde, desde las 15:00: en la noche se cierra la zona.', taxi: 3 },
+  { group: 'Disney y París', items: [
+    { id: 't-cdg-disney', title: '26 dic · Del aeropuerto CDG al hotel de Disney', text: 'Llegamos a las 17:55 a la T2D. Taxi o van: unos 45 minutos y aproximadamente 80–100 €.' },
+    { id: 't-disney-paris', title: '29 dic · De Disney al apartamento del Louvre', text: 'Con seis y maletas, una van de 45–60 minutos. La otra opción es el RER A, 40 minutos y 2,55 € por adulto.' },
+    { id: 't-louvre-campos', title: '31 dic · Del Louvre al apartamento de los Campos Elíseos', text: 'Van de 15–20 minutos. Hagámoslo en la tarde, desde las 15:00: en la noche se cierra la zona.' },
     { id: 'p-van-cdg', title: '1 ene, 4:00 · De los Campos Elíseos al aeropuerto CDG', text: 'Vamos los seis en una van: 35–45 minutos, unos 56–65 € más suplementos. Esta sí hay que reservarla con días de anticipación.' }
   ] },
   { group: 'Praga', items: [
-    { id: 't-prg-hotel', title: '1 ene · Del aeropuerto al Mamaison', text: 'Llegamos a las 09:05 a la terminal 2. Somos cinco: van por Uber o Bolt, 30–40 minutos y unos 600–900 Kč.', taxi: 4 },
+    { id: 't-prg-hotel', title: '1 ene · Del aeropuerto al Mamaison', text: 'Llegamos a las 09:05 a la terminal 2. Somos cinco: van por Uber o Bolt, 30–40 minutos y unos 600–900 Kč.' },
     { id: 't-hotel-prg', title: '3 ene, 15:00 · Del Mamaison al aeropuerto', text: 'Van por Uber o Bolt, 30–40 minutos y unos 600–900 Kč. Volamos a las 18:00.' }
   ] },
-  { group: 'Madrid y regreso', items: [
-    { id: 't-mad-hotel', title: '3 ene, 23:20 · Del aeropuerto al Mola Suites', text: 'Llegamos a la T4. Tarifa fija de 33 € por carro, unos 30 minutos. Somos cinco con maletas: dos taxis o una van.', taxi: 5 },
-    { id: 't-hotel-mad', title: '7 ene, 8:00 · Del Mola Suites a la T4', text: 'Tarifa fija de 33 € por carro, unos 30 minutos. Pidamos en recepción, la noche anterior, dos taxis o una van.' },
-    { id: 't-aurora-casa', title: '7 ene · De La Aurora a la casa', text: 'Llegamos a las 16:45, los cinco con maletas. Dejemos arreglado quién nos recoge.' }
+  { group: 'Madrid', items: [
+    { id: 't-mad-hotel', title: '3 ene, 23:20 · Del aeropuerto al Mola Suites', text: 'Llegamos a la T4. Tarifa fija de 33 € por carro, unos 30 minutos. Somos cinco con maletas: dos taxis o una van.' },
+    { id: 't-hotel-mad', title: '7 ene, 8:00 · Del Mola Suites a la T4', text: 'Tarifa fija de 33 € por carro, unos 30 minutos. Pidamos en recepción, la noche anterior, dos taxis o una van.' }
   ] }
 ];
 
@@ -1796,7 +1791,6 @@ function checkListHtml(items) {
     <li class="check-item${isChecked(it) ? ' on' : ''}">
       <label><input type="checkbox" data-check="${it.id}"${isChecked(it) ? ' checked' : ''}${it.done ? ' disabled' : ''} /><span><b>${it.title}</b>${tourByEntrada(it.id) ? ` ${tourTag(tourByEntrada(it.id))}` : ''}${it.text ? `<br />${it.text}` : ''}</span></label>
       ${it.href ? `<a href="${it.href}"${it.href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${it.link}</a>` : ''}
-      ${it.taxi !== undefined ? `<button type="button" class="chip-btn check-taxi" data-taxi="${it.taxi}">Muéstrenselo al taxista</button>` : ''}
     </li>`).join('')}</ul>`;
 }
 
