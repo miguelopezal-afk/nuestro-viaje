@@ -330,7 +330,6 @@ const traslados = [
   ] },
   { group: 'Disney y París', items: [
     { id: 't-cdg-disney', title: '26 dic · Del aeropuerto CDG al hotel de Disney', text: 'Llegamos a las 17:55 a la T2D. Taxi o van: unos 45 minutos y aproximadamente 80–100 €.' },
-    { id: 't-parques', title: '27 y 28 dic · Del hotel a los parques, ida y vuelta', text: 'Somos seis: pidamos una van, unos 15 minutos. También está el bus 2231, 2,05 € por persona. Dejemos claro cómo regresamos después de los fuegos.' },
     { id: 't-disney-paris', title: '29 dic · De Disney al apartamento del Louvre', text: 'Con seis y maletas, una van de 45–60 minutos. La otra opción es el RER A, 40 minutos y 2,55 € por adulto.' },
     { id: 't-louvre-campos', title: '31 dic · Del Louvre al apartamento de los Campos Elíseos', text: 'Van de 15–20 minutos. Hagámoslo en la tarde, desde las 15:00: en la noche se cierra la zona.' },
     { id: 'p-van-cdg', title: '1 ene, 4:00 · De los Campos Elíseos al aeropuerto CDG', text: 'Vamos los seis en una van: 35–45 minutos, unos 56–65 € más suplementos. Esta sí hay que reservarla con días de anticipación.' }
