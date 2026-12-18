@@ -32,12 +32,15 @@ function updateCountdown() {
   }
 }
 
+// letter: mensaje de su mamá y Miguel. Es sorpresa: no aparece hasta que llega ese día en el celular.
+const letterHtml = (it) => (it.letter && todayIso() >= dayIso(it.day) ? `<div class="day-letter">${it.letter.map((p) => `<p>${p}</p>`).join('')}<p class="day-letter-sign">Los amamos,<br />su mamá y yo</p></div>` : '');
+
 const itinerary = [
   { day: 1, free: true, date: 'Lun 21 dic · Guatemala → Madrid', title: 'Christofer y Fabián, ustedes salen primero', text: 'Ustedes dos abren el viaje. Salen de La Aurora a las 18:15 en el IB222, con escala en San Salvador, y pasan la noche a bordo rumbo a Madrid.', plan: ['Lleven el mismo pasaporte con el que sacaron el ETA del Reino Unido, que ya está aprobado.', 'Lleguen a La Aurora unas 3 horas antes.', 'Avísennos cuando estén por despegar.'] },
   { day: 2, free: true, date: 'Mar 22 dic · Madrid → Londres', title: 'Christofer y Fabián, llegan a Londres', text: 'Aterrizan en Madrid (T4S) a las 14:05 y toman el IB721 a las 15:50. Llegan a Heathrow (T5) a las 17:15.', plan: ['En Madrid tienen 1 h 45 min: váyanse directo a la puerta del IB721.', 'De Heathrow al hotel, tomen la línea Piccadilly en la misma T5 hasta Gloucester Road; son unos 45 minutos.', 'Dejen las cosas en el London Marriott Kensington y cenen tranquilos. Escríbannos al llegar.'] },
   { day: 3, free: true, date: 'Mié 23 dic · Londres', title: 'Christofer y Fabián, a la Torre de Londres', text: 'Es su primer día completo en Londres. ¡Aprovéchenlo!', plan: ['Vayan hoy a la Torre de Londres, porque cierra del 24 al 26, y de ahí al Tower Bridge.', 'En la noche, salgan a ver las luces de Regent Street y Covent Garden.'] },
   { day: 4, free: true, date: 'Jue 24 dic · Londres', title: 'Christofer y Fabián, su Nochebuena', text: 'Pasan la Nochebuena en Londres. Ojo: varios lugares cierran temprano.', plan: ['Conozcan Westminster, el Big Ben y el London Eye.', 'Si alcanzan, vean el cambio de guardia en Buckingham; revisen antes el horario.', 'Vayan a los villancicos o a la misa de medianoche, en la Abadía de Westminster o en St Paul’s. Es gratis, pero lleguen con tiempo.'] },
-  { day: 5, free: true, date: 'Vie 25 dic · Londres', title: 'Christofer y Fabián, feliz Navidad', text: 'Les toca la Navidad en Londres. No hay metro y casi todo cierra.', plan: ['Caminen por Hyde Park y por la zona del hotel.', 'Cenen en el hotel o en un restaurante cercano, pero reserven antes.', 'Dejen las maletas listas: mañana nos vemos en París.'] },
+  { day: 5, free: true, date: 'Vie 25 dic · Londres', title: 'Christofer y Fabián, feliz Navidad', letter: ['Hijos, feliz Navidad.', 'Es raro no tenerlos hoy en la mesa, pero nos llena de alegría saber que están juntos viviendo algo que van a recordar toda la vida.', 'Cuídense el uno al otro, ríanse mucho y dense un abrazo de nuestra parte. Le damos gracias a Dios por ustedes, hoy y todos los días.', 'Mañana nos vemos en París y ese abrazo se los damos en persona.'], text: 'Les toca la Navidad en Londres. No hay metro y casi todo cierra.', plan: ['Caminen por Hyde Park y por la zona del hotel.', 'Cenen en el hotel o en un restaurante cercano, pero reserven antes.', 'Dejen las maletas listas: mañana nos vemos en París.'] },
   { day: 5, date: 'Vie 25 dic · Guatemala → Madrid', title: 'Nuestra Navidad en el aire', text: 'Hoy nos toca a nosotros. Salimos de La Aurora a las 18:15 en el IB222, con escala en San Salvador, y pasamos la noche a bordo rumbo a Madrid.', plan: ['Comamos bien antes de salir y lleguemos a La Aurora unas 3 horas antes.', 'Vayan con ropa cómoda y lleven una muda en la mochila de mano. Tratemos de dormir en el vuelo.'] },
   { day: 6, free: true, date: 'Sáb 26 dic · Londres → París', title: 'Christofer y Fabián, los esperamos en París', text: 'Viajan de Londres a París y por fin nos juntamos los seis.', plan: ['Salgan del hotel antes de las 12:00.', 'Tomen el tren Eurostar en St Pancras (el 26 sí opera; el 25 no).', 'De Gare du Nord a Disney: RER B o D hasta Châtelet–Les Halles y RER A hasta Marne-la-Vallée Chessy, unos 55 minutos.', 'Nos encontramos en Les Villages Nature Paris.'] },
   { day: 6, date: 'Sáb 26 dic · Madrid → París', title: '¡Llegamos a Europa!', text: 'Aterrizamos en Madrid (T4S) a las 14:05 y tomamos el IB589 a las 15:45. Llegamos a París Charles de Gaulle (T2D) a las 17:55 y de ahí nos vamos a Les Villages Nature Paris, nuestro hotel de Disney. Christofer y Fabián también llegan hoy: por fin estamos todos.', plan: ['La conexión en Madrid es corta (1 h 40 min): vamos directo a la puerta del IB589, sin detenernos.', 'De CDG nos vamos a Disney: unos 40 min en auto, o en el autobús Magical Shuttle.', 'Si todavía tenemos energía, nos metemos un rato al Aqualagon del hotel. Cenamos y a descansar: mañana empieza la magia.'] },
@@ -1670,6 +1673,7 @@ function renderToday() {
     return `<article class="day-card${it.free ? ' free' : ''}" data-day="${it.day}">
       <span class="day-date">${it.date}</span>
       <span class="day-title">${it.title}</span>
+      ${letterHtml(it)}
       <p class="day-text">${it.text}</p>
       ${plan.length ? `<ul class="day-plan">${plan.map((line) => `<li>${line}</li>`).join('')}</ul>` : ''}
       ${tourChipsHtml(toursOn(t).filter((x) => (x.place === 'Londres') === !!it.free))}
@@ -1917,6 +1921,7 @@ function renderTrip() {
     <article class="day-card${d.free ? ' free' : ''}${isToday ? ' today' : ''}${isPast ? ' past' : ''}" data-day="${d.day}">
       <span class="day-date">${d.date}${isToday ? ' <b class="today-badge">Hoy</b>' : ''}</span>
       <span class="day-title">${d.title}</span>
+      ${letterHtml(d)}
       <p class="day-text">${d.text}</p>
       ${d.plan ? `<details class="day-more"${isToday ? ' open' : ''}><summary>nuestro plan del día</summary>
       <ul class="day-plan">${d.plan.map((it) => `<li>${it}</li>`).join('')}</ul>
@@ -2090,3 +2095,9 @@ if ('serviceWorker' in navigator) {
 const markScrolled = () => document.body.classList.toggle('scrolled', window.scrollY > 24);
 window.addEventListener('scroll', markScrolled, { passive: true });
 markScrolled();
+
+// Si la app quedó abierta de un día para otro, se recarga al volver para mostrar el día correcto.
+const openedOn = isoOf(new Date());
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && isoOf(new Date()) !== openedOn) window.location.reload();
+});

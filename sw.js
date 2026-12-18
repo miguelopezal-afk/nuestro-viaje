@@ -1,4 +1,4 @@
-const CACHE = 'nuestro-viaje-v71';
+const CACHE = 'nuestro-viaje-v72';
 const CORE = [
   './',
   './index.html',
